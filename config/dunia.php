@@ -19,10 +19,57 @@ return [
     ],
 
     // Contoh desain. Ganti dengan proyek asli klien begitu ada.
+    // Screenshot tampilan HP untuk layar HP di bagian atas beranda
+    'phone_shots' => [
+        'images/portofolio/m-rumah-bunda.webp',
+        'images/portofolio/m-arta-dental.webp',
+        'images/portofolio/m-minimalis-id.webp',
+        'images/portofolio/m-educourse.webp',
+        'images/portofolio/m-bimbleku.webp',
+    ],
+    'portfolio_categories' => [
+        'landing' => 'Landing',
+        'company' => 'Company',
+        'medium' => 'Medium',
+        'premium' => 'Premium',
+        'pro' => 'Pro',
+    ],
     'portfolio' => [
-        ['title' => 'Landing page jasa servis', 'type' => 'Landing'],
-        ['title' => 'Company profile kontraktor', 'type' => 'Company'],
-        ['title' => 'Toko aksesoris online', 'type' => 'Premium'],
+        ['title' => 'PULSE Fitness Club', 'cat' => 'company', 'url' => 'https://fitness-club-green.vercel.app', 'img' => 'images/portofolio/pulse-fitness-club.webp'],
+        ['title' => 'IRONWORKS Gym Center', 'cat' => 'company', 'url' => 'https://gym-center-wheat.vercel.app', 'img' => 'images/portofolio/ironworks-gym-center.webp'],
+        ['title' => 'Coach Dedi', 'cat' => 'landing', 'url' => 'https://personal-trainer-ivory-two.vercel.app', 'img' => 'images/portofolio/coach-dedi.webp'],
+        ['title' => 'Lumière Pilates Studio', 'cat' => 'landing', 'url' => 'https://studio-pilates-sepia.vercel.app', 'img' => 'images/portofolio/lumiere-pilates.webp'],
+        ['title' => 'Shanti Yoga', 'cat' => 'landing', 'url' => 'https://studio-yoga-wine.vercel.app', 'img' => 'images/portofolio/shanti-yoga.webp'],
+        ['title' => 'Harapan Medika Hospital', 'cat' => 'medium', 'url' => 'https://fitness-club-seven-xi.vercel.app', 'img' => 'images/portofolio/harapan-medika.webp'],
+        ['title' => 'Nala Family Clinic', 'cat' => 'medium', 'url' => 'https://gym-center-flame.vercel.app', 'img' => 'images/portofolio/nala-family-clinic.webp'],
+        ['title' => 'Arta Dental Studio', 'cat' => 'medium', 'url' => 'https://klinikgigi-nine.vercel.app', 'img' => 'images/portofolio/arta-dental-studio.webp'],
+        ['title' => 'Labolink Clinical Lab', 'cat' => 'medium', 'url' => 'https://studio-pilates-theta.vercel.app', 'img' => 'images/portofolio/labolink-clinical-lab.webp'],
+        ['title' => 'Rumah Bunda', 'cat' => 'medium', 'url' => 'https://rumah-bunda-pusat-kesehatan.vercel.app', 'img' => 'images/portofolio/rumah-bunda.webp'],
+        ['title' => 'Atelier Kubus', 'cat' => 'medium', 'url' => 'https://1-studio-arsitektur-1.vercel.app', 'img' => 'images/portofolio/atelier-kubus.webp'],
+        ['title' => 'Rumah Lembut', 'cat' => 'medium', 'url' => 'https://2-desain-interior-1.vercel.app', 'img' => 'images/portofolio/rumah-lembut.webp'],
+        ['title' => 'Taman Lestari', 'cat' => 'medium', 'url' => 'https://3-landscape-architecture-roan.vercel.app', 'img' => 'images/portofolio/taman-lestari.webp'],
+        ['title' => 'Pradana & Partners', 'cat' => 'medium', 'url' => 'https://4-konsultan-arsitektur-1.vercel.app', 'img' => 'images/portofolio/pradana-partners.webp'],
+        ['title' => 'minimalis.id', 'cat' => 'medium', 'url' => 'https://5-desain-rumah-minimalis-indol.vercel.app', 'img' => 'images/portofolio/minimalis-id.webp'],
+        ['title' => 'Kinetix', 'cat' => 'pro', 'url' => 'https://01-kinetix.vercel.app', 'img' => 'images/portofolio/kinetix.webp'],
+        ['title' => 'KasBuku', 'cat' => 'pro', 'url' => 'https://02-kasbuku.vercel.app', 'img' => 'images/portofolio/kasbuku.webp'],
+        ['title' => 'RuangKerja', 'cat' => 'pro', 'url' => 'https://03-ruangkerja.vercel.app', 'img' => 'images/portofolio/ruangkerja.webp'],
+        ['title' => 'Sorot', 'cat' => 'pro', 'url' => 'https://04-sorot.vercel.app', 'img' => 'images/portofolio/sorot.webp'],
+        ['title' => 'LacakPro', 'cat' => 'pro', 'url' => 'https://05-lacakpro.vercel.app/demo', 'img' => 'images/portofolio/lacakpro.webp'],
+        ['title' => 'Karya Bumi Konstruksi', 'cat' => 'company', 'url' => 'https://1-kontraktor-bangunan.vercel.app', 'img' => 'images/portofolio/karya-bumi.webp'],
+        ['title' => 'Nusantara Marga', 'cat' => 'company', 'url' => 'https://2-infrastruktur.vercel.app', 'img' => 'images/portofolio/nusantara-marga.webp'],
+        ['title' => 'Rumahku Baru', 'cat' => 'company', 'url' => 'https://3-jasa-renovasi.vercel.app', 'img' => 'images/portofolio/rumahku-baru.webp'],
+        ['title' => 'Dalam Studio', 'cat' => 'company', 'url' => 'https://4-kontraktor-interior.vercel.app', 'img' => 'images/portofolio/dalam-studio.webp'],
+        ['title' => 'Menara Utama', 'cat' => 'company', 'url' => 'https://5-konstruksi-komersial.vercel.app', 'img' => 'images/portofolio/menara-utama.webp'],
+        ['title' => 'Kencana Dining', 'cat' => 'premium', 'url' => 'https://kencana-dining.vercel.app', 'img' => 'images/portofolio/kencana-dining.webp'],
+        ['title' => 'Kala Roastery', 'cat' => 'premium', 'url' => 'https://kala-roastery-cyan.vercel.app', 'img' => 'images/portofolio/kala-roastery.webp'],
+        ['title' => 'Crumb & Co', 'cat' => 'premium', 'url' => 'https://crumb-and-co-sable.vercel.app', 'img' => 'images/portofolio/crumb-and-co.webp'],
+        ['title' => 'Kuroi Ramen', 'cat' => 'premium', 'url' => 'https://kuroi-ramen.vercel.app', 'img' => 'images/portofolio/kuroi-ramen.webp'],
+        ['title' => 'Verdant Kitchen', 'cat' => 'premium', 'url' => 'https://verdant-kitchen-two.vercel.app', 'img' => 'images/portofolio/verdant-kitchen.webp'],
+        ['title' => 'Kreasia', 'cat' => 'medium', 'url' => 'https://websubkategori1-6xhty77dd-porto101.vercel.app/', 'img' => 'images/portofolio/kreasia.webp'],
+        ['title' => 'CodeCraft', 'cat' => 'pro', 'url' => 'https://websubkategori2.vercel.app', 'img' => 'images/portofolio/codecraft.webp'],
+        ['title' => 'Nara Writing Hub', 'cat' => 'medium', 'url' => 'https://websubkategori3.vercel.app/', 'img' => 'images/portofolio/nara-writing-hub.webp'],
+        ['title' => 'DevExpert', 'cat' => 'pro', 'url' => 'https://websubkategori4.vercel.app/', 'img' => 'images/portofolio/devexpert.webp'],
+        ['title' => 'ProNet', 'cat' => 'pro', 'url' => 'https://websubkategori5.vercel.app/', 'img' => 'images/portofolio/pronet.webp'],
     ],
 
 
@@ -42,6 +89,12 @@ return [
         'og_image' => null,          // URL gambar 1200x630 untuk pratinjau link
     ],
 
+    // Redaksi ringkas berdasarkan pujian klien. Ganti dengan kata-kata asli mereka bila ada, dan minta persetujuan klien sebelum tayang.
+    'testimonials' => [
+        ['name' => 'Riyan', 'role' => 'Personal Trainer', 'text' => 'Websitenya rapi dan enak dilihat, juga nyaman dibuka di HP. Prosesnya jelas dan hasilnya sesuai kebutuhan usaha saya.'],
+        ['name' => 'Putra', 'role' => 'Rumah Sakit/Klinik', 'text' => 'Tampilannya profesional dan informasinya mudah dipahami pasien. Kami puas dengan hasil dan pelayanannya.'],
+        ['name' => 'Alif', 'role' => 'Konstruksi', 'text' => 'Website jadi sesuai harapan, tampilannya meyakinkan untuk calon klien proyek. Komunikasinya enak dan responsif.'],
+    ],
     'faq' => [
         ['q' => 'Berapa lama website selesai?', 'a' => 'Tergantung paket dan fitur. Perkiraan waktunya kami sampaikan setelah konsultasi.'],
         ['q' => 'Paket Landing belum termasuk domain?', 'a' => 'Benar. Domain termasuk mulai paket Company. Untuk Landing, domain bisa dipasang terpisah.'],

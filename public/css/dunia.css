@@ -649,3 +649,204 @@ p.center,.lead.center{margin-left:auto;margin-right:auto;text-align:center}
   .fact .btn{width:100%}
 }
 .lb{font-style:normal}
+
+/* ===== Polesan tipografi (judul, teks, label) ===== */
+:root{--mut:#3F5279}
+html{text-rendering:optimizeLegibility}
+body{line-height:1.72}
+::selection{background:rgba(15,107,255,.22)}
+h1,h2,h3{text-wrap:balance;font-optical-sizing:auto}
+p,li,summary{text-wrap:pretty}
+h1,h2{letter-spacing:-.038em;line-height:1.04}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-weight:700;letter-spacing:-.02em;line-height:1.22}
+.hero h1{font-size:clamp(42px,6.2vw,78px);letter-spacing:-.045em;line-height:1.02}
+.phero h1{letter-spacing:-.045em;line-height:1.03}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.7;font-weight:500}
+.hero .sub{font-size:clamp(17px,1.7vw,20px);line-height:1.7;font-weight:500}
+.card p,.bento p,.post p,.kgrid p,.vals p,.steps p,.tab p{line-height:1.72}
+/* label kecil di atas judul: bentuk pil */
+.eyebrow{padding:8px 16px 8px 13px;border-radius:999px;font-size:12.5px;letter-spacing:.1em;background:rgba(15,107,255,.08);border:1px solid rgba(15,107,255,.2);color:var(--blue);margin-bottom:20px}
+.eyebrow::before{width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px rgba(15,107,255,.15)}
+.dark .eyebrow{background:rgba(94,234,212,.1);border-color:rgba(94,234,212,.3);color:var(--mint)}
+.dark .eyebrow::before{background:var(--mint);box-shadow:0 0 0 4px rgba(94,234,212,.18)}
+/* judul kartu dan angka lebih tegas */
+.bento h3,.steps h3,.post h3,.kgrid h3,.vals h3,.card h2{color:var(--n7)}
+.b1 h3,.dark .steps h3{color:#fff}
+.price{letter-spacing:-.04em}
+@media(max-width:600px){
+  h2{font-size:clamp(28px,8vw,36px)}
+  .hero h1{font-size:clamp(36px,10.5vw,48px)}
+  .lead,.hero .sub{font-size:17px}
+}
+
+/* ===== Kerapian bentuk: sudut, jarak, bayangan, ikon dibuat seragam ===== */
+.card,.vals div,.kgrid a,.kgrid div,.steps li,.bento>div,.post,.port figure{border-radius:var(--r)}
+.tab{border-radius:18px}
+/* jarak antar kartu seragam */
+.bento,.steps,.vals,.kgrid,.posts,.port{gap:22px}
+.two{gap:24px}
+.vals,.kgrid{margin-top:24px}
+/* bayangan tipis yang sama pada semua kartu putih */
+.card,.bento>div,.steps li,.vals div,.kgrid a,.kgrid div,.post,.port figure,.tab{box-shadow:0 18px 36px -30px rgba(15,60,200,.38)}
+.dark .steps li{box-shadow:none}
+/* ikon di kartu: ukuran sama */
+.vals .ic,.kgrid .ic{width:50px;height:50px;border-radius:15px;margin:0}
+.vals .ic svg,.kgrid .ic svg{width:24px;height:24px}
+/* kartu sejajar dan sama tinggi */
+.vals,.kgrid,.steps,.posts,.port,.two{align-items:stretch}
+.vals div,.kgrid a,.kgrid div,.steps li,.card{height:100%}
+/* label pil dan judul: rapi di tengah maupun kiri */
+.eyebrow{white-space:nowrap;line-height:1.2}
+.head.center{display:flex;flex-direction:column;align-items:center}
+.head.center h2{max-width:26ch}
+.head.center+.lead,p.lead.center{max-width:60ch;margin-left:auto;margin-right:auto}
+.head{margin-bottom:12px}
+.lead{margin-bottom:40px}
+/* tombol: tinggi dan sudut konsisten */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:900px){
+  .head.center h2{max-width:none}
+  .bento,.steps,.vals,.kgrid,.posts,.port{gap:18px}
+}
+
+/* ===== Bentuk huruf: lebih jelas, lega, dan enak dibaca ===== */
+:root{--head:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-optical-sizing:none}
+h1,h2{letter-spacing:-.03em;line-height:1.12}
+h3{letter-spacing:-.015em;line-height:1.25}
+.hero h1{font-size:clamp(38px,5.4vw,66px);letter-spacing:-.032em;line-height:1.1;font-weight:800}
+.phero h1{font-size:clamp(34px,4.8vw,56px);letter-spacing:-.03em;line-height:1.12}
+h2{font-size:clamp(30px,3.9vw,46px)}
+.price,.stat b{letter-spacing:-.03em}
+.lt{letter-spacing:-.01em}
+@media(max-width:600px){
+  .hero h1{font-size:clamp(33px,9.5vw,42px)}
+}
+
+/* ===== Kata berwarna (gradasi): lebih hidup dan konsisten di semua halaman ===== */
+:root{
+  --gt-light:linear-gradient(100deg,#0F6BFF 0%,#0EA5E9 32%,#14B8A6 64%,#0F6BFF 100%);
+  --gt-dark:linear-gradient(100deg,#7CC2FF 0%,#5EEAD4 40%,#B6F5E8 70%,#7CC2FF 100%);
+}
+.gt{
+  background-size:220% auto;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding:0 .05em .12em;
+  animation:gtshift 7s ease-in-out infinite alternate;
+}
+.hero .gt,.phero .gt,section:not(.dark):not(.contact) .gt{background-image:var(--gt-light)}
+.dark .gt{background-image:var(--gt-dark)}
+@keyframes gtshift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.gt{animation:none}}
+
+/* ===== Testimoni ===== */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;align-items:stretch}
+.qcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 28px 26px;margin:0;box-shadow:0 18px 36px -30px rgba(15,60,200,.38);transition:transform .25s,box-shadow .25s,border-color .25s}
+.qcard:hover{transform:translateY(-6px);box-shadow:0 30px 50px -32px rgba(15,60,200,.55);border-color:#BCD3F9}
+.qcard::before{content:"“";position:absolute;right:22px;top:6px;font-family:var(--head);font-weight:800;font-size:84px;line-height:1;color:#D6E3FA}
+.qcard blockquote{position:relative;font-size:17px;line-height:1.75;color:var(--ink);font-weight:500}
+.qcard figcaption{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--line)}
+.qav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-family:var(--head);font-weight:800;font-size:18px}
+.qcard figcaption b{display:block;font-family:var(--head);color:var(--n7);font-size:16px;line-height:1.25}
+.qcard figcaption small{color:var(--mut);font-size:14px;font-weight:600}
+
+/* ===== Ikon di kartu Misi (menggantikan lingkaran putus-putus) ===== */
+#visi-misi .steps li::after{display:none}
+#visi-misi .steps .ic{position:absolute;right:22px;top:24px;width:46px;height:46px;border-radius:50%;margin:0}
+#visi-misi .steps .ic svg{width:22px;height:22px}
+
+/* ===== Portofolio: kartu tautan + filter kategori ===== */
+.plink{display:block;color:inherit;text-decoration:none;height:100%}
+.port figure,.car figure{position:relative}
+.port figcaption>div,.car figcaption>div{display:grid;gap:2px;min-width:0}
+.port figcaption small,.car figcaption small{font-size:13px;font-weight:700;color:var(--blue)}
+.port figure:hover figcaption small,.car figure:hover figcaption small{text-decoration:underline}
+.port figcaption span,.car figcaption span{text-align:center;white-space:normal;max-width:48%}
+.plink:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:var(--r)}
+.pfwrap{display:flex;justify-content:center;margin-bottom:36px}
+.pfwrap .tfilter{justify-content:center;max-width:100%}
+.tfilter em{font-style:normal;font-size:12px;font-weight:800;margin-left:6px;padding:2px 8px;border-radius:999px;background:#EAF2FF;color:var(--n6)}
+.tfilter button.on em{background:rgba(255,255,255,.25);color:#fff}
+.port figure[hidden]{display:none}
+.port figure.pop{animation:pin .45s ease both}
+@media(max-width:700px){.pfwrap{justify-content:flex-start}.tfilter button{padding:8px 14px;font-size:13px}.port figcaption span,.car figcaption span{max-width:none}}
+
+/* ===== Gambar halaman utama di kartu portofolio ===== */
+.port .shot{height:240px}
+.shot .dots{position:relative;z-index:2}
+.shot .snap{position:absolute;left:0;right:0;bottom:0;top:34px;width:100%;height:calc(100% - 34px);object-fit:cover;object-position:top center;background:#fff;z-index:1;transition:transform .5s}
+.port figure:hover .snap,.car figure:hover .snap{transform:scale(1.04)}
+
+/* ===== Hero: tampilan portofolio bergantian di laptop dan HP ===== */
+.hs{position:relative;aspect-ratio:16/10;overflow:hidden;background:#EEF4FF}
+.hs-slide{position:absolute;inset:0;opacity:0;transform:scale(1.07);transition:opacity .9s ease,transform 5.5s ease-out;pointer-events:none}
+.hs-slide.on{opacity:1;transform:scale(1);z-index:1}
+.hs-slide img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.hs-cap{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;flex-direction:column;gap:1px;padding:7px 13px 7px 11px;border-radius:12px;background:rgba(11,27,94,.82);backdrop-filter:blur(6px);color:#fff;transition:opacity .3s}
+.hs-cap b{font-family:var(--head);font-size:13px;line-height:1.2}
+.hs-cap small{font-size:11px;font-weight:600;color:#7CE7D4}
+.hs-cap.swap{opacity:0}
+.hs::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-120%)}
+.hs.flash::after{animation:hsshine 1.1s ease}
+@keyframes hsshine{to{transform:translateX(120%)}}
+.phs{aspect-ratio:9/17}
+.pscr .phs{border-radius:18px}
+.phs .hs-slide img{object-position:left top}
+@media(prefers-reduced-motion:reduce){.hs-slide{transition:opacity .01s;transform:none}.hs.flash::after{animation:none}}
+
+/* ===== Hero: ukuran laptop dan HP disesuaikan (tanpa kartu melayang) ===== */
+.lscreen .hs{aspect-ratio:16/9.4}
+.phs{aspect-ratio:9/18}
+@media(min-width:901px){
+  .herovis{min-height:500px}
+  .laptop{max-width:610px}
+  .phone{width:166px;right:-8px;bottom:-14px;border-width:8px;border-radius:30px}
+  .pscr,.pscr .phs{border-radius:20px}
+  .hs-cap{left:14px;bottom:14px;padding:8px 15px 8px 13px}
+  .hs-cap b{font-size:14px}
+}
+@media(max-width:900px){
+  .laptop{max-width:100%}
+  .phone{width:112px;right:0;bottom:-6px}
+}
+
+/* ===== Hero: perapian ukuran (gambar tidak terpotong, label dan HP lebih kecil) ===== */
+.lscreen .hs{aspect-ratio:2/1}
+.hs-slide{transform:scale(1.03)}
+.hs-slide.on{transform:scale(1)}
+.hs-slide img{object-position:top center}
+.phs .hs-slide img{object-position:6% top}
+.hs-cap{left:8px;bottom:8px;padding:5px 11px 5px 9px;border-radius:10px;gap:0}
+.hs-cap b{font-size:12px}
+.hs-cap small{font-size:10px}
+@media(min-width:901px){
+  .laptop{max-width:580px}
+  .lscreen{border-width:9px}
+  .phone{width:142px;right:-12px;bottom:-20px;border-width:7px;border-radius:26px}
+  .phs{aspect-ratio:9/17}
+  .hs-cap{left:10px;bottom:10px;padding:6px 12px 6px 10px}
+  .hs-cap b{font-size:12.5px}
+}
+@media(max-width:900px){
+  .phone{width:104px;right:2px;bottom:-4px}
+  .hs-cap b{font-size:11px}
+}
+
+/* ===== Layar HP: screenshot tampilan HP asli ===== */
+.phs{aspect-ratio:480/948}
+.phs .hs-slide img{object-position:top center}
+@media(min-width:901px){.phone{width:150px;right:-10px;bottom:-22px}}
+
+/* ===== Hero: layar HP memakai tampilan versi ponsel, laptop disesuaikan ===== */
+.phs{aspect-ratio:520/1027}
+.phs .hs-slide img{object-position:top center}
+@media(min-width:901px){
+  .herovis{min-height:490px}
+  .laptop{max-width:560px;margin-right:36px;margin-bottom:26px}
+  .phone{width:148px;right:-6px;bottom:-30px;border-width:7px;border-radius:28px}
+}
+@media(max-width:900px){
+  .laptop{max-width:92%;margin-right:30px}
+  .phone{width:100px;right:0;bottom:-14px;border-width:5px;border-radius:20px}
+}

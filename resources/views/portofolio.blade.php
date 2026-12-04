@@ -1,22 +1,33 @@
-@extends('layouts.app', ['title'=>'Portofolio – Dunia Website','desc'=>'Contoh desain website dari Dunia Website.'])
+@extends('layouts.app', ['title'=>'Portofolio – Dunia Website','desc'=>'Contoh website dari Dunia Website untuk paket Landing, Company, Medium, Premium, dan Pro.'])
 @php($wa = 'https://wa.me/'.config('dunia.wa').'?text=')
+@php($cats = config('dunia.portfolio_categories'))
+@php($order = array_keys($cats))
+@php($all = collect(config('dunia.portfolio'))->sortBy(fn($w) => array_search($w['cat'], $order))->values()->all())
 @section('content')
 <div class="phero">
   <div class="wrap">
     <div class="crumb rv"><a href="{{ route('home') }}">Beranda</a><span>/</span>Portofolio</div>
     <h1 class="rv">Portofolio</h1>
-    <p class="lead rv">Contoh desain yang bisa kami buat. Proyek klien akan ditampilkan di sini.</p>
+    <p class="lead rv">{{ count($all) }} contoh website dari {{ count($cats) }} paket, mulai Landing sampai Pro. Klik salah satu untuk mencoba websitenya.</p>
   </div>
   <div class="wave"></div>
 </div>
 <section class="pull" id="portofolio">
   <div class="wrap">
-    <div class="port">
-      @foreach(config('dunia.portfolio') as $i => $w)
+    <div class="pfwrap rv">
+      <div class="tfilter" data-pfilter role="group" aria-label="Filter paket">
+        <button type="button" class="on" data-cat="all">Semua <em>{{ count($all) }}</em></button>
+        @foreach($cats as $slug => $label)
+        <button type="button" data-cat="{{ $slug }}">{{ $label }} <em>{{ collect($all)->where('cat', $slug)->count() }}</em></button>
+        @endforeach
+      </div>
+    </div>
+    <div class="port" data-port>
+      @foreach($all as $i => $w)
         @include('partials.mock', ['i' => $i, 'w' => $w])
       @endforeach
     </div>
-    <p class="note">Ini contoh desain, bukan proyek klien.</p>
+    <p class="note">Ini contoh desain, bukan proyek klien. Setiap website dibuka di tab baru, jadi Anda bisa langsung mencobanya.</p>
   </div>
 </section>
 @endsection

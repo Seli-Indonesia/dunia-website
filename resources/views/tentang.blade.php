@@ -30,10 +30,10 @@
     <p class="lead center rv">Agar setiap usaha bisa tumbuh dan dikenal lebih luas lewat internet.</p>
     <div class="head center rv" style="margin-top:64px"><i class="ic" style="margin:0 auto 18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></i><span class="eyebrow">Misi</span><h2>Cara kami <span class="gt">mewujudkannya</span></h2></div>
     <ol class="steps">
-      <li class="rv"><h3>Cepat &amp; rapi</h3><p>Website yang cepat dibuka, rapi di HP, dan mudah ditemukan di Google.</p></li>
-      <li class="rv" style="--d:.08s"><h3>Harga jelas</h3><p>Paket dan harga yang transparan, sesuai tahap usaha Anda.</p></li>
-      <li class="rv" style="--d:.16s"><h3>Didampingi</h3><p>Menemani Anda dari konsultasi sampai website online.</p></li>
-      <li class="rv" style="--d:.24s"><h3>Tumbuh bersama</h3><p>Membantu usaha naik ke paket berikutnya seiring berkembang.</p></li>
+      <li class="rv"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><h3>Cepat &amp; rapi</h3><p>Website yang cepat dibuka, rapi di HP, dan mudah ditemukan di Google.</p></li>
+      <li class="rv" style="--d:.08s"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></i><h3>Harga jelas</h3><p>Paket dan harga yang transparan, sesuai tahap usaha Anda.</p></li>
+      <li class="rv" style="--d:.16s"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i><h3>Didampingi</h3><p>Menemani Anda dari konsultasi sampai website online.</p></li>
+      <li class="rv" style="--d:.24s"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><h3>Tumbuh bersama</h3><p>Membantu usaha naik ke paket berikutnya seiring berkembang.</p></li>
     </ol>
   </div>
 </section>

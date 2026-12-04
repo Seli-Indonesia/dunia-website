@@ -55,8 +55,8 @@
 @endif
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/dunia.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('css/dunia.css') }}?v={{ filemtime(public_path('css/dunia.css')) }}">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
@@ -132,7 +132,7 @@
   </div>
 </footer>
 <a class="wafab" href="{{ $waHi }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
-<script src="{{ asset('js/dunia.js') }}" defer></script>
+<script src="{{ asset('js/dunia.js') }}?v={{ filemtime(public_path('js/dunia.js')) }}" defer></script>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="https://wa.me"]');if(!a)return;
 if(window.gtag)gtag('event','generate_lead',{method:'whatsapp',link_text:a.textContent.trim()});

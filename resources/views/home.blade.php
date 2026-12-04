@@ -13,19 +13,21 @@
       </div>
       <ul class="chips rv" style="--d:.24s"><li>Domain &amp; panel admin</li><li>Rapi di HP</li><li>Siap SEO</li></ul>
     </div>
+    @php($__w = collect(config('dunia.portfolio'))->filter(fn($w) => !empty($w['img']))->groupBy('cat'))
+    @php($hs = $__w->map->first()->values()->merge($__w->map(fn($g) => $g->get(1))->filter()->values())->values())
     <div class="herovis" aria-hidden="true">
       <span class="glow"></span>
       <span class="ring r1"></span><span class="ring r2"></span>
       <div class="laptop">
         <div class="lscreen">
-          <div class="bar"><i></i><i></i><i></i><em>duniawebsite.com</em></div>
-          <div class="site">
-            <div class="snav"><span class="sl"></span><span class="sm"></span><span class="sm"></span><span class="sm"></span><span class="sp"></span></div>
-            <div class="shero">
-              <div class="stx"><b></b><b></b><b class="t"></b><span></span></div>
-              <img src="{{ asset('images/logo-icon.png') }}" alt="" width="120" height="134">
+          <div class="bar"><i></i><i></i><i></i><em data-hs-url>duniawebsite.com</em></div>
+          <div class="hs" data-hs data-step="0" data-label>
+            @foreach($hs as $k => $w)
+            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" data-name="{{ $w['title'] }}" data-pkg="Paket {{ config('dunia.portfolio_categories.'.$w['cat']) }}" data-host="{{ parse_url($w['url'], PHP_URL_HOST) }}">
+              <img src="{{ asset($w['img']) }}" alt="" width="1000" height="520" decoding="async" @if($k > 0) loading="lazy" @else fetchpriority="high" @endif>
             </div>
-            <div class="scards"><div></div><div></div><div></div></div>
+            @endforeach
+            <div class="hs-cap"><b data-cap-name>{{ $hs[0]['title'] }}</b><small data-cap-pkg>Paket {{ config('dunia.portfolio_categories.'.$hs[0]['cat']) }}</small></div>
           </div>
         </div>
         <div class="lbase"></div>
@@ -33,13 +35,13 @@
       <div class="phone">
         <div class="notch"></div>
         <div class="pscr">
-          <div class="ph-hero"><b></b><b></b><span></span></div>
-          <div class="ph-cards"><div></div><div></div><div></div><div></div></div>
+          <div class="hs phs" data-hs data-step="0">
+            @foreach(config('dunia.phone_shots') as $k => $img)
+            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}"><img src="{{ asset($img) }}" alt="" width="480" height="948" decoding="async" @if($k > 0) loading="lazy" @endif></div>
+            @endforeach
+          </div>
         </div>
       </div>
-      <div class="fcard fc1"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/></svg></span><span>Pesan baru masuk<small>via tombol WhatsApp</small></span></div>
-      <div class="fcard fc2"><span class="fi"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><span>Pembayaran berhasil<small>otomatis lewat Midtrans</small></span></div>
-      <div class="fcard fc3"><span class="fi"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span>Cepat dibuka<small>ringan &amp; responsif</small></span></div>
     </div>
   </div>
   <div class="wave"></div>
@@ -139,14 +141,32 @@
       <div class="cbtns"><button type="button" class="cbtn" data-dir="-1" aria-label="Sebelumnya">←</button><button type="button" class="cbtn" data-dir="1" aria-label="Berikutnya">→</button></div>
     </div>
     <div class="car" data-car tabindex="0" aria-label="Contoh desain">
-      @foreach(config('dunia.portfolio') as $i => $w)
+      @foreach(collect(config('dunia.portfolio'))->unique('cat')->values() as $i => $w)
         @include('partials.mock', ['i' => $i, 'w' => $w])
+      @endforeach
+    </div>
+    <p class="center rv" style="text-align:center;margin-top:8px"><a class="btn" href="{{ route('portofolio') }}">Lihat semua {{ count(config('dunia.portfolio')) }} contoh <span class="arr">→</span></a></p>
+  </div>
+</section>
+
+@if(count(config('dunia.testimonials')))
+<section id="testimoni">
+  <div class="wrap">
+    <div class="head center rv"><span class="eyebrow">Testimoni</span><h2>Kata <span class="gt">klien kami</span></h2></div>
+    <p class="lead center rv">Pengalaman mereka yang sudah memakai jasa Dunia Website.</p>
+    <div class="qgrid">
+      @foreach(config('dunia.testimonials') as $i => $t)
+      <figure class="qcard rv" style="--d:{{ $i * .08 }}s">
+        <blockquote>{{ $t['text'] }}</blockquote>
+        <figcaption><span class="qav" aria-hidden="true">{{ mb_strtoupper(mb_substr($t['name'], 0, 1)) }}</span><span><b>{{ $t['name'] }}</b><small>{{ $t['role'] }}</small></span></figcaption>
+      </figure>
       @endforeach
     </div>
   </div>
 </section>
+@endif
 
-<section id="faq">
+<section id="faq" class="alt">
   <div class="wrap two-c faqw">
     <div class="rv">
       <span class="eyebrow">FAQ</span>
