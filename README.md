@@ -1,101 +1,255 @@
+<div align="center">
+
+<img src="public/images/logo.png" alt="Dunia Website Logo" width="160">
+
 # Dunia Website
 
-Website resmi **Dunia Website**, layanan jasa pembuatan website untuk UMKM hingga perusahaan di Yogyakarta dan seluruh Indonesia. Dibangun dengan **Laravel 12** sebagai sumber template & data terpusat (`config/dunia.php`), diekspor menjadi situs statis berkecepatan tinggi di **Vercel Edge CDN**, dan terhubung langsung ke backend **Supabase (PostgreSQL, Auth, RLS, Storage)**.
+Jasa pembuatan website untuk UMKM, klinik, properti, kuliner, hingga toko online dengan payment gateway Midtrans.
+Dibangun dengan **Laravel 12**, diekspor menjadi static site di **Vercel Edge CDN**, dan terhubung langsung ke backend **Supabase (PostgreSQL + Auth + RLS + Storage)**.
 
-- **Domain Production:** `https://xar.biz.id` (dan `https://www.xar.biz.id`)
-- **Panel Admin:** `https://xar.biz.id/admin`
-- **Repository:** `https://github.com/Seli-Indonesia/dunia-website`
-- **Lokasi Kantor:** Jln. Ngadinegaran MJ III No. 144, Mantrijeron, Kota Yogyakarta, DIY 55143
-- **Kontak:** WhatsApp `+62 878-1065-6600` · Instagram `@duniawebsite.official` · Email `duniawebsite02@gmail.com`
+<p>
+  <a href="https://xar.biz.id"><img src="https://img.shields.io/badge/Live-xar.biz.id-0F6BFF?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Site"></a>
+  <img src="https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 12">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/Database-Supabase%20PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
+  <img src="https://img.shields.io/badge/Portofolio-35%20Demo%20Live-14B8A6?style=for-the-badge" alt="35 Portofolio">
+</p>
+
+<p>
+  <a href="https://xar.biz.id">Buka Website Live</a> ·
+  <a href="https://xar.biz.id/portofolio">Galeri 35 Portofolio</a> ·
+  <a href="https://xar.biz.id/layanan-paket">Paket &amp; Harga</a> ·
+  <a href="https://xar.biz.id/kontak">Kontak</a> ·
+  <a href="#arsitektur-sistem">Arsitektur</a> ·
+  <a href="#setup-lokal">Setup Lokal</a>
+</p>
+
+</div>
 
 ---
 
-## Ringkasan Fitur & Konten Website
+## Pratinjau Tampilan
 
-### 1. Daftar Rute & Halaman
+<div align="center">
+  <a href="https://xar.biz.id">
+    <img src="docs/preview-home.png" alt="Tampilan Beranda Dunia Website di xar.biz.id" width="100%">
+  </a>
+</div>
 
-| Rute | Output Statis | Fungsi |
+<br>
+
+<table>
+  <tr>
+    <td width="33.3%" align="center">
+      <a href="https://fitness-club-green.vercel.app">
+        <img src="public/images/portofolio/pulse-fitness-club.webp" alt="PULSE Fitness Club" width="100%">
+      </a>
+      <br><sub><b>PULSE Fitness Club</b> · Paket Company</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <a href="https://kencana-dining.vercel.app">
+        <img src="public/images/portofolio/kencana-dining.webp" alt="Kencana Dining" width="100%">
+      </a>
+      <br><sub><b>Kencana Dining</b> · Paket Premium</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <a href="https://01-kinetix.vercel.app">
+        <img src="public/images/portofolio/kinetix.webp" alt="Kinetix" width="100%">
+      </a>
+      <br><sub><b>Kinetix</b> · Paket Pro</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Fitur Utama
+
+- **Sumber Data Tunggal:** Seluruh konten paket, 35 portofolio, 5 mobile `phone_shots`, FAQ, blog, SEO JSON-LD, dan testimoni terpusat di [`config/dunia.php`](config/dunia.php).
+- **Hero Slideshow Interaktif:** Frame laptop dan ponsel di beranda memutar contoh portofolio nyata secara bergantian lengkap dengan URL domain masing-masing demo.
+- **Pencari Paket & Filter Kategori:** Kalkulator rekomendasi kebutuhan di `/layanan-paket` serta filter kategori paket interaktif di `/portofolio`.
+- **Form Kontak Multi-Kanal (`/kontak`):** Pengunjung dapat mengirim pesan lewat **WhatsApp**, **simpan langsung ke database web (`dw_inquiries`)**, atau **Email** sekaligus tercatat ke Supabase.
+- **Panel Admin Supabase (`/admin`):** Manajemen pesan masuk (`baru`, `dihubungi`, `diproses`, `selesai`, `arsip`), ubah harga & status aktif paket, dan tambah/hapus testimoni secara realtime.
+- **Static Export SEO-Ready:** Skrip [`scripts/build-static.php`](scripts/build-static.php) merender semua rute Laravel ke HTML statis berkecepatan CDN lengkap dengan `canonical`, Open Graph, `ProfessionalService` + `FAQPage` JSON-LD, `sitemap.xml`, dan `robots.txt`.
+
+---
+
+## Arsitektur Sistem
+
+```mermaid
+flowchart LR
+  subgraph Build["Source & Build (Lokal / Dev)"]
+    CFG["config/dunia.php + Blade Views"] --> GEN["scripts/build-static.php"]
+    GEN --> DIST["dist/ Static HTML + Assets"]
+  end
+
+  subgraph Edge["Production Hosting"]
+    CF["Cloudflare DNS (xar.biz.id)"] --> VERCEL["Vercel Edge CDN (vercel.json)"]
+    DIST --> VERCEL
+  end
+
+  subgraph Backend["Supabase Backend (PostgreSQL + Auth + RLS)"]
+    REST["PostgREST API (/rest/v1/*)"]
+    AUTH["Supabase Auth (/auth/v1/token)"]
+    DB[("dw_packages · dw_portfolio\ndw_testimonials · dw_inquiries\ndw_profiles")]
+    RPC["RPC dw_health()"]
+    ST["Bucket dw-media"]
+    REST --> DB
+    AUTH --> DB
+    RPC --> DB
+  end
+
+  VERCEL -->|"Sinkron harga & testimoni"| REST
+  VERCEL -->|"/kontak submit inquiry"| REST
+  VERCEL -->|"/admin login & CRUD"| AUTH
+  VERCEL -->|"/admin kelola data"| REST
+```
+
+---
+
+## Paket Layanan & Harga
+
+| Paket | Harga | Tagline | Fitur Termasuk |
+|---|---|---|---|
+| **Landing** | **Rp 100.000** | Satu halaman untuk satu tujuan | 1 halaman, domain tidak termasuk, tampil rapi di HP |
+| **Company** | **Rp 500.000** | Satu halaman lengkap dengan domain | 1 halaman, domain termasuk, tampil rapi di HP |
+| **Medium** *(Populer)* | **Rp 1.500.000** | Isi website bisa Anda ubah sendiri | 5 halaman bebas, domain termasuk, panel admin |
+| **Premium** | **Rp 3.500.000** | Mulai berjualan online | Semua fitur Medium, katalog & sistem online shop |
+| **Pro** | **Rp 5.000.000** | Toko online pembayaran otomatis | Semua fitur Premium, payment gateway Midtrans, integrasi ongkir, live chat |
+
+---
+
+## Galeri 35 Portofolio Live
+
+Total **35 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 paket, plus **5 screenshot tampilan ponsel** (`phone_shots`) di hero beranda.
+
+<details>
+<summary><b>Landing (3)</b> · klik untuk lihat daftar</summary>
+
+| Nama Proyek | Demo Live | Thumbnail |
 |---|---|---|
-| `/` | `dist/index.html` | Beranda: hero slideshow laptop & HP, ringkasan 4 metrik, tab layanan, keunggulan, marquee teknologi, pencari paket + 5 paket harga, alur 4 langkah, carousel portofolio, testimoni klien, dan FAQ. |
-| `/tentang-kami` | `dist/tentang-kami.html` | Profil Dunia Website, visi, 4 misi berikon SVG, dan marquee teknologi. |
-| `/layanan-paket` | `dist/layanan-paket.html` | Detail 4 jenis layanan, 5 kartu paket harga, kalkulator pencari paket interaktif, dan FAQ. |
-| `/portofolio` | `dist/portofolio.html` | Galeri **35 contoh website** lintas 5 paket dengan filter kategori interaktif (`Semua`, `Landing`, `Company`, `Medium`, `Premium`, `Pro`) dan tautan langsung ke demo live. |
-| `/cara-order` | `dist/cara-order.html` | Panduan 4 langkah pemesanan, checklist materi yang perlu disiapkan klien, dan kanal konsultasi. |
-| `/blog` | `dist/blog.html` | Daftar artikel edukasi website usaha. |
-| `/blog/{slug}` | `dist/blog/*.html` | Halaman detail artikel (`kenapa-usaha-kecil-perlu-website`, `landing-page-atau-company-profile`, `apa-itu-payment-gateway`). |
-| `/kontak` | `dist/kontak.html` | Informasi kontak, Google Maps embed, serta form pesan multi-kanal (**WhatsApp**, **simpan langsung ke Supabase**, dan **Email**). |
-| `/admin` | `dist/admin.html` | Panel admin internal (dilindungi `noindex, nofollow` & Supabase Auth RLS) untuk kelola pesan masuk, harga paket, dan testimoni. |
-| `/layanan`, `/paket` | HTTP 308 -> `/layanan-paket` | Redirect permanen kompatibilitas rute lama. |
-| `/testimoni` | HTTP 308 -> `/cara-order` | Redirect permanen kompatibilitas rute lama. |
-| `/sitemap.xml`, `/robots.txt` | Root XML & TXT | Peta situs dan aturan crawler SEO untuk domain `xar.biz.id`. |
+| Coach Dedi | https://personal-trainer-ivory-two.vercel.app | `public/images/portofolio/coach-dedi.webp` |
+| Lumière Pilates Studio | https://studio-pilates-sepia.vercel.app | `public/images/portofolio/lumiere-pilates.webp` |
+| Shanti Yoga | https://studio-yoga-wine.vercel.app | `public/images/portofolio/shanti-yoga.webp` |
 
-### 2. Paket Layanan & Harga (`config/dunia.php` + `dw_packages`)
+</details>
 
-| Paket | Harga | Cakupan Utama |
+<details>
+<summary><b>Company (7)</b> · klik untuk lihat daftar</summary>
+
+| Nama Proyek | Demo Live | Thumbnail |
 |---|---|---|
-| **Landing** | Rp 100.000 | 1 halaman promosi, rapi di HP, tanpa domain bawaan. |
-| **Company** | Rp 500.000 | 1 halaman lengkap profil usaha, sudah termasuk domain, rapi di HP. |
-| **Medium** *(Paling dipilih)* | Rp 1.500.000 | Halaman bebas sesuai kebutuhan, termasuk domain dan panel admin untuk ubah konten mandiri. |
-| **Premium** | Rp 3.500.000 | Semua fitur Medium + katalog produk & sistem pemesanan toko online (`Online shop`). |
-| **Pro** | Rp 5.000.000 | Semua fitur Premium + payment gateway Midtrans, integrasi ongkos kirim otomatis, dan live chat. |
+| PULSE Fitness Club | https://fitness-club-green.vercel.app | `public/images/portofolio/pulse-fitness-club.webp` |
+| IRONWORKS Gym Center | https://gym-center-wheat.vercel.app | `public/images/portofolio/ironworks-gym-center.webp` |
+| Karya Bumi Konstruksi | https://1-kontraktor-bangunan.vercel.app | `public/images/portofolio/karya-bumi.webp` |
+| Nusantara Marga | https://2-infrastruktur.vercel.app | `public/images/portofolio/nusantara-marga.webp` |
+| Rumahku Baru | https://3-jasa-renovasi.vercel.app | `public/images/portofolio/rumahku-baru.webp` |
+| Dalam Studio | https://4-kontraktor-interior.vercel.app | `public/images/portofolio/dalam-studio.webp` |
+| Menara Utama | https://5-konstruksi-komersial.vercel.app | `public/images/portofolio/menara-utama.webp` |
 
-### 3. Portofolio, Testimoni, Teknologi & FAQ
+</details>
 
-- **Portofolio (35 Proyek Contoh):**
-  - `Landing` (3): Coach Dedi, Lumière Pilates Studio, Shanti Yoga.
-  - `Company` (7): PULSE Fitness Club, IRONWORKS Gym Center, Karya Bumi Konstruksi, Nusantara Marga, Rumahku Baru, Dalam Studio, Menara Utama.
-  - `Medium` (12): Harapan Medika Hospital, Nala Family Clinic, Arta Dental Studio, Labolink Clinical Lab, Rumah Bunda, Atelier Kubus, Rumah Lembut, Taman Lestari, Pradana & Partners, minimalis.id, Kreasia, Nara Writing Hub.
-  - `Premium` (5): Kencana Dining, Kala Roastery, Crumb & Co, Kuroi Ramen, Verdant Kitchen.
-  - `Pro` (8): Kinetix, KasBuku, RuangKerja, Sorot, LacakPro, CodeCraft, DevExpert, ProNet.
-  - Seluruh thumbnail tersimpan lokal di `public/images/portofolio/` (`.webp`) ditambah 5 screenshot mobile (`phone_shots`) untuk slider HP di hero beranda.
-- **Testimoni (3 entri awal):** Riyan (Personal Trainer), Putra (Rumah Sakit/Klinik), Alif (Konstruksi), dapat dikelola dinamis dari panel `/admin`.
-- **Teknologi:** PHP, Node.js, MySQL, HTML, CSS, JavaScript, Bootstrap, Git, Laravel (`public/images/tech/*.svg`).
-- **FAQ (4 pertanyaan):** Lama pengerjaan, aturan domain pada paket Landing, akses ubah konten via panel admin, dan alur upgrade paket.
+<details>
+<summary><b>Medium (12)</b> · klik untuk lihat daftar</summary>
+
+| Nama Proyek | Demo Live | Thumbnail |
+|---|---|---|
+| Harapan Medika Hospital | https://fitness-club-seven-xi.vercel.app | `public/images/portofolio/harapan-medika.webp` |
+| Nala Family Clinic | https://gym-center-flame.vercel.app | `public/images/portofolio/nala-family-clinic.webp` |
+| Arta Dental Studio | https://klinikgigi-nine.vercel.app | `public/images/portofolio/arta-dental-studio.webp` |
+| Labolink Clinical Lab | https://studio-pilates-theta.vercel.app | `public/images/portofolio/labolink-clinical-lab.webp` |
+| Rumah Bunda | https://rumah-bunda-pusat-kesehatan.vercel.app | `public/images/portofolio/rumah-bunda.webp` |
+| Atelier Kubus | https://1-studio-arsitektur-1.vercel.app | `public/images/portofolio/atelier-kubus.webp` |
+| Rumah Lembut | https://2-desain-interior-1.vercel.app | `public/images/portofolio/rumah-lembut.webp` |
+| Taman Lestari | https://3-landscape-architecture-roan.vercel.app | `public/images/portofolio/taman-lestari.webp` |
+| Pradana & Partners | https://4-konsultan-arsitektur-1.vercel.app | `public/images/portofolio/pradana-partners.webp` |
+| minimalis.id | https://5-desain-rumah-minimalis-indol.vercel.app | `public/images/portofolio/minimalis-id.webp` |
+| Kreasia | https://websubkategori1-6xhty77dd-porto101.vercel.app/ | `public/images/portofolio/kreasia.webp` |
+| Nara Writing Hub | https://websubkategori3.vercel.app/ | `public/images/portofolio/nara-writing-hub.webp` |
+
+</details>
+
+<details>
+<summary><b>Premium (5)</b> · klik untuk lihat daftar</summary>
+
+| Nama Proyek | Demo Live | Thumbnail |
+|---|---|---|
+| Kencana Dining | https://kencana-dining.vercel.app | `public/images/portofolio/kencana-dining.webp` |
+| Kala Roastery | https://kala-roastery-cyan.vercel.app | `public/images/portofolio/kala-roastery.webp` |
+| Crumb & Co | https://crumb-and-co-sable.vercel.app | `public/images/portofolio/crumb-and-co.webp` |
+| Kuroi Ramen | https://kuroi-ramen.vercel.app | `public/images/portofolio/kuroi-ramen.webp` |
+| Verdant Kitchen | https://verdant-kitchen-two.vercel.app | `public/images/portofolio/verdant-kitchen.webp` |
+
+</details>
+
+<details>
+<summary><b>Pro (8)</b> · klik untuk lihat daftar</summary>
+
+| Nama Proyek | Demo Live | Thumbnail |
+|---|---|---|
+| Kinetix | https://01-kinetix.vercel.app | `public/images/portofolio/kinetix.webp` |
+| KasBuku | https://02-kasbuku.vercel.app | `public/images/portofolio/kasbuku.webp` |
+| RuangKerja | https://03-ruangkerja.vercel.app | `public/images/portofolio/ruangkerja.webp` |
+| Sorot | https://04-sorot.vercel.app | `public/images/portofolio/sorot.webp` |
+| LacakPro | https://05-lacakpro.vercel.app/demo | `public/images/portofolio/lacakpro.webp` |
+| CodeCraft | https://websubkategori2.vercel.app | `public/images/portofolio/codecraft.webp` |
+| DevExpert | https://websubkategori4.vercel.app/ | `public/images/portofolio/devexpert.webp` |
+| ProNet | https://websubkategori5.vercel.app/ | `public/images/portofolio/pronet.webp` |
+
+</details>
 
 ---
 
-## Arsitektur Teknis & Backend Supabase
+## Peta Rute & Konten
 
-### 1. Stack Aplikasi
-
-- **Template & Data Engine:** Laravel 12 (`routes/web.php`, `config/dunia.php`, `resources/views/*.blade.php`).
-- **Frontend Styling & Script:** Vanilla CSS (`public/css/dunia.css`) + Vanilla JS (`public/js/dunia.js`), font `Plus Jakarta Sans`, cache-busting `?v={{ filemtime(...) }}`.
-- **Static CDN Hosting:** Vercel (`vercel.json` + `dist/`), di-generate dari Blade + Laravel kernel oleh `scripts/build-static.php` agar 100% rute memiliki `<link rel="canonical">`, JSON-LD `ProfessionalService` + `FAQPage`, Open Graph, `sitemap.xml`, dan `robots.txt` mengarah ke `https://xar.biz.id`.
-- **DNS & SSL:** Cloudflare DNS-only (`A xar.biz.id -> 76.76.21.21`, `CNAME www -> cname.vercel-dns.com`), HTTPS/TLS dikelola Vercel Edge, sementara record MX/SPF/DKIM email domain tetap dipertahankan.
-
-### 2. Skema Database Supabase (`supabase/schema.sql`)
-
-Database berjalan di Supabase PostgreSQL (dikonfigurasi melalui env `SUPABASE_URL` dan `SUPABASE_ANON_KEY`) dengan **Row Level Security (RLS)** aktif di semua tabel:
-
-- `public.dw_profiles`: profil akun admin (`id`, `email`, `full_name`, `role`), dibaca lewat helper `public.dw_role()` (`SECURITY DEFINER`).
-- `public.dw_packages`: daftar paket harga (`slug`, `name`, `price`, `subtitle`, `popular`, `features`, `sort_order`, `active`). Public (`anon`) hanya bisa `SELECT` data `active = true`; `admin` punya akses penuh.
-- `public.dw_portfolio`: daftar 35 contoh website (`title`, `cat`, `url`, `img`, `sort_order`, `active`). Public `SELECT` aktif, `admin` CRUD penuh.
-- `public.dw_testimonials`: daftar testimoni klien (`name`, `role`, `quote`, `sort_order`, `active`). Public `SELECT` aktif, `admin` CRUD penuh.
-- `public.dw_inquiries`: penyimpanan pesan/order dari `/kontak` (`nama`, `usaha`, `paket`, `pesan`, `channel` `'whatsapp' | 'email' | 'web' | 'paket'`, `page_url`, `status` `'baru' | 'dihubungi' | 'diproses' | 'selesai' | 'arsip'`).
-  - **Proteksi RLS:** Visitor `anon` diizinkan `INSERT` (mengirim pesan baru), namun **diblokir `SELECT`/`UPDATE`/`DELETE`** agar data calon klien tidak bocor ke publik. Hanya user login admin (`dw_role() = 'admin'`) yang bisa membaca, mengubah status, dan menghapus inquiry melalui `/admin`.
-- **RPC & Storage:**
-  - `public.dw_health()`: fungsi RPC publik (`anon`) yang mengembalikan ringkasan jumlah paket, portofolio, dan testimoni aktif (`{"ok":true,"packages":5,"portfolio":35,"testimonials":3}`).
-  - Bucket publik `dw-media`: disiapkan untuk aset media tambahan tanpa mengganggu bucket lain di project.
-
-### 3. Integrasi Client & Sinkronisasi Live (`public/js/dunia.js`)
-
-- Blade menyuntikkan `<meta name="dw-sb-url">` dan `<meta name="dw-sb-key">` (hanya `anon` public key, tanpa `service_role`) dari `config('dunia.supabase')`.
-- Saat halaman dimuat, `window.DuniaSB` melakukan sinkronisasi latar belakang ke PostgREST (`dw_packages` & `dw_testimonials`) sehingga perubahan harga/testimoni dari `/admin` langsung muncul di frontend tanpa redeploy.
-- Halaman `/kontak` mencatat setiap pengiriman form (**Kirim lewat WhatsApp**, **Kirim pesan di web**, maupun **Kirim lewat email**) ke `POST /rest/v1/dw_inquiries`.
-- Panel `/admin` mendukung login email/password Supabase Auth, auto-refresh JWT token saat HTTP 401/406, filter status pesan, ubah status realtime, konfirmasi hapus 2-klik, edit harga/status aktif paket, serta tambah/hapus testimoni.
+| Rute | Keterangan | Status / Redirect |
+|---|---|---|
+| `/` | Beranda lengkap + hero slideshow, metrik, layanan, paket, cara kerja, carousel portofolio, testimoni, FAQ | `200 OK` |
+| `/tentang-kami` | Profil Dunia Website, visi, 4 misi, marquee teknologi | `200 OK` |
+| `/layanan-paket` | 4 tab layanan, 5 kartu paket, pencari paket, FAQ | `200 OK` |
+| `/portofolio` | Galeri 35 portofolio + filter kategori (`Semua`, `Landing`, `Company`, `Medium`, `Premium`, `Pro`) | `200 OK` |
+| `/cara-order` | 4 langkah pemesanan & checklist materi | `200 OK` |
+| `/blog` & `/blog/{slug}` | 3 artikel edukasi usaha (`kenapa-usaha-kecil-perlu-website`, `landing-page-atau-company-profile`, `apa-itu-payment-gateway`) | `200 OK` |
+| `/kontak` | Kontak langsung, Google Maps embed, form WhatsApp / Simpan ke Web / Email | `200 OK` |
+| `/admin` | Panel kelola pesan masuk, harga paket, & testimoni (dilindungi `noindex, nofollow` & Supabase Auth) | `200 OK` |
+| `/layanan`, `/paket` | Rute kompatibilitas versi awal | `308 -> /layanan-paket` |
+| `/testimoni` | Rute kompatibilitas versi awal | `308 -> /cara-order` |
+| `/sitemap.xml`, `/robots.txt` | Peta situs XML & konfigurasi crawler SEO | `200 OK` |
 
 ---
 
-## Panduan Menjalankan Secara Lokal
+## Backend Supabase & Keamanan RLS
+
+Skema lengkap tersedia di [`supabase/schema.sql`](supabase/schema.sql) (PostgreSQL + RLS + fungsi `SECURITY DEFINER`):
+
+| Objek | Peran | Kebijakan RLS |
+|---|---|---|
+| `public.dw_profiles` | Profil user admin (`role`: `admin`, `staff`, `viewer`) | User baca profil sendiri atau `dw_role() = 'admin'` |
+| `public.dw_packages` | Master 5 paket harga | `anon` baca `active = true`; `admin` akses penuh |
+| `public.dw_portfolio` | Master 35 proyek portofolio | `anon` baca `active = true`; `admin` akses penuh |
+| `public.dw_testimonials` | Master testimoni klien | `anon` baca `active = true`; `admin` akses penuh |
+| `public.dw_inquiries` | Log pesan masuk dari `/kontak` (`baru` s.d. `arsip`) | `anon` **hanya boleh `INSERT`**; **`SELECT`/`UPDATE`/`DELETE` eksklusif `admin`** |
+| `public.dw_health()` | RPC health check publik (`anon`) | Mengembalikan jumlah paket, portofolio, dan testimoni aktif |
+| Bucket `dw-media` | Bucket Storage publik untuk aset tambahan | Dikelola via Supabase Storage API |
+
+> **Kebersihan Secret Repository:**
+> File `.env`, `.env.*`, `/dist`, `/.vercel`, dan `database/*.sqlite` dikecualikan lewat `.gitignore`.
+> Jangan pernah meng-commit `SUPABASE_SERVICE_ROLE_KEY`, Personal Access Token (`sbp_...`), API token cloud/registrar, atau password admin ke repository.
+
+---
+
+## Setup Lokal
 
 ### Prasyarat
 
 - PHP >= 8.2 & Composer
-- Ekstensi SQLite aktif (untuk dev Laravel standar)
+- Ekstensi `pdo_sqlite` aktif untuk database dev lokal
 
-### Menjalankan Mode Laravel Dev
+### Menjalankan Server Development
 
 ```bash
+git clone https://github.com/Seli-Indonesia/dunia-website.git
+cd dunia-website
 cp .env.example .env
 mkdir -p database && touch database/database.sqlite
 composer install --no-interaction
@@ -103,7 +257,7 @@ php artisan key:generate
 php artisan migrate --force
 ```
 
-Tambahkan variabel berikut di `.env` lokal:
+Lengkapi konfigurasi `.env` lokal Anda:
 
 ```env
 APP_URL=http://127.0.0.1:8000
@@ -111,58 +265,63 @@ SUPABASE_URL=https://<project-ref>.supabase.co
 SUPABASE_ANON_KEY=<supabase-legacy-anon-jwt>
 ```
 
-Lalu jalankan server lokal:
+Jalankan server pengembangan Laravel:
 
 ```bash
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Buka `http://127.0.0.1:8000` (beranda) atau `http://127.0.0.1:8000/admin` (panel admin).
-
 ---
 
-## Build Statis & Deploy ke Vercel
+## Build Statis & Deploy Vercel
 
-Proyek menyediakan skrip `scripts/build-static.php` untuk mengekspor seluruh rute Laravel + aset `public/` ke folder `dist/` yang siap dilayani CDN statis Vercel sesuai `vercel.json`:
+Gunakan [`scripts/build-static.php`](scripts/build-static.php) untuk membangun folder `dist/` yang akan diunggah ke Vercel Edge CDN (dikontrol oleh [`vercel.json`](vercel.json) dan [`.vercelignore`](.vercelignore)):
 
 ```bash
 APP_URL=https://xar.biz.id php scripts/build-static.php
 vercel --prod --yes
 ```
 
-File konfigurasi Vercel (`vercel.json`) mengatur:
-- `outputDirectory: "dist"`, `cleanUrls: true`, `trailingSlash: false`
-- Redirect permanen `/layanan`, `/paket` -> `/layanan-paket` dan `/testimoni` -> `/cara-order`
-- Header `X-Robots-Tag: noindex, nofollow` pada `/admin`
-
----
-
-## Struktur Direktori Penting
+<details>
+<summary><b>Struktur Direktori Proyek</b></summary>
 
 ```text
 dunia-website/
-├── config/dunia.php              # Data utama brand, layanan, paket, 35 portofolio, FAQ, testimoni, kontak, env Supabase
+├── config/dunia.php              # Pusat data paket, 35 portofolio, FAQ, testimoni, blog, SEO, kontak, & config Supabase
+├── docs/preview-home.png         # Screenshot pratinjau beranda live untuk README
 ├── public/
-│   ├── css/dunia.css             # Stylesheet utama + gaya panel admin responsif
-│   ├── js/dunia.js               # Interaksi UI (tab, pencari paket, filter portofolio, slider) + DuniaSB Supabase client
-│   └── images/                   # Logo, OG, ikon teknologi SVG, dan 40 file .webp portofolio (desktop & phone_shots)
+│   ├── css/dunia.css             # Stylesheet utama, slider hero, galeri filter, & UI panel admin responsif
+│   ├── js/dunia.js               # Interaksi UI + window.DuniaSB (PostgREST inquiry & live catalog hydration)
+│   └── images/                   # Logo, OG, 9 ikon teknologi SVG, & 40 file .webp portofolio (desktop + phone_shots)
 ├── resources/views/
-│   ├── layouts/app.blade.php     # Layout utama, SEO JSON-LD, meta Supabase, navbar & footer
+│   ├── layouts/app.blade.php     # Layout utama, JSON-LD SEO, meta Supabase, navbar & footer
 │   ├── home.blade.php            # Beranda utama
-│   ├── kontak.blade.php          # Halaman kontak multi-kanal + Supabase inquiry insert
-│   ├── admin.blade.php           # Panel admin Supabase Auth + manajemen pesan/paket/testimoni
+│   ├── tentang.blade.php         # Profil, visi, misi berikon SVG, & teknologi
+│   ├── layanan-paket.blade.php   # Layanan & pencari paket
 │   ├── portofolio.blade.php      # Galeri 35 portofolio + filter interaktif
+│   ├── cara-order.blade.php      # Panduan pemesanan 4 langkah
+│   ├── blog.blade.php            # Indeks artikel
+│   ├── blog-show.blade.php       # Detail artikel
+│   ├── kontak.blade.php          # Form multi-kanal (WhatsApp, Supabase, Email) & Google Maps
+│   ├── admin.blade.php           # Panel admin (Supabase Auth + auto-refresh JWT + CRUD inquiry/paket/testimoni)
 │   └── partials/                 # Komponen mock card, packages, services, steps, tech
-├── routes/web.php                # Definisi seluruh rute halaman, sitemap.xml, robots.txt
+├── routes/web.php                # Definisi rute web, sitemap.xml, & robots.txt
 ├── scripts/build-static.php      # Generator static export Laravel -> dist/
-├── supabase/schema.sql           # Skema PostgreSQL, fungsi SECURITY DEFINER, RLS policies, & RPC dw_health()
-├── vercel.json                   # Konfigurasi static CDN, cleanUrls, redirects, dan header Vercel
-└── .vercelignore                 # Pengecualian file backend/vendor saat upload deployment Vercel
+├── supabase/schema.sql           # DDL PostgreSQL, dw_role(), kebijakan RLS, & dw_health()
+├── vercel.json                   # Konfigurasi cleanUrls, redirects 308, & header X-Robots-Tag
+└── .vercelignore                 # Mengecualikan vendor/env/database saat upload ke Vercel
 ```
+
+</details>
 
 ---
 
-## Catatan Keamanan
+## Kontak & Informasi Usaha
 
-- **Jangan pernah** menaruh `SUPABASE_SERVICE_ROLE_KEY`, Personal Access Token (`sbp_...`), password admin, atau `.env` ke dalam repository Git.
-- Hanya `SUPABASE_URL` dan `SUPABASE_ANON_KEY` yang terekspos di client, sedangkan akses baca/tulis sensitif (`dw_inquiries` SELECT/UPDATE/DELETE serta perubahan `dw_packages`/`dw_testimonials`) dibatasi oleh RLS khusus role `admin` di `dw_profiles`.
+| Kanal | Detail |
+|---|---|
+| **Website Live** | https://xar.biz.id |
+| **WhatsApp** | +62 878-1065-6600 |
+| **Instagram** | `@duniawebsite.official` |
+| **Email** | `duniawebsite02@gmail.com` |
+| **Alamat Kantor** | Jln. Ngadinegaran MJ III No. 144, Mantrijeron, Kota Yogyakarta, DIY 55143 |
