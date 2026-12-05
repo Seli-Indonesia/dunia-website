@@ -84,3 +84,92 @@
     hs.forEach(function(b,k){show(b,(parseInt(b.dataset.step||0,10)+tick),b.hasAttribute('data-label'))});
   },3600);
 })();
+
+(function(){
+  var uMeta=document.querySelector('meta[name="dw-sb-url"]');
+  var kMeta=document.querySelector('meta[name="dw-sb-key"]');
+  var SB_URL=uMeta?(uMeta.getAttribute('content')||'').replace(/\/+$/,''):'';
+  var SB_KEY=kMeta?(kMeta.getAttribute('content')||''):'';
+
+  function ready(){return !!(SB_URL&&SB_KEY);}
+
+  function insertInquiry(row,keep){
+    if(!ready())return Promise.resolve(false);
+    return fetch(SB_URL+'/rest/v1/dw_inquiries',{
+      method:'POST',
+      keepalive:!!keep,
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify(row)
+    }).then(function(r){return r.ok;}).catch(function(){return false;});
+  }
+
+  function formatIdr(n){
+    return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  }
+
+  function hydratePackages(){
+    var cards=document.querySelectorAll('.pkg[data-name]');
+    if(!cards.length||!ready())return;
+    fetch(SB_URL+'/rest/v1/dw_packages?select=name,price,subtitle,active&order=sort_order.asc',{
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+    }).then(function(r){return r.ok?r.json():[];}).then(function(rows){
+      if(!Array.isArray(rows)||!rows.length)return;
+      var byName={};
+      rows.forEach(function(x){byName[x.name]=x;});
+      cards.forEach(function(el){
+        var item=byName[el.dataset.name];
+        if(!item)return;
+        el.hidden=!item.active;
+        var pr=el.querySelector('.price');
+        if(pr){
+          pr.innerHTML='';
+          var sm=document.createElement('small');sm.textContent='Rp';
+          pr.appendChild(sm);
+          pr.appendChild(document.createTextNode(formatIdr(item.price)));
+        }
+        var ds=el.querySelector('.desc');
+        if(ds&&item.subtitle)ds.textContent=item.subtitle;
+      });
+    }).catch(function(){});
+  }
+
+  function hydrateTestimonials(){
+    var grid=document.querySelector('[data-sb-testimonials]');
+    if(!grid||!ready())return;
+    fetch(SB_URL+'/rest/v1/dw_testimonials?select=name,role,quote&active=eq.true&order=sort_order.asc',{
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+    }).then(function(r){return r.ok?r.json():[];}).then(function(rows){
+      if(!Array.isArray(rows)||!rows.length)return;
+      grid.innerHTML='';
+      rows.forEach(function(t,i){
+        var fig=document.createElement('figure');
+        fig.className='qcard rv in';
+        fig.style.setProperty('--d',(i*.08)+'s');
+        var bq=document.createElement('blockquote');bq.textContent=t.quote||'';
+        var cap=document.createElement('figcaption');
+        var av=document.createElement('span');av.className='qav';av.setAttribute('aria-hidden','true');
+        av.textContent=((t.name||'?').trim().charAt(0)||'?').toUpperCase();
+        var meta=document.createElement('span');
+        var b=document.createElement('b');b.textContent=t.name||'';
+        var sm=document.createElement('small');sm.textContent=t.role||'';
+        meta.appendChild(b);meta.appendChild(sm);
+        cap.appendChild(av);cap.appendChild(meta);
+        fig.appendChild(bq);fig.appendChild(cap);
+        grid.appendChild(fig);
+      });
+    }).catch(function(){});
+  }
+
+  window.DuniaSB={
+    ready:ready,
+    url:function(){return SB_URL;},
+    anonKey:function(){return SB_KEY;},
+    insertInquiry:insertInquiry
+  };
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',function(){hydratePackages();hydrateTestimonials();});
+  }else{
+    hydratePackages();hydrateTestimonials();
+  }
+})();

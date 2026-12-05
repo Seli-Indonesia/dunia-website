@@ -31,6 +31,13 @@
 @endphp
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
+@if(!empty($noindex))
+<meta name="robots" content="noindex, nofollow">
+@endif
+@if(config('dunia.supabase.url') && config('dunia.supabase.anon_key'))
+<meta name="dw-sb-url" content="{{ config('dunia.supabase.url') }}">
+<meta name="dw-sb-key" content="{{ config('dunia.supabase.anon_key') }}">
+@endif
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
 <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
@@ -87,7 +94,7 @@
 @yield('content')
 </main>
 
-@unless(request()->routeIs('kontak'))
+@unless(!empty($hideCta) || request()->routeIs('kontak', 'admin'))
 <section class="contact">
   <div class="wrap rv">
     <span class="eyebrow">Mulai sekarang</span>

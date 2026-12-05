@@ -50,8 +50,10 @@
           <label class="full"><em class="lb">Pesan <span>*</span></em><textarea name="pesan" rows="5" placeholder="Ceritakan usaha dan website yang Anda butuhkan" required></textarea></label>
         </div>
         <p class="ferr" role="alert" hidden>Mohon isi nama dan pesan dulu ya.</p>
+        <p class="fstatus" id="kstatus" role="status" aria-live="polite" hidden></p>
         <div class="fact">
           <button class="btn" type="submit">Kirim lewat WhatsApp <span class="arr">→</span></button>
+          <button class="btn line" type="button" id="kweb">Kirim pesan di web</button>
           <button class="btn line" type="button" id="kmail">Kirim lewat email</button>
         </div>
       </form>
@@ -71,19 +73,54 @@
 <script>
 (function(){
   var f=document.getElementById('kform');if(!f)return;
-  var wa='{{ config('dunia.wa') }}',err=f.querySelector('.ferr');
-  function msg(){
-    var d=new FormData(f),n=(d.get('nama')||'').trim(),u=(d.get('usaha')||'').trim(),p=d.get('paket'),m=(d.get('pesan')||'').trim();
-    if(!n||!m){err.hidden=false;return null}err.hidden=true;
+  var wa='{{ config('dunia.wa') }}',err=f.querySelector('.ferr'),st=document.getElementById('kstatus');
+  function setStatus(kind,text){
+    if(!st)return;
+    st.className='fstatus '+kind;
+    st.textContent=text;
+    st.hidden=!text;
+  }
+  function payload(){
+    var d=new FormData(f),n=(d.get('nama')||'').trim(),u=(d.get('usaha')||'').trim(),p=(d.get('paket')||'').trim(),m=(d.get('pesan')||'').trim();
+    if(!n||!m){err.hidden=false;setStatus('','');return null}
+    err.hidden=true;
     var t='Halo Dunia Website, saya '+n+(u?' dari '+u:'')+'.';
     if(p)t+=' Saya tertarik dengan paket '+p+'.';
-    return t+'\n\n'+m;
+    return {text:t+'\n\n'+m,data:{nama:n,usaha:u,paket:p,pesan:m,page_url:location.href}};
   }
-  f.addEventListener('submit',function(e){e.preventDefault();var t=msg();if(!t)return;
+  function saveLead(data,channel,keep){
+    if(!window.DuniaSB||!window.DuniaSB.ready())return Promise.resolve(false);
+    return window.DuniaSB.insertInquiry({
+      nama:data.nama,usaha:data.usaha,paket:data.paket,pesan:data.pesan,channel:channel,page_url:data.page_url
+    },keep);
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var res=payload();if(!res)return;
     if(window.gtag)gtag('event','generate_lead',{method:'whatsapp_form'});
-    window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank','noopener')});
-  document.getElementById('kmail').addEventListener('click',function(){var t=msg();if(!t)return;
-    location.href='mailto:{{ $ct['email'] }}?subject='+encodeURIComponent('Konsultasi website')+'&body='+encodeURIComponent(t)});
+    saveLead(res.data,'whatsapp',true);
+    setStatus('ok','Pesan dicatat ke sistem dan WhatsApp sedang dibuka.');
+    window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(res.text),'_blank','noopener');
+  });
+  document.getElementById('kmail').addEventListener('click',function(){
+    var res=payload();if(!res)return;
+    saveLead(res.data,'email',true);
+    setStatus('ok','Pesan dicatat ke sistem dan aplikasi email dibuka.');
+    location.href='mailto:{{ $ct['email'] }}?subject='+encodeURIComponent('Konsultasi website')+'&body='+encodeURIComponent(res.text);
+  });
+  var kw=document.getElementById('kweb');
+  if(kw){kw.addEventListener('click',function(){
+    var res=payload();if(!res)return;
+    kw.disabled=true;
+    setStatus('wait','Mengirim pesan ke database...');
+    saveLead(res.data,'web',false).then(function(ok){
+      kw.disabled=false;
+      if(ok){f.reset();setStatus('ok','Pesan berhasil tersimpan! Tim kami akan segera menghubungi Anda.');}
+      else{setStatus('err','Gagal menyimpan pesan ke database. Silakan coba lagi atau chat WhatsApp.');}
+    }).catch(function(){
+      kw.disabled=false;
+      setStatus('err','Terjadi gangguan koneksi. Silakan coba lagi atau chat WhatsApp.');
+    });
+  });}
 })();
 </script>
 @endsection

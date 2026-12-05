@@ -11,7 +11,7 @@
     <div class="ttrack" aria-hidden="true">
       @for($k = 0; $k < 4; $k++)
         @foreach($tech as $t)
-        <span><img src="{{ asset('images/tech/'.$t['logo']) }}" alt="" width="34" height="34" loading="lazy">{{ $t['name'] }}</span>
+        <span><img src="{{ asset('images/tech/'.$t['logo']) }}" alt="" width="34" height="34" decoding="async">{{ $t['name'] }}</span>
         @endforeach
       @endfor
     </div>

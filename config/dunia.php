@@ -125,4 +125,8 @@ return [
         'region'  => 'Daerah Istimewa Yogyakarta',
         'postal'  => '55143',
     ],
+    'supabase' => [
+        'url'      => env('SUPABASE_URL', ''),
+        'anon_key' => env('SUPABASE_ANON_KEY', ''),
+    ],
 ];

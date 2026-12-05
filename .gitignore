@@ -1,8 +1,14 @@
 *.log
 .DS_Store
 .env
+.env.*
+!.env.example
 .env.backup
 .env.production
+/dist
+/.vercel
+*.local
+/database/*.sqlite
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -19,6 +25,9 @@
 /storage/*.key
 /storage/pail
 /vendor
+/.vercel
 Homestead.json
 Homestead.yaml
 Thumbs.db
+.vercel
+.env*

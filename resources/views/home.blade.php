@@ -137,7 +137,7 @@
 <section id="contoh" class="alt">
   <div class="wrap">
     <div class="carhead">
-      <div class="head rv"><span class="eyebrow">Portofolio</span><h2>Contoh desain yang bisa kami buat</h2><p class="lead" style="margin-bottom:0">Geser untuk melihat. Proyek klien akan ditampilkan di sini.</p></div>
+      <div class="head rv"><span class="eyebrow">Portofolio</span><h2>Contoh desain yang bisa kami buat</h2><p class="lead" style="margin-bottom:0">Geser untuk melihat contoh desain per kategori paket.</p></div>
       <div class="cbtns"><button type="button" class="cbtn" data-dir="-1" aria-label="Sebelumnya">←</button><button type="button" class="cbtn" data-dir="1" aria-label="Berikutnya">→</button></div>
     </div>
     <div class="car" data-car tabindex="0" aria-label="Contoh desain">
@@ -154,7 +154,7 @@
   <div class="wrap">
     <div class="head center rv"><span class="eyebrow">Testimoni</span><h2>Kata <span class="gt">klien kami</span></h2></div>
     <p class="lead center rv">Pengalaman mereka yang sudah memakai jasa Dunia Website.</p>
-    <div class="qgrid">
+    <div class="qgrid" data-sb-testimonials>
       @foreach(config('dunia.testimonials') as $i => $t)
       <figure class="qcard rv" style="--d:{{ $i * .08 }}s">
         <blockquote>{{ $t['text'] }}</blockquote>
