@@ -121,13 +121,11 @@ flowchart LR
 Total **44 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 paket, plus **5 screenshot tampilan ponsel** (`phone_shots`) di hero beranda.
 
 <details>
-<summary><b>Landing (8)</b> · klik untuk lihat daftar</summary>
+<summary><b>Landing (6)</b> · klik untuk lihat daftar</summary>
 
 | Nama Proyek | Demo Live | Thumbnail |
 |---|---|---|
-| Coach Dedi | https://personal-trainer-ivory-two.vercel.app | `public/images/portofolio/coach-dedi.webp` |
-| Lumière Pilates Studio | https://studio-pilates-sepia.vercel.app | `public/images/portofolio/lumiere-pilates.webp` |
-| Shanti Yoga | https://studio-yoga-wine.vercel.app | `public/images/portofolio/shanti-yoga.webp` |
+| WarungOnline | https://warungonline-web.vercel.app | `public/images/portofolio/warungonline.webp` |
 | AI Proyeka | https://ai-proyeka-web.vercel.app | `public/images/portofolio/ai-proyeka.webp` |
 | 9Router AI Gateway | https://9router-web.vercel.app | `public/images/portofolio/9router.webp` |
 | Kyyoa Reach | https://kyyoa-reach-web.vercel.app | `public/images/portofolio/kyyoa-reach.webp` |
@@ -137,12 +135,15 @@ Total **44 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 
 </details>
 
 <details>
-<summary><b>Company (11)</b> · klik untuk lihat daftar</summary>
+<summary><b>Company (14)</b> · klik untuk lihat daftar</summary>
 
 | Nama Proyek | Demo Live | Thumbnail |
 |---|---|---|
 | PULSE Fitness Club | https://fitness-club-green.vercel.app | `public/images/portofolio/pulse-fitness-club.webp` |
 | IRONWORKS Gym Center | https://gym-center-wheat.vercel.app | `public/images/portofolio/ironworks-gym-center.webp` |
+| Coach Dedi | https://personal-trainer-ivory-two.vercel.app | `public/images/portofolio/coach-dedi.webp` |
+| Lumière Pilates Studio | https://studio-pilates-sepia.vercel.app | `public/images/portofolio/lumiere-pilates.webp` |
+| Shanti Yoga | https://studio-yoga-wine.vercel.app | `public/images/portofolio/shanti-yoga.webp` |
 | Arta Dental Studio | https://klinikgigi-nine.vercel.app | `public/images/portofolio/arta-dental-studio.webp` |
 | Rumah Bunda | https://rumah-bunda-pusat-kesehatan.vercel.app | `public/images/portofolio/rumah-bunda.webp` |
 | Karya Bumi Konstruksi | https://1-kontraktor-bangunan.vercel.app | `public/images/portofolio/karya-bumi.webp` |
@@ -195,12 +196,11 @@ Total **44 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 
 </details>
 
 <details>
-<summary><b>Pro (2)</b> · klik untuk lihat daftar</summary>
+<summary><b>Pro (1)</b> · klik untuk lihat daftar</summary>
 
 | Nama Proyek | Demo Live | Thumbnail |
 |---|---|---|
 | Guntur Geni Gym | https://galora.web.id | `public/images/portofolio/guntur-geni.webp` |
-| WarungOnline | https://warungonline-web.vercel.app | `public/images/portofolio/warungonline.webp` |
 
 </details>
 
