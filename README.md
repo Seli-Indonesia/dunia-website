@@ -121,86 +121,86 @@ flowchart LR
 Total **44 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 paket, plus **5 screenshot tampilan ponsel** (`phone_shots`) di hero beranda.
 
 <details>
-<summary><b>Landing (4)</b> · klik untuk lihat daftar</summary>
+<summary><b>Landing (8)</b> · klik untuk lihat daftar</summary>
 
 | Nama Proyek | Demo Live | Thumbnail |
 |---|---|---|
 | Coach Dedi | https://personal-trainer-ivory-two.vercel.app | `public/images/portofolio/coach-dedi.webp` |
 | Lumière Pilates Studio | https://studio-pilates-sepia.vercel.app | `public/images/portofolio/lumiere-pilates.webp` |
 | Shanti Yoga | https://studio-yoga-wine.vercel.app | `public/images/portofolio/shanti-yoga.webp` |
+| AI Proyeka | https://ai-proyeka-web.vercel.app | `public/images/portofolio/ai-proyeka.webp` |
+| 9Router AI Gateway | https://9router-web.vercel.app | `public/images/portofolio/9router.webp` |
+| Kyyoa Reach | https://kyyoa-reach-web.vercel.app | `public/images/portofolio/kyyoa-reach.webp` |
+| DLHub Downloader | https://dlhub-web.vercel.app | `public/images/portofolio/dlhub.webp` |
 | Kyyoa Destroy | https://kyyoa-destroy-web.vercel.app | `public/images/portofolio/kyyoa-destroy.webp` |
 
 </details>
 
 <details>
-<summary><b>Company (7)</b> · klik untuk lihat daftar</summary>
+<summary><b>Company (11)</b> · klik untuk lihat daftar</summary>
 
 | Nama Proyek | Demo Live | Thumbnail |
 |---|---|---|
 | PULSE Fitness Club | https://fitness-club-green.vercel.app | `public/images/portofolio/pulse-fitness-club.webp` |
 | IRONWORKS Gym Center | https://gym-center-wheat.vercel.app | `public/images/portofolio/ironworks-gym-center.webp` |
+| Arta Dental Studio | https://klinikgigi-nine.vercel.app | `public/images/portofolio/arta-dental-studio.webp` |
+| Rumah Bunda | https://rumah-bunda-pusat-kesehatan.vercel.app | `public/images/portofolio/rumah-bunda.webp` |
 | Karya Bumi Konstruksi | https://1-kontraktor-bangunan.vercel.app | `public/images/portofolio/karya-bumi.webp` |
 | Nusantara Marga | https://2-infrastruktur.vercel.app | `public/images/portofolio/nusantara-marga.webp` |
 | Rumahku Baru | https://3-jasa-renovasi.vercel.app | `public/images/portofolio/rumahku-baru.webp` |
 | Dalam Studio | https://4-kontraktor-interior.vercel.app | `public/images/portofolio/dalam-studio.webp` |
 | Menara Utama | https://5-konstruksi-komersial.vercel.app | `public/images/portofolio/menara-utama.webp` |
+| Kencana Dining | https://kencana-dining.vercel.app | `public/images/portofolio/kencana-dining.webp` |
+| Kala Roastery | https://kala-roastery-cyan.vercel.app | `public/images/portofolio/kala-roastery.webp` |
 
 </details>
 
 <details>
-<summary><b>Medium (13)</b> · klik untuk lihat daftar</summary>
+<summary><b>Medium (21)</b> · klik untuk lihat daftar</summary>
 
 | Nama Proyek | Demo Live | Thumbnail |
 |---|---|---|
 | Harapan Medika Hospital | https://fitness-club-seven-xi.vercel.app | `public/images/portofolio/harapan-medika.webp` |
 | Nala Family Clinic | https://gym-center-flame.vercel.app | `public/images/portofolio/nala-family-clinic.webp` |
-| Arta Dental Studio | https://klinikgigi-nine.vercel.app | `public/images/portofolio/arta-dental-studio.webp` |
 | Labolink Clinical Lab | https://studio-pilates-theta.vercel.app | `public/images/portofolio/labolink-clinical-lab.webp` |
-| Rumah Bunda | https://rumah-bunda-pusat-kesehatan.vercel.app | `public/images/portofolio/rumah-bunda.webp` |
 | Atelier Kubus | https://1-studio-arsitektur-1.vercel.app | `public/images/portofolio/atelier-kubus.webp` |
 | Rumah Lembut | https://2-desain-interior-1.vercel.app | `public/images/portofolio/rumah-lembut.webp` |
 | Taman Lestari | https://3-landscape-architecture-roan.vercel.app | `public/images/portofolio/taman-lestari.webp` |
 | Pradana & Partners | https://4-konsultan-arsitektur-1.vercel.app | `public/images/portofolio/pradana-partners.webp` |
 | minimalis.id | https://5-desain-rumah-minimalis-indol.vercel.app | `public/images/portofolio/minimalis-id.webp` |
-| Kreasia | https://websubkategori1-6xhty77dd-porto101.vercel.app/ | `public/images/portofolio/kreasia.webp` |
-| Nara Writing Hub | https://websubkategori3.vercel.app/ | `public/images/portofolio/nara-writing-hub.webp` |
-| DLHub Downloader | https://dlhub-web.vercel.app | `public/images/portofolio/dlhub.webp` |
-
-</details>
-
-<details>
-<summary><b>Premium (5)</b> · klik untuk lihat daftar</summary>
-
-| Nama Proyek | Demo Live | Thumbnail |
-|---|---|---|
-| Kencana Dining | https://kencana-dining.vercel.app | `public/images/portofolio/kencana-dining.webp` |
-| Kala Roastery | https://kala-roastery-cyan.vercel.app | `public/images/portofolio/kala-roastery.webp` |
-| Crumb & Co | https://crumb-and-co-sable.vercel.app | `public/images/portofolio/crumb-and-co.webp` |
-| Kuroi Ramen | https://kuroi-ramen.vercel.app | `public/images/portofolio/kuroi-ramen.webp` |
-| Verdant Kitchen | https://verdant-kitchen-two.vercel.app | `public/images/portofolio/verdant-kitchen.webp` |
-
-</details>
-
-<details>
-<summary><b>Pro (15)</b> · klik untuk lihat daftar</summary>
-
-| Nama Proyek | Demo Live | Thumbnail |
-|---|---|---|
 | Kinetix | https://01-kinetix.vercel.app | `public/images/portofolio/kinetix.webp` |
 | KasBuku | https://02-kasbuku.vercel.app | `public/images/portofolio/kasbuku.webp` |
 | RuangKerja | https://03-ruangkerja.vercel.app | `public/images/portofolio/ruangkerja.webp` |
 | Sorot | https://04-sorot.vercel.app | `public/images/portofolio/sorot.webp` |
 | LacakPro | https://05-lacakpro.vercel.app/demo | `public/images/portofolio/lacakpro.webp` |
+| Verdant Kitchen | https://verdant-kitchen-two.vercel.app | `public/images/portofolio/verdant-kitchen.webp` |
+| Kreasia | https://websubkategori1-6xhty77dd-porto101.vercel.app/ | `public/images/portofolio/kreasia.webp` |
 | CodeCraft | https://websubkategori2.vercel.app | `public/images/portofolio/codecraft.webp` |
+| Nara Writing Hub | https://websubkategori3.vercel.app/ | `public/images/portofolio/nara-writing-hub.webp` |
 | DevExpert | https://websubkategori4.vercel.app/ | `public/images/portofolio/devexpert.webp` |
 | ProNet | https://websubkategori5.vercel.app/ | `public/images/portofolio/pronet.webp` |
-| Guntur Geni Gym | https://galora.web.id | `public/images/portofolio/guntur-geni.webp` |
 | KyoFile | https://kyofile.galaci.my.id | `public/images/portofolio/kyofile.webp` |
-| WarungOnline | https://warungonline-web.vercel.app | `public/images/portofolio/warungonline.webp` |
-| AI Proyeka | https://ai-proyeka-web.vercel.app | `public/images/portofolio/ai-proyeka.webp` |
-| 9Router AI Gateway | https://9router-web.vercel.app | `public/images/portofolio/9router.webp` |
 | KYYOA AM Gateway | https://kyyoa-am-web.vercel.app | `public/images/portofolio/kyyoa-am.webp` |
-| Kyyoa Reach | https://kyyoa-reach-web.vercel.app | `public/images/portofolio/kyyoa-reach.webp` |
+
+</details>
+
+<details>
+<summary><b>Premium (2)</b> · klik untuk lihat daftar</summary>
+
+| Nama Proyek | Demo Live | Thumbnail |
+|---|---|---|
+| Crumb & Co | https://crumb-and-co-sable.vercel.app | `public/images/portofolio/crumb-and-co.webp` |
+| Kuroi Ramen | https://kuroi-ramen.vercel.app | `public/images/portofolio/kuroi-ramen.webp` |
+
+</details>
+
+<details>
+<summary><b>Pro (2)</b> · klik untuk lihat daftar</summary>
+
+| Nama Proyek | Demo Live | Thumbnail |
+|---|---|---|
+| Guntur Geni Gym | https://galora.web.id | `public/images/portofolio/guntur-geni.webp` |
+| WarungOnline | https://warungonline-web.vercel.app | `public/images/portofolio/warungonline.webp` |
 
 </details>
 
