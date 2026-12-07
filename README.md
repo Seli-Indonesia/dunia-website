@@ -69,7 +69,8 @@ Dibangun dengan **Laravel 12**, diekspor menjadi static site di **Vercel Edge CD
 - **Hero Slideshow Interaktif:** Frame laptop dan ponsel di beranda memutar contoh portofolio nyata secara bergantian lengkap dengan URL domain masing-masing demo.
 - **Pencari Paket & Filter Kategori:** Kalkulator rekomendasi kebutuhan di `/layanan-paket` serta filter kategori paket interaktif di `/portofolio`.
 - **Form Kontak Multi-Kanal (`/kontak`):** Pengunjung dapat mengirim pesan lewat **WhatsApp**, **simpan langsung ke database web (`dw_inquiries`)**, atau **Email** sekaligus tercatat ke Supabase.
-- **Panel Admin Supabase (`/admin`):** Manajemen pesan masuk (`baru`, `dihubungi`, `diproses`, `selesai`, `arsip`), ubah harga & status aktif paket, dan tambah/hapus testimoni secara realtime.
+- **Testimoni & Bukti Proyek Bergaya Ulasan Maps (`/#testimoni`):** Ringkasan rating rata-rata, filter kategori bukti (`Semua`, `Bukti TF`, `Chat WA`, `Web Jadi`), kartu ulasan dengan grid foto `4:3`, tautan proyek, dan lightbox keyboard-accessible (`Escape`/panah/swipe).
+- **Panel Admin Supabase (`/admin`):** Manajemen pesan masuk (`baru`, `dihubungi`, `diproses`, `selesai`, `arsip`), ubah harga & status aktif paket, dan unggah multi-foto bukti testimoni (kompresi WebP otomatis ke bucket `dw-media`) secara realtime.
 - **Static Export SEO-Ready:** Skrip [`scripts/build-static.php`](scripts/build-static.php) merender semua rute Laravel ke HTML statis berkecepatan CDN lengkap dengan `canonical`, Open Graph, `ProfessionalService` + `FAQPage` JSON-LD, `sitemap.xml`, dan `robots.txt`.
 
 ---
@@ -227,10 +228,10 @@ Skema lengkap tersedia di [`supabase/schema.sql`](supabase/schema.sql) (PostgreS
 | `public.dw_profiles` | Profil user admin (`role`: `admin`, `staff`, `viewer`) | User baca profil sendiri atau `dw_role() = 'admin'` |
 | `public.dw_packages` | Master 5 paket harga | `anon` baca `active = true`; `admin` akses penuh |
 | `public.dw_portfolio` | Master 35 proyek portofolio | `anon` baca `active = true`; `admin` akses penuh |
-| `public.dw_testimonials` | Master testimoni klien | `anon` baca `active = true`; `admin` akses penuh |
+| `public.dw_testimonials` | Master testimoni, rating, tipe bukti, & galeri `proof_images` | `anon` baca `active = true`; `admin` akses penuh |
 | `public.dw_inquiries` | Log pesan masuk dari `/kontak` (`baru` s.d. `arsip`) | `anon` **hanya boleh `INSERT`**; **`SELECT`/`UPDATE`/`DELETE` eksklusif `admin`** |
 | `public.dw_health()` | RPC health check publik (`anon`) | Mengembalikan jumlah paket, portofolio, dan testimoni aktif |
-| Bucket `dw-media` | Bucket Storage publik untuk aset tambahan | Dikelola via Supabase Storage API |
+| Bucket `dw-media` | Bucket Storage publik untuk bukti TF, chat WA, & screenshot web | `anon` baca publik; `INSERT`/`UPDATE`/`DELETE` khusus `dw_role() = 'admin'` |
 
 > **Kebersihan Secret Repository:**
 > File `.env`, `.env.*`, `/dist`, `/.vercel`, dan `database/*.sqlite` dikecualikan lewat `.gitignore`.

@@ -133,30 +133,304 @@
     }).catch(function(){});
   }
 
+  function safeHttpUrl(u){
+    if(!u||typeof u!=='string')return '';
+    var s=u.trim();
+    if(!s)return '';
+    try{
+      var p=new URL(s,window.location.origin);
+      if(p.protocol==='https:'||p.protocol==='http:')return p.href;
+    }catch(e){}
+    return '';
+  }
+
+  function proofMeta(kind){
+    if(kind==='tf')return {key:'tf',label:'Bukti TF',cls:'rbadge-tf'};
+    if(kind==='wa')return {key:'wa',label:'Chat WA',cls:'rbadge-wa'};
+    if(kind==='web')return {key:'web',label:'Web Jadi',cls:'rbadge-web'};
+    return {key:'review',label:'Ulasan',cls:'rbadge-review'};
+  }
+
+  function starsLabel(n){
+    var v=Math.max(1,Math.min(5,parseInt(n,10)||5));
+    var out='';
+    for(var i=0;i<5;i++)out+=(i<v)?'★':'☆';
+    return {text:out,val:v};
+  }
+
   function hydrateTestimonials(){
     var grid=document.querySelector('[data-sb-testimonials]');
     if(!grid||!ready())return;
-    fetch(SB_URL+'/rest/v1/dw_testimonials?select=name,role,quote&active=eq.true&order=sort_order.asc',{
+    var emptyBox=document.querySelector('[data-rv-empty]');
+    var avgEl=document.querySelector('[data-rv-avg]');
+    var starsEl=document.querySelector('[data-rv-stars]');
+    var countEl=document.querySelector('[data-rv-count]');
+    var filterBtns=Array.prototype.slice.call(document.querySelectorAll('[data-rfilter]'));
+    var resetBtn=document.querySelector('[data-rreset]');
+
+    var lb=document.getElementById('dw-lightbox');
+    var lbImg=document.getElementById('dw-lb-img');
+    var lbBadge=document.getElementById('dw-lb-badge');
+    var lbTitle=document.getElementById('dw-lb-title');
+    var lbCap=document.getElementById('dw-lb-cap');
+    var lbClose=document.getElementById('dw-lb-close');
+    var lbPrev=document.getElementById('dw-lb-prev');
+    var lbNext=document.getElementById('dw-lb-next');
+    var lbItems=[],lbIndex=0,lbAuthor='',lbTrigger=null,touchX=0;
+
+    if(lb&&lb.parentElement!==document.body){document.body.appendChild(lb);}
+
+    function renderLightbox(){
+      if(!lb||!lbItems.length)return;
+      var item=lbItems[lbIndex];
+      var m=proofMeta(item.kind);
+      lbImg.src=item.url;
+      lbImg.alt=item.caption||(m.label+' - '+lbAuthor);
+      lbBadge.textContent=m.label;
+      lbBadge.className='rbadge '+m.cls;
+      lbTitle.textContent=(lbIndex+1)+' / '+lbItems.length;
+      lbCap.textContent=item.caption||(lbAuthor+' ('+m.label+')');
+      var single=lbItems.length<=1;
+      if(lbPrev)lbPrev.hidden=single;
+      if(lbNext)lbNext.hidden=single;
+    }
+
+    function openLightbox(items,idx,author,trigger){
+      if(!lb||!items.length)return;
+      lbItems=items;
+      lbIndex=Math.max(0,Math.min(idx||0,items.length-1));
+      lbAuthor=author||'Klien';
+      lbTrigger=trigger||document.activeElement;
+      renderLightbox();
+      lb.hidden=false;
+      if(lbClose)lbClose.focus();
+    }
+
+    function closeLightbox(){
+      if(!lb||lb.hidden)return;
+      lb.hidden=true;
+      if(lbImg)lbImg.removeAttribute('src');
+      if(lbTrigger&&typeof lbTrigger.focus==='function'&&document.body.contains(lbTrigger)){
+        lbTrigger.focus();
+      }
+      lbTrigger=null;
+    }
+
+    function stepLightbox(delta){
+      if(!lbItems.length)return;
+      lbIndex=(lbIndex+delta+lbItems.length)%lbItems.length;
+      renderLightbox();
+    }
+
+    if(lb&&!lb.dataset.wired){
+      lb.dataset.wired='1';
+      if(lbClose)lbClose.addEventListener('click',closeLightbox);
+      if(lbPrev)lbPrev.addEventListener('click',function(){stepLightbox(-1);});
+      if(lbNext)lbNext.addEventListener('click',function(){stepLightbox(1);});
+      lb.addEventListener('click',function(e){if(e.target===lb)closeLightbox();});
+      lb.addEventListener('touchstart',function(e){
+        if(e.touches&&e.touches[0])touchX=e.touches[0].clientX;
+      },{passive:true});
+      lb.addEventListener('touchend',function(e){
+        if(!e.changedTouches||!e.changedTouches[0])return;
+        var dx=e.changedTouches[0].clientX-touchX;
+        if(Math.abs(dx)>45)stepLightbox(dx<0?1:-1);
+      },{passive:true});
+      document.addEventListener('keydown',function(e){
+        if(!lb||lb.hidden)return;
+        if(e.key==='Escape')closeLightbox();
+        else if(e.key==='ArrowLeft')stepLightbox(-1);
+        else if(e.key==='ArrowRight')stepLightbox(1);
+      });
+    }
+
+    var allItems=[];
+    var activeFilter='all';
+
+    function matchesFilter(item,filter){
+      if(filter==='all')return true;
+      if(item.proof_type===filter)return true;
+      return item.imgs.some(function(img){return img.kind===filter;});
+    }
+
+    function updateFilterUI(){
+      filterBtns.forEach(function(btn){
+        var k=btn.getAttribute('data-rfilter')||'all';
+        var on=k===activeFilter;
+        btn.classList.toggle('on',on);
+        btn.setAttribute('aria-pressed',on?'true':'false');
+      });
+    }
+
+    function renderGrid(){
+      var shown=allItems.filter(function(item){return matchesFilter(item,activeFilter);});
+      grid.innerHTML='';
+      if(emptyBox)emptyBox.hidden=shown.length>0;
+      shown.forEach(function(item,i){
+        var card=document.createElement('article');
+        card.className='qcard grev rv in';
+        card.style.setProperty('--d',(i*.06)+'s');
+
+        var head=document.createElement('header');
+        head.className='rhead';
+        var av=document.createElement('span');
+        av.className='qav';
+        av.setAttribute('aria-hidden','true');
+        av.textContent=((item.name||'?').trim().charAt(0)||'?').toUpperCase();
+        var meta=document.createElement('div');
+        meta.className='rmeta';
+        var b=document.createElement('b');b.textContent=item.name||'';
+        var sm=document.createElement('small');sm.textContent=item.role||'';
+        meta.appendChild(b);meta.appendChild(sm);
+        var pm=proofMeta(item.proof_type);
+        var badge=document.createElement('span');
+        badge.className='rbadge '+pm.cls;
+        badge.textContent=pm.label;
+        head.appendChild(av);head.appendChild(meta);head.appendChild(badge);
+        card.appendChild(head);
+
+        var rrow=document.createElement('div');
+        rrow.className='rrating-row';
+        var st=starsLabel(item.rating);
+        var stars=document.createElement('span');
+        stars.className='rstars';
+        stars.setAttribute('aria-label','Rating '+st.val+' dari 5 bintang');
+        stars.textContent=st.text;
+        var dt=document.createElement('span');
+        dt.className='rdate';
+        dt.textContent=item.review_date||'Klien Terverifikasi';
+        rrow.appendChild(stars);rrow.appendChild(dt);
+        card.appendChild(rrow);
+
+        var bq=document.createElement('blockquote');
+        bq.className='rquote';
+        bq.textContent=item.quote||'';
+        card.appendChild(bq);
+
+        if(item.imgs.length){
+          var proofs=document.createElement('div');
+          proofs.className='rproofs';
+          var maxShow=Math.min(3,item.imgs.length);
+          for(var idx=0;idx<maxShow;idx++){
+            (function(thumbIdx){
+              var imgObj=item.imgs[thumbIdx];
+              var imMeta=proofMeta(imgObj.kind);
+              var btn=document.createElement('button');
+              btn.type='button';
+              btn.className='rthumb';
+              btn.setAttribute('aria-label','Lihat '+imMeta.label+' dari '+item.name);
+              var imEl=document.createElement('img');
+              imEl.src=imgObj.url;
+              imEl.alt=imgObj.caption||(imMeta.label+' - '+item.name);
+              imEl.loading='lazy';
+              btn.appendChild(imEl);
+              var tag=document.createElement('span');
+              tag.className='rthumb-tag';
+              tag.textContent=imMeta.label;
+              btn.appendChild(tag);
+              if(thumbIdx===2&&item.imgs.length>3){
+                var more=document.createElement('span');
+                more.className='rthumb-more';
+                more.textContent='+'+(item.imgs.length-3);
+                btn.appendChild(more);
+              }
+              btn.addEventListener('click',function(){
+                openLightbox(item.imgs,thumbIdx,item.name,btn);
+              });
+              proofs.appendChild(btn);
+            })(idx);
+          }
+          card.appendChild(proofs);
+        }
+
+        var safeProj=safeHttpUrl(item.project_url);
+        if(item.project_label||safeProj){
+          var proj=document.createElement('div');
+          proj.className='rproj';
+          var plab=document.createElement('span');
+          plab.className='rproj-label';
+          plab.textContent=item.project_label||'Proyek Website';
+          proj.appendChild(plab);
+          if(safeProj){
+            var a=document.createElement('a');
+            a.className='rlink';
+            a.href=safeProj;
+            a.target='_blank';
+            a.rel='noopener noreferrer';
+            a.textContent='Lihat web \u2197';
+            proj.appendChild(a);
+          }
+          card.appendChild(proj);
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    filterBtns.forEach(function(btn){
+      btn.addEventListener('click',function(){
+        activeFilter=btn.getAttribute('data-rfilter')||'all';
+        updateFilterUI();
+        if(allItems.length)renderGrid();
+      });
+    });
+    if(resetBtn){
+      resetBtn.addEventListener('click',function(){
+        activeFilter='all';
+        updateFilterUI();
+        if(allItems.length)renderGrid();
+      });
+    }
+
+    fetch(SB_URL+'/rest/v1/dw_testimonials?select=id,name,role,quote,rating,project_label,project_url,review_date,proof_type,proof_images&active=eq.true&order=sort_order.asc',{
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
     }).then(function(r){return r.ok?r.json():[];}).then(function(rows){
       if(!Array.isArray(rows)||!rows.length)return;
-      grid.innerHTML='';
-      rows.forEach(function(t,i){
-        var fig=document.createElement('figure');
-        fig.className='qcard rv in';
-        fig.style.setProperty('--d',(i*.08)+'s');
-        var bq=document.createElement('blockquote');bq.textContent=t.quote||'';
-        var cap=document.createElement('figcaption');
-        var av=document.createElement('span');av.className='qav';av.setAttribute('aria-hidden','true');
-        av.textContent=((t.name||'?').trim().charAt(0)||'?').toUpperCase();
-        var meta=document.createElement('span');
-        var b=document.createElement('b');b.textContent=t.name||'';
-        var sm=document.createElement('small');sm.textContent=t.role||'';
-        meta.appendChild(b);meta.appendChild(sm);
-        cap.appendChild(av);cap.appendChild(meta);
-        fig.appendChild(bq);fig.appendChild(cap);
-        grid.appendChild(fig);
+      allItems=rows.map(function(r){
+        var rawImgs=Array.isArray(r.proof_images)?r.proof_images:[];
+        var imgs=rawImgs.map(function(it){
+          var url=safeHttpUrl(it&&it.url);
+          if(!url)return null;
+          var k=(it.kind==='tf'||it.kind==='wa'||it.kind==='web')?it.kind:'web';
+          return {url:url,kind:k,caption:(it.caption||'').trim()};
+        }).filter(Boolean);
+        var pt=(r.proof_type==='tf'||r.proof_type==='wa'||r.proof_type==='web')?r.proof_type:'review';
+        return {
+          id:r.id,
+          name:r.name||'',
+          role:r.role||'',
+          quote:r.quote||'',
+          rating:Math.max(1,Math.min(5,parseInt(r.rating,10)||5)),
+          project_label:r.project_label||'',
+          project_url:r.project_url||'',
+          review_date:r.review_date||'',
+          proof_type:pt,
+          imgs:imgs
+        };
       });
+
+      var sum=allItems.reduce(function(acc,it){return acc+it.rating;},0);
+      var avg=(sum/allItems.length);
+      if(avgEl)avgEl.textContent=avg.toFixed(1);
+      if(starsEl){
+        var st=starsLabel(Math.round(avg));
+        starsEl.textContent=st.text;
+        starsEl.setAttribute('aria-label','Rating '+avg.toFixed(1)+' dari 5 bintang');
+      }
+      if(countEl)countEl.textContent=allItems.length+' ulasan terverifikasi';
+
+      var counts={all:allItems.length,tf:0,wa:0,web:0};
+      allItems.forEach(function(it){
+        if(matchesFilter(it,'tf'))counts.tf++;
+        if(matchesFilter(it,'wa'))counts.wa++;
+        if(matchesFilter(it,'web'))counts.web++;
+      });
+      Object.keys(counts).forEach(function(k){
+        var cEl=document.querySelector('[data-rcount="'+k+'"]');
+        if(cEl)cEl.textContent=String(counts[k]);
+      });
+
+      renderGrid();
     }).catch(function(){});
   }
 

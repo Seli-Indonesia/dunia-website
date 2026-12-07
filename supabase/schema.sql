@@ -53,10 +53,24 @@ create table if not exists public.dw_testimonials (
   name text not null,
   role text not null,
   quote text not null,
+  rating smallint not null default 5 check (rating between 1 and 5),
+  project_label text not null default '',
+  project_url text not null default '',
+  review_date text not null default '',
+  proof_type text not null default 'review' check (proof_type in ('review', 'tf', 'wa', 'web')),
+  proof_images jsonb not null default '[]'::jsonb,
   sort_order integer not null default 0,
   active boolean not null default true,
   created_at timestamptz not null default now()
 );
+
+alter table public.dw_testimonials
+  add column if not exists rating smallint not null default 5,
+  add column if not exists project_label text not null default '',
+  add column if not exists project_url text not null default '',
+  add column if not exists review_date text not null default '',
+  add column if not exists proof_type text not null default 'review',
+  add column if not exists proof_images jsonb not null default '[]'::jsonb;
 
 create unique index if not exists dw_testimonials_name_role_idx on public.dw_testimonials (name, role);
 
@@ -144,3 +158,19 @@ as $FN2$
 $FN2$;
 
 grant execute on function public.dw_health() to anon, authenticated;
+
+drop policy if exists "dw_media_public_read" on storage.objects;
+create policy "dw_media_public_read" on storage.objects
+  for select using (bucket_id = 'dw-media');
+
+drop policy if exists "dw_media_admin_insert" on storage.objects;
+create policy "dw_media_admin_insert" on storage.objects
+  for insert with check (bucket_id = 'dw-media' and public.dw_role() = 'admin');
+
+drop policy if exists "dw_media_admin_update" on storage.objects;
+create policy "dw_media_admin_update" on storage.objects
+  for update using (bucket_id = 'dw-media' and public.dw_role() = 'admin');
+
+drop policy if exists "dw_media_admin_delete" on storage.objects;
+create policy "dw_media_admin_delete" on storage.objects
+  for delete using (bucket_id = 'dw-media' and public.dw_role() = 'admin');

@@ -149,21 +149,71 @@
   </div>
 </section>
 
-@if(count(config('dunia.testimonials')))
+@php($tlist = config('dunia.testimonials'))
+@if(count($tlist))
 <section id="testimoni">
   <div class="wrap">
-    <div class="head center rv"><span class="eyebrow">Testimoni</span><h2>Kata <span class="gt">klien kami</span></h2></div>
-    <p class="lead center rv">Pengalaman mereka yang sudah memakai jasa Dunia Website.</p>
-    <div class="qgrid" data-sb-testimonials>
-      @foreach(config('dunia.testimonials') as $i => $t)
-      <figure class="qcard rv" style="--d:{{ $i * .08 }}s">
-        <blockquote>{{ $t['text'] }}</blockquote>
-        <figcaption><span class="qav" aria-hidden="true">{{ mb_strtoupper(mb_substr($t['name'], 0, 1)) }}</span><span><b>{{ $t['name'] }}</b><small>{{ $t['role'] }}</small></span></figcaption>
-      </figure>
+    <div class="head center rv"><span class="eyebrow">Testimoni</span><h2>Ulasan &amp; <span class="gt">bukti proyek</span></h2></div>
+    <p class="lead center rv">Pengalaman klien Dunia Website lengkap dengan bukti transfer, chat WhatsApp, dan hasil web.</p>
+
+    <div class="rsummary rv" data-rv-summary>
+      <div class="rscore">
+        <strong class="rscore-num" data-rv-avg>5.0</strong>
+        <div class="rscore-meta">
+          <span class="rstars" aria-label="Rating 5 dari 5 bintang" data-rv-stars>★★★★★</span>
+          <small data-rv-count>{{ count($tlist) }} ulasan terverifikasi</small>
+        </div>
+      </div>
+      <div class="rfilter" role="group" aria-label="Filter bukti testimoni">
+        <button type="button" class="on" data-rfilter="all" aria-pressed="true">Semua <em data-rcount="all">{{ count($tlist) }}</em></button>
+        <button type="button" data-rfilter="tf" aria-pressed="false">Bukti TF <em data-rcount="tf">0</em></button>
+        <button type="button" data-rfilter="wa" aria-pressed="false">Chat WA <em data-rcount="wa">0</em></button>
+        <button type="button" data-rfilter="web" aria-pressed="false">Web Jadi <em data-rcount="web">0</em></button>
+      </div>
+    </div>
+
+    <div class="qgrid rgrid" data-sb-testimonials>
+      @foreach($tlist as $i => $t)
+      <article class="qcard grev rv" style="--d:{{ $i * .08 }}s">
+        <header class="rhead">
+          <span class="qav" aria-hidden="true">{{ mb_strtoupper(mb_substr($t['name'], 0, 1)) }}</span>
+          <div class="rmeta">
+            <b>{{ $t['name'] }}</b>
+            <small>{{ $t['role'] }}</small>
+          </div>
+          <span class="rbadge rbadge-review">Ulasan</span>
+        </header>
+        <div class="rrating-row">
+          <span class="rstars" aria-label="Rating 5 dari 5 bintang">★★★★★</span>
+          <span class="rdate">Klien Terverifikasi</span>
+        </div>
+        <blockquote class="rquote">{{ $t['text'] }}</blockquote>
+      </article>
       @endforeach
+    </div>
+
+    <div class="rempty" data-rv-empty hidden>
+      <p>Belum ada testimoni di kategori ini.</p>
+      <button type="button" class="btn g" data-rreset>Lihat semua ulasan</button>
     </div>
   </div>
 </section>
+
+<div id="dw-lightbox" class="dw-lb" role="dialog" aria-modal="true" aria-labelledby="dw-lb-title" hidden>
+  <div class="dw-lb-top">
+    <div class="dw-lb-meta">
+      <span id="dw-lb-badge" class="rbadge rbadge-review">Bukti</span>
+      <span id="dw-lb-title" class="dw-lb-count">1 / 1</span>
+    </div>
+    <button type="button" id="dw-lb-close" class="dw-lb-btn" aria-label="Tutup pratinjau">&times;</button>
+  </div>
+  <div class="dw-lb-stage">
+    <button type="button" id="dw-lb-prev" class="dw-lb-btn dw-lb-nav dw-lb-prev" aria-label="Foto sebelumnya">&#8249;</button>
+    <img id="dw-lb-img" src="" alt="">
+    <button type="button" id="dw-lb-next" class="dw-lb-btn dw-lb-nav dw-lb-next" aria-label="Foto berikutnya">&#8250;</button>
+  </div>
+  <p id="dw-lb-cap" class="dw-lb-cap"></p>
+</div>
 @endif
 
 <section id="faq" class="alt">
