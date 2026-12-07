@@ -125,12 +125,12 @@ Total **44 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 
 
 | Nama Proyek | Demo Live | Thumbnail |
 |---|---|---|
-| WarungOnline | https://warungonline-web.vercel.app | `public/images/portofolio/warungonline.webp` |
-| AI Proyeka | https://ai-proyeka-web.vercel.app | `public/images/portofolio/ai-proyeka.webp` |
-| 9Router AI Gateway | https://9router-web.vercel.app | `public/images/portofolio/9router.webp` |
-| Kyyoa Reach | https://kyyoa-reach-web.vercel.app | `public/images/portofolio/kyyoa-reach.webp` |
-| DLHub Downloader | https://dlhub-web.vercel.app | `public/images/portofolio/dlhub.webp` |
-| Kyyoa Destroy | https://kyyoa-destroy-web.vercel.app | `public/images/portofolio/kyyoa-destroy.webp` |
+| WarungOnline | https://zumi.biz.id | `public/images/portofolio/warungonline.webp` |
+| AI Proyeka | https://neza.biz.id | `public/images/portofolio/ai-proyeka.webp` |
+| 9Router AI Gateway | https://kilatbyte.web.id | `public/images/portofolio/9router.webp` |
+| Kyyoa Reach | https://galiva.biz.id | `public/images/portofolio/kyyoa-reach.webp` |
+| DLHub Downloader | https://galsera.web.id | `public/images/portofolio/dlhub.webp` |
+| Kyyoa Destroy | https://vul.web.id | `public/images/portofolio/kyyoa-destroy.webp` |
 
 </details>
 
@@ -181,7 +181,7 @@ Total **44 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 
 | DevExpert | https://websubkategori4.vercel.app/ | `public/images/portofolio/devexpert.webp` |
 | ProNet | https://websubkategori5.vercel.app/ | `public/images/portofolio/pronet.webp` |
 | KyoFile | https://kyofile.galaci.my.id | `public/images/portofolio/kyofile.webp` |
-| KYYOA AM Gateway | https://kyyoa-am-web.vercel.app | `public/images/portofolio/kyyoa-am.webp` |
+| KYYOA AM Gateway | https://galvira.biz.id | `public/images/portofolio/kyyoa-am.webp` |
 
 </details>
 
