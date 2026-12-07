@@ -52,11 +52,116 @@
 (function(){
   var f=document.querySelector('[data-pfilter]');if(!f)return;
   var items=[].slice.call(document.querySelectorAll('[data-port] figure'));
+  var nav=document.querySelector('[data-ppag]');
+  var perPage=Math.max(1,parseInt(nav&&nav.dataset.perPage||'6',10)||6);
+  var currentCat='all',currentPage=1;
+
+  function pageList(cur,total){
+    if(total<=7){var a=[];for(var i=1;i<=total;i++)a.push(i);return a;}
+    if(cur<=3)return[1,2,3,4,'...',total];
+    if(cur>=total-2)return[1,'...',total-3,total-2,total-1,total];
+    return[1,'...',cur-1,cur,cur+1,'...',total];
+  }
+
+  function makeBtn(label,page,opts){
+    opts=opts||{};
+    var b=document.createElement('button');
+    b.type='button';
+    if(opts.html){b.innerHTML=opts.html;}else{b.textContent=label;}
+    if(opts.cls)b.className=opts.cls;
+    if(opts.aria)b.setAttribute('aria-label',opts.aria);
+    if(opts.current)b.setAttribute('aria-current','page');
+    if(opts.disabled)b.disabled=true;
+    if(!opts.disabled&&page!==null){
+      b.addEventListener('click',function(){
+        if(page===currentPage)return;
+        currentPage=page;
+        render(true);
+      });
+    }
+    return b;
+  }
+
+  var prevSvg='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+  var nextSvg='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+
+  function render(shouldScroll){
+    var matched=items.filter(function(k){return currentCat==='all'||k.dataset.cat===currentCat;});
+    var total=matched.length;
+    var totalPages=Math.max(1,Math.ceil(total/perPage));
+    if(currentPage>totalPages)currentPage=totalPages;
+    if(currentPage<1)currentPage=1;
+    var start=(currentPage-1)*perPage;
+    var end=start+perPage;
+    var visibleSet=[];
+    matched.forEach(function(k,idx){if(idx>=start&&idx<end)visibleSet.push(k);});
+
+    items.forEach(function(k){
+      var show=visibleSet.indexOf(k)!==-1;
+      k.hidden=!show;
+      k.classList.remove('pop');
+      k.classList.add('in');
+      if(show){void k.offsetWidth;k.classList.add('pop');}
+    });
+
+    if(nav){
+      nav.innerHTML='';
+      if(totalPages<=1){
+        nav.hidden=true;
+      }else{
+        nav.hidden=false;
+        if(currentPage>1){
+          nav.appendChild(makeBtn('',currentPage-1,{
+            cls:'ppag-nav',
+            aria:'Halaman sebelumnya',
+            html:prevSvg
+          }));
+        }
+        pageList(currentPage,totalPages).forEach(function(p){
+          if(p==='...'){
+            var dot=document.createElement('span');
+            dot.className='ppag-dots';
+            dot.setAttribute('aria-hidden','true');
+            dot.textContent='…';
+            nav.appendChild(dot);
+          }else{
+            nav.appendChild(makeBtn(String(p),p,{
+              cls:p===currentPage?'on':'',
+              aria:'Halaman '+p,
+              current:p===currentPage
+            }));
+          }
+        });
+        if(currentPage<totalPages){
+          nav.appendChild(makeBtn('',currentPage+1,{
+            cls:'ppag-nav',
+            aria:'Halaman berikutnya',
+            html:nextSvg
+          }));
+        }
+        var info=document.createElement('span');
+        info.className='ppag-info';
+        info.textContent=(start+1)+'–'+Math.min(end,total)+' dari '+total;
+        nav.appendChild(info);
+      }
+    }
+
+    if(shouldScroll){
+      var target=document.getElementById('portofolio')||f;
+      var top=target.getBoundingClientRect().top+window.pageYOffset-84;
+      window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+    }
+  }
+
   f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
-    f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
-    var c=b.dataset.cat;
-    items.forEach(function(k){var show=c==='all'||k.dataset.cat===c;k.hidden=!show;k.classList.remove('pop');k.classList.add('in');if(show){void k.offsetWidth;k.classList.add('pop')}})
-  })});
+    f.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    currentCat=b.dataset.cat||'all';
+    currentPage=1;
+    render(false);
+  });});
+
+  render(false);
 })();
 
 (function(){

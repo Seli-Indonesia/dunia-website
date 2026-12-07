@@ -825,7 +825,18 @@ h2{font-size:clamp(30px,3.9vw,46px)}
 .tfilter button.on em{background:rgba(255,255,255,.25);color:#fff}
 .port figure[hidden]{display:none}
 .port figure.pop{animation:pin .45s ease both}
-@media(max-width:700px){.pfwrap{justify-content:flex-start}.tfilter button{padding:8px 14px;font-size:13px}.port figcaption span,.car figcaption span{max-width:none}}
+.ppag{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:34px}
+.ppag[hidden]{display:none}
+.ppag button{font:inherit;font-weight:700;font-size:14px;min-width:40px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center}
+.ppag button:hover:not(:disabled){color:var(--blue);border-color:var(--blue)}
+.ppag button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 20px -10px rgba(15,107,255,.7)}
+.ppag button:disabled{opacity:.4;cursor:not-allowed}
+.ppag button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ppag .ppag-nav{padding:0;width:40px}
+.ppag .ppag-nav svg{display:block}
+.ppag .ppag-dots{color:var(--mut);font-weight:700;padding:0 4px;user-select:none}
+.ppag .ppag-info{font-size:13px;font-weight:600;color:var(--mut);margin-left:8px}
+@media(max-width:700px){.pfwrap{justify-content:flex-start}.tfilter button{padding:8px 14px;font-size:13px}.port figcaption span,.car figcaption span{max-width:none}.ppag{gap:6px;margin-top:26px}.ppag button{min-width:36px;height:36px;padding:0 10px;font-size:13px}.ppag .ppag-nav{width:36px;padding:0}.ppag .ppag-info{flex-basis:100%;text-align:center;margin:4px 0 0}}
 
 /* ===== Gambar halaman utama di kartu portofolio ===== */
 .port .shot{height:240px}

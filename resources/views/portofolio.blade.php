@@ -27,6 +27,7 @@
         @include('partials.mock', ['i' => $i, 'w' => $w])
       @endforeach
     </div>
+    <nav class="ppag" data-ppag data-per-page="6" aria-label="Navigasi halaman portofolio" hidden></nav>
     <p class="note">Ini contoh desain, bukan proyek klien. Setiap website dibuka di tab baru, jadi Anda bisa langsung mencobanya.</p>
   </div>
 </section>
