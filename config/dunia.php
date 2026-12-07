@@ -70,6 +70,15 @@ return [
         ['title' => 'Nara Writing Hub', 'cat' => 'medium', 'url' => 'https://websubkategori3.vercel.app/', 'img' => 'images/portofolio/nara-writing-hub.webp'],
         ['title' => 'DevExpert', 'cat' => 'pro', 'url' => 'https://websubkategori4.vercel.app/', 'img' => 'images/portofolio/devexpert.webp'],
         ['title' => 'ProNet', 'cat' => 'pro', 'url' => 'https://websubkategori5.vercel.app/', 'img' => 'images/portofolio/pronet.webp'],
+        ['title' => 'Guntur Geni Gym', 'cat' => 'pro', 'url' => 'https://galora.web.id', 'img' => 'images/portofolio/guntur-geni.webp'],
+        ['title' => 'KyoFile', 'cat' => 'pro', 'url' => 'https://kyofile.galaci.my.id', 'img' => 'images/portofolio/kyofile.webp'],
+        ['title' => 'WarungOnline', 'cat' => 'pro', 'url' => 'https://warungonline-web.vercel.app', 'img' => 'images/portofolio/warungonline.webp'],
+        ['title' => 'AI Proyeka', 'cat' => 'pro', 'url' => 'https://ai-proyeka-web.vercel.app', 'img' => 'images/portofolio/ai-proyeka.webp'],
+        ['title' => '9Router AI Gateway', 'cat' => 'pro', 'url' => 'https://9router-web.vercel.app', 'img' => 'images/portofolio/9router.webp'],
+        ['title' => 'KYYOA AM Gateway', 'cat' => 'pro', 'url' => 'https://kyyoa-am-web.vercel.app', 'img' => 'images/portofolio/kyyoa-am.webp'],
+        ['title' => 'Kyyoa Reach', 'cat' => 'pro', 'url' => 'https://kyyoa-reach-web.vercel.app', 'img' => 'images/portofolio/kyyoa-reach.webp'],
+        ['title' => 'DLHub Downloader', 'cat' => 'medium', 'url' => 'https://dlhub-web.vercel.app', 'img' => 'images/portofolio/dlhub.webp'],
+        ['title' => 'Kyyoa Destroy', 'cat' => 'landing', 'url' => 'https://kyyoa-destroy-web.vercel.app', 'img' => 'images/portofolio/kyyoa-destroy.webp'],
     ],
 
 
