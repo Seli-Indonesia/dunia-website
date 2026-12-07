@@ -67,7 +67,6 @@ $routes = [
     '/cara-order' => 'cara-order.html',
     '/blog' => 'blog.html',
     '/kontak' => 'kontak.html',
-    '/admin' => 'admin.html',
     '/sitemap.xml' => 'sitemap.xml',
     '/robots.txt' => 'robots.txt',
 ];

@@ -93,16 +93,6 @@
 
   function ready(){return !!(SB_URL&&SB_KEY);}
 
-  function insertInquiry(row,keep){
-    if(!ready())return Promise.resolve(false);
-    return fetch(SB_URL+'/rest/v1/dw_inquiries',{
-      method:'POST',
-      keepalive:!!keep,
-      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
-      body:JSON.stringify(row)
-    }).then(function(r){return r.ok;}).catch(function(){return false;});
-  }
-
   function formatIdr(n){
     return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
   }
@@ -437,8 +427,7 @@
   window.DuniaSB={
     ready:ready,
     url:function(){return SB_URL;},
-    anonKey:function(){return SB_KEY;},
-    insertInquiry:insertInquiry
+    anonKey:function(){return SB_KEY;}
   };
 
   if(document.readyState==='loading'){

@@ -94,7 +94,7 @@
 @yield('content')
 </main>
 
-@unless(!empty($hideCta) || request()->routeIs('kontak', 'admin'))
+@unless(!empty($hideCta) || request()->routeIs('kontak'))
 <section class="contact">
   <div class="wrap rv">
     <span class="eyebrow">Mulai sekarang</span>

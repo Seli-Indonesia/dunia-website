@@ -805,22 +805,6 @@ h2{font-size:clamp(30px,3.9vw,46px)}
 .dw-lb-cap{margin:0;font-size:14px;color:#E2E8F0;text-align:center;max-width:720px}
 @media (max-width:640px){.rsummary{padding:16px}.rfilter{width:100%}.grev{padding:20px}.rproofs{gap:6px}.dw-lb-nav{top:auto;bottom:8px;transform:none}}
 @media (prefers-reduced-motion:reduce){.qcard,.rthumb,.rfilter button,.dw-lb-btn{transition:none}}
-.adm-tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:14px}
-.adm-tgrid .adm-span-full{grid-column:1/-1}
-@media (min-width:860px){.adm-tgrid .adm-span-2{grid-column:span 2}}
-.adm-upload-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1.5px dashed #93C5FD;border-radius:14px;background:#F8FAFC}
-.adm-upload-label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:#1D4ED8;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
-.adm-upload-label input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)}
-.adm-upload-hint{font-size:13px;color:var(--mut);font-weight:600}
-.adm-proof-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
-.adm-proof-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.adm-proof-item img{width:76px;height:57px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#F1F5F9}
-.adm-proof-fields{display:flex;flex-direction:column;gap:8px;min-width:0}
-.adm-proof-row{display:flex;gap:8px;align-items:center}
-.adm-proof-row select{flex:1;min-width:0;min-height:44px}
-.adm-proof-row .adm-act{min-height:44px;flex:none}
-.adm-table .rbadge{display:inline-block}
-.adm-submeta{display:block;margin-top:4px;font-size:12px;color:var(--mut);font-weight:600}
 
 /* ===== Ikon di kartu Misi (menggantikan lingkaran putus-putus) ===== */
 #visi-misi .steps li::after{display:none}
@@ -922,54 +906,8 @@ h2{font-size:clamp(30px,3.9vw,46px)}
   .phone{width:100px;right:0;bottom:-14px;border-width:5px;border-radius:20px}
 }
 
-/* Status pesan kontak dan panel admin Supabase */
+/* Status pesan kontak */
 .fstatus{margin-top:14px;padding:12px 15px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid transparent}
 .fstatus.ok{background:#ECFDF5;color:#065F46;border-color:#A7F3D0}
-.fstatus.wait{background:#EFF6FF;color:#1E40AF;border-color:#BFDBFE}
 .fstatus.err{background:#FFF1F2;color:#9F1239;border-color:#FECDD3}
-.btn:focus-visible,.adm-tab:focus-visible,.adm-input:focus-visible,.adm-select:focus-visible,.adm-act:focus-visible{outline:3px solid #0B1B5E;outline-offset:2px}
-.adm-wrap{padding:44px 0 80px}
-.adm-login{max-width:440px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;box-shadow:0 22px 44px -32px rgba(15,60,200,.45)}
-.adm-login h2{font-size:26px;margin-bottom:6px;color:var(--n7)}
-.adm-sub{color:var(--mut);font-size:15px;margin-bottom:22px}
-.adm-field{display:grid;gap:7px;margin-bottom:16px}
-.adm-field label{font-size:14px;font-weight:700;color:var(--n7)}
-.adm-input,.adm-select{font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:#F7FAFF;border:1.5px solid #C8D9F6;border-radius:12px;padding:11px 14px;min-height:44px;width:100%}
-.adm-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.adm-head h2{font-size:28px;color:var(--n7)}
-.adm-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.adm-user{font-size:13.5px;font-weight:700;color:#1E40AF;background:#EFF6FF;border:1px solid #BFDBFE;padding:8px 14px;border-radius:999px}
-.adm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:26px}
-.adm-kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 16px 32px -28px rgba(15,60,200,.35)}
-.adm-kpi span{display:block;font-size:13px;font-weight:700;color:var(--mut)}
-.adm-kpi strong{display:block;font-family:var(--head);font-size:30px;font-weight:800;color:var(--n7);margin-top:4px;line-height:1.1}
-.adm-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.adm-tab{font:inherit;font-size:14.5px;font-weight:700;padding:10px 18px;min-height:44px;border-radius:999px;border:1.5px solid #C8D9F6;background:#fff;color:var(--n7);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.adm-tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.adm-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 20px 40px -32px rgba(15,60,200,.4)}
-.adm-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.adm-pills{display:flex;gap:8px;flex-wrap:wrap}
-.adm-pill{font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;min-height:44px;border-radius:999px;border:1px solid #C8D9F6;background:#F7FAFF;color:var(--n7);cursor:pointer}
-.adm-pill.on{background:#0B1B5E;border-color:#0B1B5E;color:#fff}
-.table-hint{display:none;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:8px}
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #D5E3FB;border-radius:14px;background:#fff}
-.adm-table{width:100%;min-width:740px;border-collapse:collapse;font-size:14px}
-.adm-table thead th{background:#F4F8FF;color:var(--n7);font-size:12.5px;font-weight:800;text-align:left;padding:12px 14px;border-bottom:1px solid #D5E3FB;white-space:nowrap}
-.adm-table tbody td{padding:12px 14px;border-bottom:1px solid #EEF3FC;vertical-align:top;color:var(--ink)}
-.adm-table tbody tr:last-child td{border-bottom:0}
-.adm-msg{max-width:300px;white-space:normal;line-height:1.5}
-.adm-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
-.adm-b-baru{background:#EFF6FF;color:#1D4ED8}
-.adm-b-dihubungi{background:#FEF3C7;color:#92400E}
-.adm-b-diproses{background:#E0F2FE;color:#075985}
-.adm-b-selesai{background:#ECFDF5;color:#065F46}
-.adm-b-arsip{background:#F1F5F9;color:#334155}
-.adm-act{font:inherit;font-size:13px;font-weight:700;padding:8px 12px;min-height:44px;border-radius:10px;border:1px solid #FECDD3;background:#FFF1F2;color:#9F1239;cursor:pointer;white-space:nowrap}
-.adm-save{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;min-height:44px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer;white-space:nowrap}
-.adm-empty{padding:36px 20px;text-align:center;color:var(--mut);font-size:15px;border:1px dashed #C8D9F6;border-radius:14px;background:#F9FBFF}
-.adm-tform{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:12px;align-items:end;margin-bottom:22px}
-@media(max-width:900px){
-  .adm-panel{padding:18px}
-  .table-hint{display:block}
-  .adm-tform{grid-template-columns:1fr}
-}
+.btn:focus-visible{outline:3px solid #0B1B5E;outline-offset:2px}

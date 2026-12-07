@@ -68,9 +68,8 @@ Dibangun dengan **Laravel 12**, diekspor menjadi static site di **Vercel Edge CD
 - **Sumber Data Tunggal:** Seluruh konten paket, 35 portofolio, 5 mobile `phone_shots`, FAQ, blog, SEO JSON-LD, dan testimoni terpusat di [`config/dunia.php`](config/dunia.php).
 - **Hero Slideshow Interaktif:** Frame laptop dan ponsel di beranda memutar contoh portofolio nyata secara bergantian lengkap dengan URL domain masing-masing demo.
 - **Pencari Paket & Filter Kategori:** Kalkulator rekomendasi kebutuhan di `/layanan-paket` serta filter kategori paket interaktif di `/portofolio`.
-- **Form Kontak Multi-Kanal (`/kontak`):** Pengunjung dapat mengirim pesan lewat **WhatsApp**, **simpan langsung ke database web (`dw_inquiries`)**, atau **Email** sekaligus tercatat ke Supabase.
-- **Testimoni & Bukti Proyek Bergaya Ulasan Maps (`/#testimoni`):** Ringkasan rating rata-rata, filter kategori bukti (`Semua`, `Bukti TF`, `Chat WA`, `Web Jadi`), kartu ulasan dengan grid foto `4:3`, tautan proyek, dan lightbox keyboard-accessible (`Escape`/panah/swipe).
-- **Panel Admin Supabase (`/admin`):** Manajemen pesan masuk (`baru`, `dihubungi`, `diproses`, `selesai`, `arsip`), ubah harga & status aktif paket, dan unggah multi-foto bukti testimoni (kompresi WebP otomatis ke bucket `dw-media`) secara realtime.
+- **Form Kontak WhatsApp & Email (`/kontak`):** Pengunjung dapat langsung menghubungi Dunia Website lewat **WhatsApp** atau **Email** tanpa kirim pesan ke database web.
+- **Testimoni & Bukti Proyek Bergaya Ulasan Maps (`/#testimoni`):** Ringkasan rating rata-rata, filter kategori bukti (`Semua`, `Bukti TF`, `Chat WA`, `Web Jadi`), kartu ulasan dengan grid foto `4:3`, tautan proyek, dan lightbox keyboard-accessible (`Escape`/panah/swipe) yang disinkronkan dari Supabase & bucket `dw-media`.
 - **Static Export SEO-Ready:** Skrip [`scripts/build-static.php`](scripts/build-static.php) merender semua rute Laravel ke HTML statis berkecepatan CDN lengkap dengan `canonical`, Open Graph, `ProfessionalService` + `FAQPage` JSON-LD, `sitemap.xml`, dan `robots.txt`.
 
 ---
@@ -101,9 +100,6 @@ flowchart LR
   end
 
   VERCEL -->|"Sinkron harga & testimoni"| REST
-  VERCEL -->|"/kontak submit inquiry"| REST
-  VERCEL -->|"/admin login & CRUD"| AUTH
-  VERCEL -->|"/admin kelola data"| REST
 ```
 
 ---
@@ -211,8 +207,7 @@ Total **35 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 
 | `/portofolio` | Galeri 35 portofolio + filter kategori (`Semua`, `Landing`, `Company`, `Medium`, `Premium`, `Pro`) | `200 OK` |
 | `/cara-order` | 4 langkah pemesanan & checklist materi | `200 OK` |
 | `/blog` & `/blog/{slug}` | 3 artikel edukasi usaha (`kenapa-usaha-kecil-perlu-website`, `landing-page-atau-company-profile`, `apa-itu-payment-gateway`) | `200 OK` |
-| `/kontak` | Kontak langsung, Google Maps embed, form WhatsApp / Simpan ke Web / Email | `200 OK` |
-| `/admin` | Panel kelola pesan masuk, harga paket, & testimoni (dilindungi `noindex, nofollow` & Supabase Auth) | `200 OK` |
+| `/kontak` | Kontak langsung, Google Maps embed, form kirim lewat WhatsApp & Email | `200 OK` |
 | `/layanan`, `/paket` | Rute kompatibilitas versi awal | `308 -> /layanan-paket` |
 | `/testimoni` | Rute kompatibilitas versi awal | `308 -> /cara-order` |
 | `/sitemap.xml`, `/robots.txt` | Peta situs XML & konfigurasi crawler SEO | `200 OK` |
@@ -291,8 +286,8 @@ dunia-website/
 ├── config/dunia.php              # Pusat data paket, 35 portofolio, FAQ, testimoni, blog, SEO, kontak, & config Supabase
 ├── docs/preview-home.png         # Screenshot pratinjau beranda live untuk README
 ├── public/
-│   ├── css/dunia.css             # Stylesheet utama, slider hero, galeri filter, & UI panel admin responsif
-│   ├── js/dunia.js               # Interaksi UI + window.DuniaSB (PostgREST inquiry & live catalog hydration)
+│   ├── css/dunia.css             # Stylesheet utama, slider hero, galeri filter, & kartu ulasan
+│   ├── js/dunia.js               # Interaksi UI + window.DuniaSB (sinkron paket & testimoni live)
 │   └── images/                   # Logo, OG, 9 ikon teknologi SVG, & 40 file .webp portofolio (desktop + phone_shots)
 ├── resources/views/
 │   ├── layouts/app.blade.php     # Layout utama, JSON-LD SEO, meta Supabase, navbar & footer
@@ -303,13 +298,12 @@ dunia-website/
 │   ├── cara-order.blade.php      # Panduan pemesanan 4 langkah
 │   ├── blog.blade.php            # Indeks artikel
 │   ├── blog-show.blade.php       # Detail artikel
-│   ├── kontak.blade.php          # Form multi-kanal (WhatsApp, Supabase, Email) & Google Maps
-│   ├── admin.blade.php           # Panel admin (Supabase Auth + auto-refresh JWT + CRUD inquiry/paket/testimoni)
+│   ├── kontak.blade.php          # Form WhatsApp & Email + Google Maps
 │   └── partials/                 # Komponen mock card, packages, services, steps, tech
 ├── routes/web.php                # Definisi rute web, sitemap.xml, & robots.txt
 ├── scripts/build-static.php      # Generator static export Laravel -> dist/
 ├── supabase/schema.sql           # DDL PostgreSQL, dw_role(), kebijakan RLS, & dw_health()
-├── vercel.json                   # Konfigurasi cleanUrls, redirects 308, & header X-Robots-Tag
+├── vercel.json                   # Konfigurasi cleanUrls & redirects 308
 └── .vercelignore                 # Mengecualikan vendor/env/database saat upload ke Vercel
 ```
 

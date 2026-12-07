@@ -13,7 +13,6 @@ Route::view('/cara-order', 'cara-order')->name('cara-order');
 Route::redirect('/testimoni', '/cara-order', 301);
 Route::view('/blog', 'blog')->name('blog');
 Route::view('/kontak', 'kontak')->name('kontak');
-Route::view('/admin', 'admin')->name('admin');
 
 Route::get('/blog/{slug}', function (string $slug) {
     $post = collect(config('dunia.blog'))->first(fn ($b) => Str::slug($b['title']) === $slug);
