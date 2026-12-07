@@ -96,3 +96,8 @@ foreach ($routes as $uri => $outRel) {
     $kernel->terminate($req, $res);
     echo "BUILT $uri -> dist/$outRel\n";
 }
+
+// Render custom 404 page directly from Blade for Vercel fallback
+$html404 = view('errors.404')->render();
+file_put_contents($dist . '/404.html', $html404);
+echo "BUILT /404 -> dist/404.html\n";

@@ -24,8 +24,6 @@ return [
         'images/portofolio/m-rumah-bunda.webp',
         'images/portofolio/m-arta-dental.webp',
         'images/portofolio/m-minimalis-id.webp',
-        'images/portofolio/m-educourse.webp',
-        'images/portofolio/m-bimbleku.webp',
     ],
     'portfolio_categories' => [
         'landing' => 'Landing',
@@ -40,10 +38,7 @@ return [
         ['title' => 'Coach Dedi', 'cat' => 'company', 'url' => 'https://personal-trainer-ivory-two.vercel.app', 'img' => 'images/portofolio/coach-dedi.webp'],
         ['title' => 'Lumière Pilates Studio', 'cat' => 'company', 'url' => 'https://studio-pilates-sepia.vercel.app', 'img' => 'images/portofolio/lumiere-pilates.webp'],
         ['title' => 'Shanti Yoga', 'cat' => 'company', 'url' => 'https://studio-yoga-wine.vercel.app', 'img' => 'images/portofolio/shanti-yoga.webp'],
-        ['title' => 'Harapan Medika Hospital', 'cat' => 'medium', 'url' => 'https://fitness-club-seven-xi.vercel.app', 'img' => 'images/portofolio/harapan-medika.webp'],
-        ['title' => 'Nala Family Clinic', 'cat' => 'medium', 'url' => 'https://gym-center-flame.vercel.app', 'img' => 'images/portofolio/nala-family-clinic.webp'],
         ['title' => 'Arta Dental Studio', 'cat' => 'company', 'url' => 'https://klinikgigi-nine.vercel.app', 'img' => 'images/portofolio/arta-dental-studio.webp'],
-        ['title' => 'Labolink Clinical Lab', 'cat' => 'medium', 'url' => 'https://studio-pilates-theta.vercel.app', 'img' => 'images/portofolio/labolink-clinical-lab.webp'],
         ['title' => 'Rumah Bunda', 'cat' => 'company', 'url' => 'https://rumah-bunda-pusat-kesehatan.vercel.app', 'img' => 'images/portofolio/rumah-bunda.webp'],
         ['title' => 'Atelier Kubus', 'cat' => 'medium', 'url' => 'https://1-studio-arsitektur-1.vercel.app', 'img' => 'images/portofolio/atelier-kubus.webp'],
         ['title' => 'Rumah Lembut', 'cat' => 'medium', 'url' => 'https://2-desain-interior-1.vercel.app', 'img' => 'images/portofolio/rumah-lembut.webp'],
@@ -65,7 +60,7 @@ return [
         ['title' => 'Crumb & Co', 'cat' => 'premium', 'url' => 'https://crumb-and-co-sable.vercel.app', 'img' => 'images/portofolio/crumb-and-co.webp'],
         ['title' => 'Kuroi Ramen', 'cat' => 'premium', 'url' => 'https://kuroi-ramen.vercel.app', 'img' => 'images/portofolio/kuroi-ramen.webp'],
         ['title' => 'Verdant Kitchen', 'cat' => 'medium', 'url' => 'https://verdant-kitchen-two.vercel.app', 'img' => 'images/portofolio/verdant-kitchen.webp'],
-        ['title' => 'Kreasia', 'cat' => 'medium', 'url' => 'https://websubkategori1-6xhty77dd-porto101.vercel.app/', 'img' => 'images/portofolio/kreasia.webp'],
+        ['title' => 'Kreasia', 'cat' => 'medium', 'url' => 'https://websubkategori1.vercel.app/', 'img' => 'images/portofolio/kreasia.webp'],
         ['title' => 'CodeCraft', 'cat' => 'medium', 'url' => 'https://websubkategori2.vercel.app', 'img' => 'images/portofolio/codecraft.webp'],
         ['title' => 'Nara Writing Hub', 'cat' => 'medium', 'url' => 'https://websubkategori3.vercel.app/', 'img' => 'images/portofolio/nara-writing-hub.webp'],
         ['title' => 'DevExpert', 'cat' => 'medium', 'url' => 'https://websubkategori4.vercel.app/', 'img' => 'images/portofolio/devexpert.webp'],
@@ -98,11 +93,14 @@ return [
         'og_image' => null,          // URL gambar 1200x630 untuk pratinjau link
     ],
 
-    // Redaksi ringkas berdasarkan pujian klien. Ganti dengan kata-kata asli mereka bila ada, dan minta persetujuan klien sebelum tayang.
+    // Redaksi & bukti ulasan klien (fallback SSR sebelum sinkronisasi Supabase)
     'testimonials' => [
-        ['name' => 'Riyan', 'role' => 'Personal Trainer', 'text' => 'Websitenya rapi dan enak dilihat, juga nyaman dibuka di HP. Prosesnya jelas dan hasilnya sesuai kebutuhan usaha saya.'],
-        ['name' => 'Putra', 'role' => 'Rumah Sakit/Klinik', 'text' => 'Tampilannya profesional dan informasinya mudah dipahami pasien. Kami puas dengan hasil dan pelayanannya.'],
-        ['name' => 'Alif', 'role' => 'Konstruksi', 'text' => 'Website jadi sesuai harapan, tampilannya meyakinkan untuk calon klien proyek. Komunikasinya enak dan responsif.'],
+        ['name' => 'Giga (Guntur Geni Gym)', 'role' => 'Fitness Center', 'proof_type' => 'tf', 'project_label' => 'Paket Pro - Web Gym + QR Check-in', 'project_url' => 'https://galora.web.id', 'review_date' => '2026', 'text' => 'Pembayaran fleksibel bisa dicicil, respon cepat, dan website Guntur Geni plus fitur absen QR & panel member langsung jalan.'],
+        ['name' => 'Raka - Kala Roastery', 'role' => 'Kafe & Roastery', 'proof_type' => 'wa', 'project_label' => 'Paket Premium - Katalog & Order WA', 'project_url' => 'https://kala-roastery-cyan.vercel.app/', 'review_date' => 'Des 2026', 'text' => 'Cepat jadinya, menu kopi di HP enak dilihat dan tombol order langsung masuk WhatsApp.'],
+        ['name' => 'Kencana Dining', 'role' => 'Restoran & Culinary', 'proof_type' => 'web', 'project_label' => 'Paket Premium - Reservasi Meja', 'project_url' => 'https://kencana-dining.vercel.app/', 'review_date' => 'Des 2026', 'text' => 'Halaman reservasi dan menu langsung live sesuai arahan brand kami. Klien makin percaya.'],
+        ['name' => 'Riyan', 'role' => 'Personal Trainer', 'proof_type' => 'review', 'text' => 'Websitenya rapi dan enak dilihat, juga nyaman dibuka di HP. Prosesnya jelas dan hasilnya sesuai kebutuhan usaha saya.'],
+        ['name' => 'Putra', 'role' => 'Rumah Sakit/Klinik', 'proof_type' => 'review', 'text' => 'Tampilannya profesional dan informasinya mudah dipahami pasien. Kami puas dengan hasil dan pelayanannya.'],
+        ['name' => 'Alif', 'role' => 'Konstruksi', 'proof_type' => 'review', 'text' => 'Website jadi sesuai harapan, tampilannya meyakinkan untuk calon klien proyek. Komunikasinya enak dan responsif.'],
     ],
     'faq' => [
         ['q' => 'Berapa lama website selesai?', 'a' => 'Tergantung paket dan fitur. Perkiraan waktunya kami sampaikan setelah konsultasi.'],

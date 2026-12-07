@@ -21,11 +21,11 @@
     <p class="lead center rv">Pilih kebutuhan Anda, kami tunjukkan paket yang cocok.</p>
     <div class="finder rv" data-finder>
       <div class="fch">
-        <button type="button" data-pkg="Landing">Promo satu penawaran</button>
-        <button type="button" data-pkg="Company">Profil usaha + domain</button>
-        <button type="button" data-pkg="Medium">Ubah isi sendiri</button>
-        <button type="button" data-pkg="Premium">Mulai jualan online</button>
-        <button type="button" data-pkg="Pro">Pembayaran otomatis</button>
+        <button type="button" data-pkg="Landing" aria-pressed="false">Promo satu penawaran</button>
+        <button type="button" data-pkg="Company" aria-pressed="false">Profil usaha + domain</button>
+        <button type="button" data-pkg="Medium" aria-pressed="false">Ubah isi sendiri</button>
+        <button type="button" data-pkg="Premium" aria-pressed="false">Mulai jualan online</button>
+        <button type="button" data-pkg="Pro" aria-pressed="false">Pembayaran otomatis</button>
       </div>
       <p class="fres" aria-live="polite">Pilih salah satu kebutuhan di atas.</p>
     </div>

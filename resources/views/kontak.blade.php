@@ -52,7 +52,7 @@
         <p class="ferr" role="alert" hidden>Mohon isi nama dan pesan dulu ya.</p>
         <p class="fstatus" id="kstatus" role="status" aria-live="polite" hidden></p>
         <div class="fact">
-          <button class="btn" type="submit">Kirim lewat WhatsApp <span class="arr">→</span></button>
+          <button class="btn" type="submit">Kirim lewat WhatsApp</button>
           <button class="btn line" type="button" id="kmail">Kirim lewat email</button>
         </div>
       </form>

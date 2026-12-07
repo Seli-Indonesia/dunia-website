@@ -16,9 +16,9 @@
   <div class="wrap">
     <div class="pfwrap rv">
       <div class="tfilter" data-pfilter role="group" aria-label="Filter paket">
-        <button type="button" class="on" data-cat="all">Semua <em>{{ count($all) }}</em></button>
+        <button type="button" class="on" data-cat="all" aria-pressed="true">Semua <em>{{ count($all) }}</em></button>
         @foreach($cats as $slug => $label)
-        <button type="button" data-cat="{{ $slug }}">{{ $label }} <em>{{ collect($all)->where('cat', $slug)->count() }}</em></button>
+        <button type="button" data-cat="{{ $slug }}" aria-pressed="false">{{ $label }} <em>{{ collect($all)->where('cat', $slug)->count() }}</em></button>
         @endforeach
       </div>
     </div>
@@ -28,7 +28,7 @@
       @endforeach
     </div>
     <nav class="ppag" data-ppag data-per-page="6" aria-label="Navigasi halaman portofolio" hidden></nav>
-    <p class="note">Ini contoh desain, bukan proyek klien. Setiap website dibuka di tab baru, jadi Anda bisa langsung mencobanya.</p>
+    <p class="note">Kumpulan contoh rancangan dan website aktif siap pakai. Setiap website dibuka di tab baru agar Anda dapat langsung mencobanya.</p>
   </div>
 </section>
 @endsection

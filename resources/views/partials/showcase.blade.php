@@ -10,7 +10,7 @@ $svcs = [
 <div class="show" data-tabs>
   <div class="tabs" role="tablist" aria-label="Pilih layanan">
     @foreach($svcs as $i => $sv)
-    <button type="button" class="tab {{ $i === 0 ? 'on' : '' }}" role="tab" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" data-i="{{ $i }}">
+    <button type="button" id="tab-{{ $i }}" class="tab {{ $i === 0 ? 'on' : '' }}" role="tab" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" aria-controls="panel-{{ $i }}" tabindex="{{ $i === 0 ? '0' : '-1' }}" data-i="{{ $i }}">
       <i class="ic" style="background:linear-gradient(135deg,{{ $sv['c'] }})"><svg viewBox="0 0 24 24" aria-hidden="true">{!! $sv['i'] !!}</svg></i>
       <span><b>{{ $sv['t'] }}</b><small>{{ $sv['s'] }}</small></span>
     </button>
@@ -19,18 +19,18 @@ $svcs = [
   <div class="panels">
     @foreach($svcs as $i => $sv)
     @php($p = $pk->firstWhere('name', $sv['pkg']))
-    <article class="panel {{ $i === 0 ? 'on' : '' }}" role="tabpanel" data-i="{{ $i }}">
+    <article id="panel-{{ $i }}" class="panel {{ $i === 0 ? 'on' : '' }}" role="tabpanel" aria-labelledby="tab-{{ $i }}" @if($i !== 0) hidden @endif data-i="{{ $i }}">
       <div class="pl">
         <span class="pill">Paket {{ $sv['pkg'] }}</span>
         <h3>{{ $sv['t'] }}</h3>
         <p>{{ $sv['d'] }}</p>
         <ul>@foreach($p['features'] as $f)<li>{{ $f }}</li>@endforeach</ul>
         <div class="pr"><small>mulai dari</small><b>Rp {{ number_format($p['price'], 0, ',', '.') }}</b></div>
-        <a class="btn light" href="https://wa.me/{{ config('dunia.wa') }}?text={{ rawurlencode('Halo Dunia Website, saya tertarik paket '.$sv['pkg'].'.') }}" target="_blank" rel="noopener">Tanya paket ini <span class="arr">→</span></a>
+        <a class="btn light" href="https://wa.me/{{ config('dunia.wa') }}?text={{ rawurlencode('Halo Dunia Website, saya tertarik paket '.$sv['pkg'].'.') }}" target="_blank" rel="noopener">Tanya paket ini</a>
       </div>
       <div class="pv" aria-hidden="true">
         <div class="vm">
-          <div class="bar"><i></i><i></i><i></i><em>duniawebsite.com</em></div>
+          <div class="bar"><i></i><i></i><i></i><em>xar.biz.id</em></div>
           @if($sv['v'] === 0)
             <div class="v0"><div class="h"><b></b><b></b><span></span></div><div class="r"><i></i><i></i><i></i></div></div>
           @elseif($sv['v'] === 1)

@@ -10,7 +10,7 @@ Route::redirect('/layanan', '/layanan-paket', 301);
 Route::redirect('/paket', '/layanan-paket', 301);
 Route::view('/portofolio', 'portofolio')->name('portofolio');
 Route::view('/cara-order', 'cara-order')->name('cara-order');
-Route::redirect('/testimoni', '/cara-order', 301);
+Route::redirect('/testimoni', '/#testimoni', 301);
 Route::view('/blog', 'blog')->name('blog');
 Route::view('/kontak', 'kontak')->name('kontak');
 

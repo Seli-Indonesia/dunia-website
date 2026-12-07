@@ -4,11 +4,11 @@
 <div class="hero">
   <div class="wrap">
     <div>
-      <div class="badge rv"><i>BARU</i> Website mulai Rp100.000</div>
+      <div class="badge rv">Website mulai Rp100.000</div>
       <h1 class="rv" style="--d:.06s">Bisnis Anda layak <span class="gt">dikenal di seluruh dunia.</span></h1>
       <p class="sub rv" style="--d:.12s">Dari satu halaman sampai toko online dengan pembayaran otomatis. Cepat dibuka, rapi di HP, dan mudah ditemukan di Google.</p>
       <div class="cta rv" style="--d:.18s">
-        <a class="btn" href="{{ route('layanan-paket') }}">Lihat 5 paket <span class="arr">→</span></a>
+        <a class="btn" href="{{ route('layanan-paket') }}">Lihat 5 paket</a>
         <a class="btn ghost" href="{{ $wa.rawurlencode('Halo Dunia Website, saya ingin konsultasi.') }}" target="_blank" rel="noopener">Konsultasi gratis</a>
       </div>
       <ul class="chips rv" style="--d:.24s"><li>Domain &amp; panel admin</li><li>Rapi di HP</li><li>Siap SEO</li></ul>
@@ -20,7 +20,7 @@
       <span class="ring r1"></span><span class="ring r2"></span>
       <div class="laptop">
         <div class="lscreen">
-          <div class="bar"><i></i><i></i><i></i><em data-hs-url>duniawebsite.com</em></div>
+          <div class="bar"><i></i><i></i><i></i><em data-hs-url>{{ parse_url($hs[0]['url'] ?? 'https://xar.biz.id', PHP_URL_HOST) ?: 'xar.biz.id' }}</em></div>
           <div class="hs" data-hs data-step="0" data-label>
             @foreach($hs as $k => $w)
             <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" data-name="{{ $w['title'] }}" data-pkg="Paket {{ config('dunia.portfolio_categories.'.$w['cat']) }}" data-host="{{ parse_url($w['url'], PHP_URL_HOST) }}">
@@ -113,11 +113,11 @@
     <p class="lead center rv">Pilih kebutuhan Anda, kami tunjukkan paket yang cocok.</p>
     <div class="finder rv" data-finder>
       <div class="fch">
-        <button type="button" data-pkg="Landing">Promo satu penawaran</button>
-        <button type="button" data-pkg="Company">Profil usaha + domain</button>
-        <button type="button" data-pkg="Medium">Ubah isi sendiri</button>
-        <button type="button" data-pkg="Premium">Mulai jualan online</button>
-        <button type="button" data-pkg="Pro">Pembayaran otomatis</button>
+        <button type="button" data-pkg="Landing" aria-pressed="false">Promo satu penawaran</button>
+        <button type="button" data-pkg="Company" aria-pressed="false">Profil usaha + domain</button>
+        <button type="button" data-pkg="Medium" aria-pressed="false">Ubah isi sendiri</button>
+        <button type="button" data-pkg="Premium" aria-pressed="false">Mulai jualan online</button>
+        <button type="button" data-pkg="Pro" aria-pressed="false">Pembayaran otomatis</button>
       </div>
       <p class="fres" aria-live="polite">Pilih salah satu kebutuhan di atas.</p>
     </div>
@@ -130,7 +130,7 @@
     <div class="head center rv"><span class="eyebrow">Cara kerja</span><h2>Dari ide sampai online</h2></div>
     <p class="lead center rv">Empat langkah, dengan kabar progres di setiap tahap.</p>
     @include('partials.steps')
-    <p class="center rv" style="text-align:center;margin-top:34px"><a class="btn" href="{{ route('cara-order') }}">Lihat cara order <span class="arr">→</span></a></p>
+    <p class="center rv" style="text-align:center;margin-top:34px"><a class="btn" href="{{ route('cara-order') }}">Lihat cara order</a></p>
   </div>
 </section>
 
@@ -145,12 +145,12 @@
         @include('partials.mock', ['i' => $i, 'w' => $w])
       @endforeach
     </div>
-    <p class="center rv" style="text-align:center;margin-top:8px"><a class="btn" href="{{ route('portofolio') }}">Lihat semua {{ count(config('dunia.portfolio')) }} contoh <span class="arr">→</span></a></p>
+    <p class="center rv" style="text-align:center;margin-top:8px"><a class="btn" href="{{ route('portofolio') }}">Lihat semua {{ count(config('dunia.portfolio')) }} contoh</a></p>
   </div>
 </section>
 
-@php($tlist = config('dunia.testimonials'))
-@if(count($tlist))
+@php($tlist = collect(config('dunia.testimonials')))
+@if($tlist->count())
 <section id="testimoni">
   <div class="wrap">
     <div class="head center rv"><span class="eyebrow">Testimoni</span><h2>Ulasan &amp; <span class="gt">bukti proyek</span></h2></div>
@@ -161,40 +161,53 @@
         <strong class="rscore-num" data-rv-avg>5.0</strong>
         <div class="rscore-meta">
           <span class="rstars" aria-label="Rating 5 dari 5 bintang" data-rv-stars>★★★★★</span>
-          <small data-rv-count>{{ count($tlist) }} ulasan terverifikasi</small>
+          <small data-rv-count>{{ $tlist->count() }} ulasan terverifikasi</small>
         </div>
       </div>
       <div class="rfilter" role="group" aria-label="Filter bukti testimoni">
-        <button type="button" class="on" data-rfilter="all" aria-pressed="true">Semua <em data-rcount="all">{{ count($tlist) }}</em></button>
-        <button type="button" data-rfilter="tf" aria-pressed="false">Bukti TF <em data-rcount="tf">0</em></button>
-        <button type="button" data-rfilter="wa" aria-pressed="false">Chat WA <em data-rcount="wa">0</em></button>
-        <button type="button" data-rfilter="web" aria-pressed="false">Web Jadi <em data-rcount="web">0</em></button>
+        <button type="button" class="on" data-rfilter="all" aria-pressed="true">Semua <em data-rcount="all">{{ $tlist->count() }}</em></button>
+        <button type="button" data-rfilter="tf" aria-pressed="false">Bukti TF <em data-rcount="tf">{{ $tlist->where('proof_type', 'tf')->count() }}</em></button>
+        <button type="button" data-rfilter="wa" aria-pressed="false">Chat WA <em data-rcount="wa">{{ $tlist->where('proof_type', 'wa')->count() }}</em></button>
+        <button type="button" data-rfilter="web" aria-pressed="false">Web Jadi <em data-rcount="web">{{ $tlist->where('proof_type', 'web')->count() }}</em></button>
       </div>
     </div>
 
+    <p class="fstatus err" data-rv-status role="status" aria-live="polite" hidden></p>
+
     <div class="qgrid rgrid" data-sb-testimonials>
       @foreach($tlist as $i => $t)
-      <article class="qcard grev rv" style="--d:{{ $i * .08 }}s">
+      @php($pt = $t['proof_type'] ?? 'review')
+      @php($bmap = ['tf' => ['Bukti TF', 'rbadge-tf'], 'wa' => ['Chat WA', 'rbadge-wa'], 'web' => ['Web Jadi', 'rbadge-web'], 'review' => ['Ulasan', 'rbadge-review']])
+      @php($binfo = $bmap[$pt] ?? $bmap['review'])
+      <article class="qcard grev rv" data-cat="{{ $pt }}" style="--d:{{ $i * .08 }}s">
         <header class="rhead">
           <span class="qav" aria-hidden="true">{{ mb_strtoupper(mb_substr($t['name'], 0, 1)) }}</span>
           <div class="rmeta">
             <b>{{ $t['name'] }}</b>
             <small>{{ $t['role'] }}</small>
           </div>
-          <span class="rbadge rbadge-review">Ulasan</span>
+          <span class="rbadge {{ $binfo[1] }}">{{ $binfo[0] }}</span>
         </header>
         <div class="rrating-row">
           <span class="rstars" aria-label="Rating 5 dari 5 bintang">★★★★★</span>
-          <span class="rdate">Klien Terverifikasi</span>
+          <span class="rdate">{{ $t['review_date'] ?? 'Klien Terverifikasi' }}</span>
         </div>
         <blockquote class="rquote">{{ $t['text'] }}</blockquote>
+        @if(!empty($t['project_label']) || !empty($t['project_url']))
+        <div class="rproj">
+          <span class="rproj-label">{{ $t['project_label'] ?? 'Proyek Website' }}</span>
+          @if(!empty($t['project_url']))
+          <a class="rlink" href="{{ $t['project_url'] }}" target="_blank" rel="noopener noreferrer">Lihat web ↗</a>
+          @endif
+        </div>
+        @endif
       </article>
       @endforeach
     </div>
 
     <div class="rempty" data-rv-empty hidden>
       <p>Belum ada testimoni di kategori ini.</p>
-      <button type="button" class="btn g" data-rreset>Lihat semua ulasan</button>
+      <button type="button" class="btn line" data-rreset>Lihat semua ulasan</button>
     </div>
   </div>
 </section>
@@ -209,7 +222,7 @@
   </div>
   <div class="dw-lb-stage">
     <button type="button" id="dw-lb-prev" class="dw-lb-btn dw-lb-nav dw-lb-prev" aria-label="Foto sebelumnya">&#8249;</button>
-    <img id="dw-lb-img" src="" alt="">
+    <img id="dw-lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
     <button type="button" id="dw-lb-next" class="dw-lb-btn dw-lb-nav dw-lb-next" aria-label="Foto berikutnya">&#8250;</button>
   </div>
   <p id="dw-lb-cap" class="dw-lb-cap"></p>
@@ -222,7 +235,7 @@
       <span class="eyebrow">FAQ</span>
       <h2>Masih ada <span class="gt">pertanyaan?</span></h2>
       <p class="lead">Jawaban singkat untuk hal yang paling sering ditanyakan.</p>
-      <a class="btn" href="{{ $wa.rawurlencode('Halo Dunia Website, saya ingin bertanya.') }}" target="_blank" rel="noopener">Tanya lewat WhatsApp <span class="arr">→</span></a>
+      <a class="btn" href="{{ $wa.rawurlencode('Halo Dunia Website, saya ingin bertanya.') }}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
     </div>
     <div>
       @foreach(config('dunia.faq') as $f)

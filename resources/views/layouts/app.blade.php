@@ -101,7 +101,7 @@
     <h2>Siap membawa usaha Anda <span class="gt">go online?</span></h2>
     <p>Ceritakan usaha Anda, kami bantu pilih paket yang paling sesuai. Konsultasi gratis, tanpa komitmen.</p>
     <div class="cta">
-      <a class="btn light" href="{{ $waHi }}" target="_blank" rel="noopener">Chat WhatsApp <span class="arr">→</span></a>
+      <a class="btn light" href="{{ $waHi }}" target="_blank" rel="noopener">Chat WhatsApp</a>
       <a class="btn ghost" href="{{ route('layanan-paket') }}">Lihat paket &amp; harga</a>
     </div>
   </div>
@@ -135,7 +135,7 @@
         </ul>
       </div>
     </div>
-    <div class="copy"><span>© {{ date('Y') }} {{ config('dunia.brand') }}. Seluruh hak dilindungi.</span><span>Dibuat dengan Laravel</span></div>
+    <div class="copy"><span>© {{ date('Y') }} {{ config('dunia.brand') }}. Seluruh hak dilindungi.</span><span>{{ config('dunia.contact.city') }}, Indonesia</span></div>
   </div>
 </footer>
 <a class="wafab" href="{{ $waHi }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
