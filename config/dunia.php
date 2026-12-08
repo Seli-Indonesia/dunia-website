@@ -66,6 +66,7 @@ return [
         ['title' => 'DevExpert', 'cat' => 'medium', 'url' => 'https://websubkategori4.vercel.app/', 'img' => 'images/portofolio/devexpert.webp'],
         ['title' => 'ProNet', 'cat' => 'medium', 'url' => 'https://websubkategori5.vercel.app/', 'img' => 'images/portofolio/pronet.webp'],
         ['title' => 'Guntur Geni Gym', 'cat' => 'pro', 'url' => 'https://galora.web.id', 'img' => 'images/portofolio/guntur-geni.webp'],
+        ['title' => 'Vaygor Futsal', 'cat' => 'pro', 'url' => 'https://vaygor.page.gd', 'img' => 'images/portofolio/vaygor.webp'],
         ['title' => 'KyoFile', 'cat' => 'medium', 'url' => 'https://file.kyo.biz.id', 'img' => 'images/portofolio/kyofile.webp'],
         ['title' => 'WarungOnline', 'cat' => 'landing', 'url' => 'https://zumi.biz.id', 'img' => 'images/portofolio/warungonline.webp'],
         ['title' => 'AI Proyeka', 'cat' => 'landing', 'url' => 'https://neza.biz.id', 'img' => 'images/portofolio/ai-proyeka.webp'],
