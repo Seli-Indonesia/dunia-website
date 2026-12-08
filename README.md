@@ -12,12 +12,12 @@ Dibangun dengan **Laravel 12**, diekspor menjadi static site di **Vercel Edge CD
   <img src="https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 12">
   <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.2+">
   <img src="https://img.shields.io/badge/Database-Supabase%20PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
-  <img src="https://img.shields.io/badge/Portofolio-41%20Demo%20Live-14B8A6?style=for-the-badge" alt="41 Portofolio">
+  <img src="https://img.shields.io/badge/Portofolio-42%20Proyek%20Live-14B8A6?style=for-the-badge" alt="42 Portofolio">
 </p>
 
 <p>
   <a href="https://xar.biz.id">Buka Website Live</a> ·
-  <a href="https://xar.biz.id/portofolio">Galeri 41 Portofolio</a> ·
+  <a href="https://xar.biz.id/portofolio">Galeri 42 Portofolio</a> ·
   <a href="https://xar.biz.id/layanan-paket">Paket &amp; Harga</a> ·
   <a href="https://xar.biz.id/kontak">Kontak</a> ·
   <a href="#arsitektur-sistem">Arsitektur</a> ·
@@ -65,8 +65,8 @@ Dibangun dengan **Laravel 12**, diekspor menjadi static site di **Vercel Edge CD
 
 ## Fitur Utama
 
-- **Sumber Data Tunggal:** Seluruh konten paket, 41 portofolio, `phone_shots`, FAQ, blog, SEO JSON-LD, dan testimoni terpusat di [`config/dunia.php`](config/dunia.php).
-- **Hero Slideshow Interaktif:** Frame laptop dan ponsel di beranda memutar contoh portofolio nyata secara bergantian lengkap dengan URL domain masing-masing demo.
+- **Sumber Data Tunggal:** Seluruh konten paket, 42 portofolio, `phone_shots`, FAQ, blog, SEO JSON-LD, dan testimoni terpusat di [`config/dunia.php`](config/dunia.php).
+- **Hero Slideshow Interaktif:** Frame laptop dan ponsel di beranda memutar proyek portofolio nyata secara bergantian lengkap dengan URL domain masing-masing website.
 - **Pencari Paket & Filter Kategori:** Kalkulator rekomendasi kebutuhan di `/layanan-paket` serta filter kategori paket interaktif di `/portofolio`.
 - **Form Kontak WhatsApp & Email (`/kontak`):** Pengunjung dapat langsung menghubungi Dunia Website lewat **WhatsApp** atau **Email** tanpa kirim pesan ke database web.
 - **Testimoni & Bukti Proyek Bergaya Ulasan Maps (`/#testimoni`):** Ringkasan rating rata-rata, filter kategori bukti (`Semua`, `Bukti TF`, `Chat WA`, `Web Jadi`), kartu ulasan dengan grid foto `4:3`, tautan proyek, dan lightbox keyboard-accessible (`Escape`/panah/swipe) yang disinkronkan dari Supabase & bucket `dw-media`.
@@ -116,14 +116,14 @@ flowchart LR
 
 ---
 
-## Galeri 41 Portofolio Live
+## Galeri 42 Portofolio Live
 
-Total **41 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 paket, plus **3 screenshot tampilan ponsel** (`phone_shots`) di hero beranda.
+Total **42 website proyek klien** (`public/images/portofolio/*.webp`) terbagi dalam 5 paket, plus **3 screenshot tampilan ponsel** (`phone_shots`) di hero beranda.
 
 <details>
 <summary><b>Landing (6)</b> · klik untuk lihat daftar</summary>
 
-| Nama Proyek | Demo Live | Thumbnail |
+| Nama Proyek | Website Live | Thumbnail |
 |---|---|---|
 | WarungOnline | https://zumi.biz.id | `public/images/portofolio/warungonline.webp` |
 | AI Proyeka | https://neza.biz.id | `public/images/portofolio/ai-proyeka.webp` |
@@ -137,7 +137,7 @@ Total **41 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 
 <details>
 <summary><b>Company (14)</b> · klik untuk lihat daftar</summary>
 
-| Nama Proyek | Demo Live | Thumbnail |
+| Nama Proyek | Website Live | Thumbnail |
 |---|---|---|
 | PULSE Fitness Club | https://fitness-club-green.vercel.app | `public/images/portofolio/pulse-fitness-club.webp` |
 | IRONWORKS Gym Center | https://gym-center-wheat.vercel.app | `public/images/portofolio/ironworks-gym-center.webp` |
@@ -159,7 +159,7 @@ Total **41 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 
 <details>
 <summary><b>Medium (18)</b> · klik untuk lihat daftar</summary>
 
-| Nama Proyek | Demo Live | Thumbnail |
+| Nama Proyek | Website Live | Thumbnail |
 |---|---|---|
 | Atelier Kubus | https://1-studio-arsitektur-1.vercel.app | `public/images/portofolio/atelier-kubus.webp` |
 | Rumah Lembut | https://2-desain-interior-1.vercel.app | `public/images/portofolio/rumah-lembut.webp` |
@@ -185,7 +185,7 @@ Total **41 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 
 <details>
 <summary><b>Premium (2)</b> · klik untuk lihat daftar</summary>
 
-| Nama Proyek | Demo Live | Thumbnail |
+| Nama Proyek | Website Live | Thumbnail |
 |---|---|---|
 | Crumb & Co | https://crumb-and-co-sable.vercel.app | `public/images/portofolio/crumb-and-co.webp` |
 | Kuroi Ramen | https://kuroi-ramen.vercel.app | `public/images/portofolio/kuroi-ramen.webp` |
@@ -193,11 +193,12 @@ Total **41 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 
 </details>
 
 <details>
-<summary><b>Pro (1)</b> · klik untuk lihat daftar</summary>
+<summary><b>Pro (2)</b> · klik untuk lihat daftar</summary>
 
-| Nama Proyek | Demo Live | Thumbnail |
+| Nama Proyek | Website Live | Thumbnail |
 |---|---|---|
 | Guntur Geni Gym | https://galora.web.id | `public/images/portofolio/guntur-geni.webp` |
+| Vaygor Futsal | https://vaygor.page.gd | `public/images/portofolio/vaygor.webp` |
 
 </details>
 
@@ -210,7 +211,7 @@ Total **41 contoh website** (`public/images/portofolio/*.webp`) terbagi dalam 5 
 | `/` | Beranda lengkap + hero slideshow, metrik, layanan, paket, cara kerja, carousel portofolio, testimoni, FAQ | `200 OK` |
 | `/tentang-kami` | Profil Dunia Website, visi, 4 misi, marquee teknologi | `200 OK` |
 | `/layanan-paket` | 4 tab layanan, 5 kartu paket, pencari paket, FAQ | `200 OK` |
-| `/portofolio` | Galeri 41 portofolio + filter kategori (`Semua`, `Landing`, `Company`, `Medium`, `Premium`, `Pro`) | `200 OK` |
+| `/portofolio` | Galeri 42 portofolio + filter kategori (`Semua`, `Landing`, `Company`, `Medium`, `Premium`, `Pro`) | `200 OK` |
 | `/cara-order` | 4 langkah pemesanan & checklist materi | `200 OK` |
 | `/blog` & `/blog/{slug}` | 3 artikel edukasi usaha (`kenapa-usaha-kecil-perlu-website`, `landing-page-atau-company-profile`, `apa-itu-payment-gateway`) | `200 OK` |
 | `/kontak` | Kontak langsung, Google Maps embed, form kirim lewat WhatsApp & Email | `200 OK` |
@@ -228,7 +229,7 @@ Skema lengkap tersedia di [`supabase/schema.sql`](supabase/schema.sql) (PostgreS
 |---|---|---|
 | `public.dw_profiles` | Profil user admin (`role`: `admin`, `staff`, `viewer`) | User baca profil sendiri atau `dw_role() = 'admin'` |
 | `public.dw_packages` | Master 5 paket harga | `anon` baca `active = true`; `admin` akses penuh |
-| `public.dw_portfolio` | Master 41 proyek portofolio (katalog arsip / seed) | `anon` baca `active = true`; `admin` akses penuh |
+| `public.dw_portfolio` | Master 42 proyek portofolio (katalog arsip / seed) | `anon` baca `active = true`; `admin` akses penuh |
 | `public.dw_testimonials` | Master testimoni, rating, tipe bukti, & galeri `proof_images` | `anon` baca `active = true`; `admin` akses penuh |
 | `public.dw_inquiries` | Log pesan masuk dari `/kontak` (`baru` s.d. `arsip`) | `anon` **hanya boleh `INSERT`**; **`SELECT`/`UPDATE`/`DELETE` eksklusif `admin`** |
 | `public.dw_health()` | RPC health check publik (`anon`) | Mengembalikan jumlah paket, portofolio, dan testimoni aktif |
@@ -289,7 +290,7 @@ vercel --prod --yes
 
 ```text
 dunia-website/
-├── config/dunia.php              # Pusat data paket, 41 portofolio, FAQ, testimoni, blog, SEO, kontak, & config Supabase
+├── config/dunia.php              # Pusat data paket, 42 portofolio, FAQ, testimoni, blog, SEO, kontak, & config Supabase
 ├── DESIGN.md                     # Spesifikasi arah desain, palet WCAG AA, tipografi, & liveliness dials
 ├── docs/preview-home.png         # Screenshot pratinjau beranda live untuk README
 ├── public/
@@ -302,7 +303,7 @@ dunia-website/
 │   ├── home.blade.php            # Beranda utama
 │   ├── tentang.blade.php         # Profil, visi, misi berikon SVG, & teknologi
 │   ├── layanan-paket.blade.php   # Layanan & pencari paket
-│   ├── portofolio.blade.php      # Galeri 41 portofolio + filter & pagination interaktif
+│   ├── portofolio.blade.php      # Galeri 42 portofolio + filter & pagination interaktif
 │   ├── cara-order.blade.php      # Panduan pemesanan 4 langkah
 │   ├── blog.blade.php            # Indeks artikel
 │   ├── blog-show.blade.php       # Detail artikel

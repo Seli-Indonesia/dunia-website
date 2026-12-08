@@ -134,18 +134,18 @@
   </div>
 </section>
 
-<section id="contoh" class="alt">
+<section id="portofolio" class="alt">
   <div class="wrap">
     <div class="carhead">
-      <div class="head rv"><span class="eyebrow">Portofolio</span><h2>Contoh desain yang bisa kami buat</h2><p class="lead" style="margin-bottom:0">Geser untuk melihat contoh desain per kategori paket.</p></div>
+      <div class="head rv"><span class="eyebrow">Portofolio</span><h2>Website yang sudah kami bangun</h2><p class="lead" style="margin-bottom:0">Geser untuk melihat hasil proyek klien per kategori paket.</p></div>
       <div class="cbtns"><button type="button" class="cbtn" data-dir="-1" aria-label="Sebelumnya">←</button><button type="button" class="cbtn" data-dir="1" aria-label="Berikutnya">→</button></div>
     </div>
-    <div class="car" data-car tabindex="0" aria-label="Contoh desain">
+    <div class="car" data-car tabindex="0" aria-label="Hasil proyek klien">
       @foreach(collect(config('dunia.portfolio'))->unique('cat')->values() as $i => $w)
         @include('partials.mock', ['i' => $i, 'w' => $w])
       @endforeach
     </div>
-    <p class="center rv" style="text-align:center;margin-top:8px"><a class="btn" href="{{ route('portofolio') }}">Lihat semua {{ count(config('dunia.portfolio')) }} contoh</a></p>
+    <p class="center rv" style="text-align:center;margin-top:8px"><a class="btn" href="{{ route('portofolio') }}">Lihat semua {{ count(config('dunia.portfolio')) }} proyek</a></p>
   </div>
 </section>
 

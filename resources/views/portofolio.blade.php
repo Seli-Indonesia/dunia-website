@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title'=>'Portofolio – Dunia Website','desc'=>'Contoh website dari Dunia Website untuk paket Landing, Company, Medium, Premium, dan Pro.'])
+@extends('layouts.app', ['title'=>'Portofolio – Dunia Website','desc'=>'Hasil pengerjaan website dan proyek klien Dunia Website untuk paket Landing, Company, Medium, Premium, dan Pro.'])
 @php($wa = 'https://wa.me/'.config('dunia.wa').'?text=')
 @php($cats = config('dunia.portfolio_categories'))
 @php($order = array_keys($cats))
@@ -8,7 +8,7 @@
   <div class="wrap">
     <div class="crumb rv"><a href="{{ route('home') }}">Beranda</a><span>/</span>Portofolio</div>
     <h1 class="rv">Portofolio</h1>
-    <p class="lead rv">{{ count($all) }} contoh website dari {{ count($cats) }} paket, mulai Landing sampai Pro. Klik salah satu untuk mencoba websitenya.</p>
+    <p class="lead rv">{{ count($all) }} website proyek klien dari {{ count($cats) }} paket, mulai Landing sampai Pro. Klik salah satu untuk membuka webnya langsung.</p>
   </div>
   <div class="wave"></div>
 </div>
@@ -28,7 +28,7 @@
       @endforeach
     </div>
     <nav class="ppag" data-ppag data-per-page="6" aria-label="Navigasi halaman portofolio" hidden></nav>
-    <p class="note">Kumpulan contoh rancangan dan website aktif siap pakai. Setiap website dibuka di tab baru agar Anda dapat langsung mencobanya.</p>
+    <p class="note">Seluruh website di atas merupakan hasil pengerjaan tim kami untuk proyek klien yang sudah online. Setiap proyek dibuka di tab baru.</p>
   </div>
 </section>
 @endsection

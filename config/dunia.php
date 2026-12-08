@@ -18,7 +18,7 @@ return [
          'features' => ['Semua fitur Premium', 'Payment gateway Midtrans', 'Integrasi pengiriman', 'Live chat']],
     ],
 
-    // Contoh desain. Ganti dengan proyek asli klien begitu ada.
+    // Daftar proyek klien dan hasil pengerjaan Dunia Website.
     // Screenshot tampilan HP untuk layar HP di bagian atas beranda
     'phone_shots' => [
         'images/portofolio/m-rumah-bunda.webp',
