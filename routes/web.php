@@ -95,7 +95,7 @@ Route::get('/llms.txt', function () {
     foreach (config('dunia.packages') as $p) {
         $ops = $p['ops'] ?? [];
         $lines[] = '- Paket '.$p['name'].' ('.$p['service_label'].'): Rp '.number_format($p['price'], 0, ',', '.')
-            .' | '.$ops['scope'].' | '.$ops['timeline'].' | '.$ops['revision'].' | '.$ops['domain'].' | '.$ops['support'];
+            .' | '.$ops['service'].' | '.$ops['timeline'].' | '.$ops['revision'].' | '.$ops['domain'].' | '.$ops['handover'].' | '.$ops['support'];
     }
     $pg = config('dunia.payment_gateways');
     $lines[] = '';
@@ -124,11 +124,11 @@ Route::get('/pricing.md', function () {
         $ops = $p['ops'] ?? [];
         $out[] = '## Paket '.$p['name'].' ('.$p['service_label'].')';
         $out[] = '- Harga: Rp '.number_format($p['price'], 0, ',', '.');
-        $out[] = '- Lingkup: '.($ops['scope'] ?? $p['desc']);
+        $out[] = '- Layanan Utama: '.($ops['service'] ?? $p['desc']);
         $out[] = '- Estimasi: '.($ops['timeline'] ?? '');
         $out[] = '- Revisi: '.($ops['revision'] ?? '');
         $out[] = '- Domain & Hosting: '.($ops['domain'] ?? '');
-        $out[] = '- Admin & Support: '.($ops['admin'] ?? '').' | '.($ops['support'] ?? '');
+        $out[] = '- Serah Terima & Garansi: '.($ops['handover'] ?? '').' | '.($ops['support'] ?? '');
         $out[] = '';
     }
     $out[] = '## Add-on Payment Gateway';

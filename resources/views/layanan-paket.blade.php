@@ -42,23 +42,11 @@
 </section>
 
 <section id="faq" class="alt">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow">FAQ Paket &amp; Biaya</span><h2>Pertanyaan seputar paket, domain, dan pembayaran</h2></div>
-    <div class="faq">
-      @foreach(config('dunia.faq') as $f)
-      <details class="rv faq-item" @if($loop->first) open @endif>
-        <summary>
-          <span class="faq-q">{{ $f['q'] }}</span>
-          <span class="faq-ind">
-            <span class="faq-lbl-open">Lihat jawaban</span>
-            <span class="faq-lbl-close">Tutup</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </span>
-        </summary>
-        <p>{{ $f['a'] }}</p>
-      </details>
-      @endforeach
-    </div>
-  </div>
+  @include('partials.faq', [
+    'prefix' => 'pkg',
+    'eyebrow' => 'FAQ Paket &amp; Biaya',
+    'title' => 'Pertanyaan seputar <span class="gt">paket, domain &amp; bayar</span>',
+    'lead' => 'Semua detail mengenai lama pengerjaan, kepemilikan domain atas nama klien, panel admin, hingga payment gateway otomatis.',
+  ])
 </section>
 @endsection

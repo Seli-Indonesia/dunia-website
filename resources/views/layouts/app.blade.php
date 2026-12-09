@@ -155,26 +155,33 @@
 @yield('content')
 </main>
 
-@unless(!empty($hideCta) || request()->routeIs('kontak'))
-<section class="contact">
-  <div class="wrap rv">
-    <span class="eyebrow">Mulai sekarang</span>
-    <h2>Siap membawa usaha Anda <span class="gt">go online?</span></h2>
-    <p>Ceritakan jenis usaha Anda, kami bantu rekomendasikan paket website yang paling sesuai. Konsultasi gratis via WhatsApp.</p>
-    <div class="cta">
-      <a class="btn light" href="{{ $waHi }}" target="_blank" rel="noopener">Chat WhatsApp Sekarang</a>
-      <a class="btn ghost" href="{{ route('layanan-paket') }}">Lihat 5 Paket &amp; Harga</a>
-    </div>
-  </div>
-</section>
-@endunless
-
 <footer>
   <div class="wrap">
+    <div class="fcta-row">
+      <h2 class="fcta-title">Punya rencana buat website usaha? <span>Mari wujudkan.</span></h2>
+      <a class="fcta-btn" href="{{ $waHi }}" target="_blank" rel="noopener">
+        <span>Chat via WhatsApp</span>
+        <span class="fcta-arr" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </span>
+      </a>
+    </div>
+
     <div class="fgrid">
       <div class="fcol fcol-brand">
         <a class="logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-icon.png') }}" alt="Logo Dunia Website" width="36" height="40"><span class="lt"><b>Dunia</b><b class="w">Website</b></span></a>
-        <p class="fdesc">Jasa pembuatan website profesional untuk UMKM dan bisnis berkembang di Yogyakarta serta seluruh Indonesia. Mulai dari landing page fokus promo hingga toko online pembayaran otomatis.</p>
+        <p class="fdesc">Jasa pembuatan website profesional untuk UMKM dan bisnis berkembang di Yogyakarta serta seluruh Indonesia. Dari landing page fokus promo hingga toko online pembayaran otomatis.</p>
+        <div class="fsocial" aria-label="Saluran kontak Dunia Website">
+          <a class="fsoc" href="{{ $waHi }}" target="_blank" rel="noopener" data-tooltip="Chat WhatsApp" aria-label="Chat WhatsApp Dunia Website (+62 878-1065-6600)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
+          </a>
+          <a class="fsoc" href="https://www.instagram.com/{{ $ct['ig'] }}" target="_blank" rel="noopener" data-tooltip="{{ '@'.$ct['ig'] }}" aria-label="Instagram resmi {{ '@'.$ct['ig'] }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg>
+          </a>
+          <a class="fsoc" href="mailto:{{ $ct['email'] }}" data-tooltip="{{ $ct['email'] }}" aria-label="Kirim email ke {{ $ct['email'] }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
+        </div>
       </div>
       <div class="fcol fcol-srv">
         <h3>Layanan</h3>
@@ -196,18 +203,7 @@
         </ul>
       </div>
       <div class="fcol fcol-contact">
-        <h3>Hubungi Kami</h3>
-        <div class="fsocial" aria-label="Saluran kontak Dunia Website">
-          <a class="fsoc" href="{{ $waHi }}" target="_blank" rel="noopener" data-tooltip="Chat WhatsApp" aria-label="Chat WhatsApp Dunia Website (+62 878-1065-6600)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
-          </a>
-          <a class="fsoc" href="https://www.instagram.com/{{ $ct['ig'] }}" target="_blank" rel="noopener" data-tooltip="{{ '@'.$ct['ig'] }}" aria-label="Instagram resmi {{ '@'.$ct['ig'] }}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg>
-          </a>
-          <a class="fsoc" href="mailto:{{ $ct['email'] }}" data-tooltip="{{ $ct['email'] }}" aria-label="Kirim email ke {{ $ct['email'] }}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          </a>
-        </div>
+        <h3>Lokasi &amp; Jam Kerja</h3>
         <a class="faddr-link" href="{{ $mapsUrl }}" target="_blank" rel="noopener" aria-label="Buka alamat kantor Dunia Website di Google Maps">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           <span>{{ $fullAddr }}</span>
@@ -215,12 +211,21 @@
         <p class="fhours">{{ $ct['hours_short'] }}</p>
       </div>
     </div>
-    <div class="copy">
-      <span>© {{ date('Y') }} {{ config('dunia.brand') }} · Kota Yogyakarta, Indonesia</span>
-      <nav class="copy-links" aria-label="Tautan hukum">
-        <a href="{{ route('syarat-ketentuan') }}">Syarat &amp; Ketentuan</a>
-        <a href="{{ route('kebijakan-privasi') }}">Kebijakan Privasi</a>
-      </nav>
+
+    <div class="fmark-wrap" aria-hidden="true">
+      <div class="fmark-text">DUNIA WEBSITE</div>
+    </div>
+  </div>
+
+  <div class="copy-bar">
+    <div class="wrap">
+      <div class="copy">
+        <span>© {{ date('Y') }} {{ config('dunia.brand') }}. Seluruh hak dilindungi.</span>
+        <nav class="copy-links" aria-label="Tautan hukum">
+          <a href="{{ route('kebijakan-privasi') }}">Kebijakan Privasi</a>
+          <a href="{{ route('syarat-ketentuan') }}">Syarat &amp; Ketentuan</a>
+        </nav>
+      </div>
     </div>
   </div>
 </footer>
@@ -249,6 +254,13 @@
   </div>
 </div>
 
+<button type="button" class="dw-totop" id="dw-totop" aria-label="Kembali ke atas halaman">
+  <svg class="dw-totop-svg" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true">
+    <circle class="dw-totop-track" cx="27" cy="27" r="24"/>
+    <circle class="dw-totop-ring" id="dw-totop-ring" cx="27" cy="27" r="24"/>
+  </svg>
+  <svg class="dw-totop-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 <a class="wafab" href="{{ $waHi }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp Dunia Website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
 <script src="{{ asset('js/dunia.js') }}?v={{ filemtime(public_path('css/dunia.css')) . '-' . filemtime(public_path('js/dunia.js')) }}" defer></script>
 <script>

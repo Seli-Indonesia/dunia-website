@@ -22,7 +22,7 @@
     <div class="two">
       <article class="card">
         <h2>Siapa kami</h2>
-        <p>Dunia Website adalah agensi pembuatan website berbasis di Mantrijeron, Kota Yogyakarta. Kami mengerjakan website dari satu halaman promosi hingga toko online dengan pembayaran otomatis untuk pemilik usaha di seluruh Indonesia.</p>
+        <p>Dunia Website adalah agensi pembuatan website berbasis di Mantrijeron, Kota Yogyakarta. Kami mengerjakan website mulai dari landing page fokus promo hingga toko online dengan pembayaran otomatis untuk pemilik usaha di seluruh Indonesia.</p>
       </article>
       <article class="card">
         <h2>Standar pengerjaan kami</h2>

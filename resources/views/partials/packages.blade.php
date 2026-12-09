@@ -3,7 +3,7 @@
 @php($pg = config('dunia.payment_gateways'))
 <div class="pkg-car-wrap" data-pkg-carousel>
   <div class="pkg-car-bar">
-    <p class="pkg-hint">Geser atau pakai tombol panah untuk membandingkan semua 5 paket secara lengkap.</p>
+    <p class="pkg-hint">Geser atau pakai tombol panah untuk membandingkan layanan, estimasi, dan garansi tiap paket.</p>
     <div class="pkg-arrows">
       <button type="button" class="pkg-arrow" data-pkg-dir="-1" aria-label="Geser paket ke kiri">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
@@ -24,7 +24,7 @@
       <div class="pkg-top">
         <div class="pkg-badges">
           <span class="pkg-tier">{{ $p['service_label'] }}</span>
-          @if($pop)<span class="tag">Paling Dipilih</span>@endif
+          @if($pop)<span class="tag">★ Paling Dipilih</span>@endif
         </div>
         <h3>Paket {{ $p['name'] }}</h3>
         <p class="desc">{{ $p['desc'] }}</p>
@@ -32,12 +32,12 @@
       </div>
 
       <dl class="pkg-ops">
-        <div><dt>Lingkup</dt><dd>{{ $ops['scope'] ?? '' }}</dd></div>
+        <div><dt>Layanan Utama</dt><dd>{{ $ops['service'] ?? '' }}</dd></div>
         <div><dt>Estimasi</dt><dd>{{ $ops['timeline'] ?? '' }}</dd></div>
         <div><dt>Revisi</dt><dd>{{ $ops['revision'] ?? '' }}</dd></div>
         <div><dt>Domain &amp; Hosting</dt><dd>{{ $ops['domain'] ?? '' }}</dd></div>
-        <div><dt>Kelola &amp; Akses</dt><dd>{{ $ops['admin'] ?? '' }}</dd></div>
-        <div><dt>Garansi</dt><dd>{{ $ops['support'] ?? '' }}</dd></div>
+        <div><dt>Serah Terima</dt><dd>{{ $ops['handover'] ?? '' }}</dd></div>
+        <div><dt>Garansi &amp; Support</dt><dd>{{ $ops['support'] ?? '' }}</dd></div>
       </dl>
 
       <div class="pkg-act">
@@ -59,13 +59,26 @@
     @endforeach
   </div>
 
-  <div class="pkg-dots" data-pkg-dots role="group" aria-label="Indikator geser paket">
-    @foreach($packages as $idx => $p)
-    <button type="button" class="pkg-dot {{ $idx === 0 ? 'on' : '' }}" data-pkg-index="{{ $idx }}" aria-label="Tampilkan Paket {{ $p['name'] }}" aria-pressed="{{ $idx === 0 ? 'true' : 'false' }}">
-      <span>{{ $p['name'] }}</span>
-    </button>
-    @endforeach
+  <div class="pkg-progress" aria-hidden="true">
+    <div class="pkg-progress-track">
+      <span class="pkg-progress-fill" data-pkg-progress></span>
+    </div>
   </div>
+
+  <ul class="pkg-trust" aria-label="Jaminan layanan Dunia Website">
+    <li>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+      <span>Domain terdaftar atas nama klien</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+      <span>Tanpa biaya tersembunyi</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+      <span>Bisa naik paket kapan saja (cukup bayar selisih)</span>
+    </li>
+  </ul>
 </div>
 
 <div class="pg-box rv">

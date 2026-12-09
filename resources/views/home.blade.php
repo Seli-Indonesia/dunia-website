@@ -215,54 +215,30 @@
 @endif
 
 <section id="faq" class="alt">
-  <div class="wrap two-c faqw">
-    <div class="rv">
-      <span class="eyebrow">FAQ</span>
-      <h2>Pertanyaan yang <span class="gt">sering diajukan</span></h2>
-      <p class="lead">Jawaban langsung seputar lama pengerjaan, biaya perpanjangan domain, panel admin, hingga add-on payment gateway.</p>
-      <a class="btn" href="{{ $wa.rawurlencode('Halo Dunia Website, saya ingin bertanya soal pembuatan website.') }}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
-    </div>
-    <div>
-      @foreach(config('dunia.faq') as $f)
-      <details class="rv faq-item" @if($loop->first) open @endif>
-        <summary>
-          <span class="faq-q">{{ $f['q'] }}</span>
-          <span class="faq-ind">
-            <span class="faq-lbl-open">Lihat jawaban</span>
-            <span class="faq-lbl-close">Tutup</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </span>
-        </summary>
-        <p>{{ $f['a'] }}</p>
-      </details>
-      @endforeach
-    </div>
-  </div>
+  @include('partials.faq', ['prefix' => 'home'])
 </section>
 
 <section id="ringkasan-dunia-website" class="geo-summary">
   <div class="wrap">
-    <div class="geo-box rv">
-      <div class="geo-intro">
-        <span class="eyebrow">Ringkasan Layanan (SEO &amp; AI Info)</span>
-        <h2>Mengenal Dunia Website</h2>
-        <p><strong>Dunia Website</strong> adalah penyedia jasa pembuatan website UMKM dan bisnis profesional yang berkantor di Mantrijeron, Kota Yogyakarta, melayani klien di seluruh Indonesia secara online.</p>
-      </div>
-      <dl class="geo-facts">
-        <div>
-          <dt>Pilihan Layanan &amp; Biaya</dt>
-          <dd>5 paket mulai dari Landing Page (Rp100.000), Website Starter berdomain (Rp500.000), Website Usaha 5 halaman + panel admin (Rp1.500.000), Online Shop (Rp3.500.000), hingga Toko Online Otomatis Payment Gateway (Rp5.000.000).</dd>
-        </div>
-        <div>
-          <dt>Estimasi Pengerjaan &amp; Support</dt>
-          <dd>Pengerjaan berlangsung 1 hingga 14 hari kerja sesuai kelas paket, sudah disertai kuota revisi, panduan pemakaian, kepemilikan domain atas nama klien, serta garansi perbaikan bug 7 hingga 60 hari.</dd>
-        </div>
-        <div>
-          <dt>Lokasi &amp; Konsultasi</dt>
-          <dd>{{ config('dunia.contact.street') }}, {{ config('dunia.contact.city') }}, {{ config('dunia.contact.region') }} {{ config('dunia.contact.postal') }}. Konsultasi WhatsApp +62 878-1065-6600, {{ config('dunia.contact.hours') }}.</dd>
-        </div>
-      </dl>
+    <div class="head center rv">
+      <span class="eyebrow">Sekilas Dunia Website</span>
+      <h2>Ringkasan Layanan &amp; <span class="gt">Operasional</span></h2>
+      <p class="lead center"><strong>Dunia Website</strong> adalah agensi pembuatan website berbasis di Mantrijeron, Kota Yogyakarta yang melayani bisnis dan UMKM di seluruh Indonesia.</p>
     </div>
+    <dl class="geo-facts-3 rv">
+      <div class="geo-card">
+        <dt>Pilihan Layanan &amp; Biaya</dt>
+        <dd>5 paket mulai dari Landing Page (Rp100.000), Website Starter berdomain (Rp500.000), Website Usaha berpanel admin (Rp1.500.000), Online Shop (Rp3.500.000), hingga Toko Online Otomatis Payment Gateway (Rp5.000.000).</dd>
+      </div>
+      <div class="geo-card">
+        <dt>Estimasi Pengerjaan &amp; Support</dt>
+        <dd>Pengerjaan berlangsung 1 hingga 14 hari kerja sesuai kelas paket, sudah disertai kuota revisi, panduan pemakaian, kepemilikan domain atas nama klien, serta garansi perbaikan bug 7 hingga 60 hari.</dd>
+      </div>
+      <div class="geo-card">
+        <dt>Lokasi &amp; Konsultasi</dt>
+        <dd>{{ config('dunia.contact.street') }}, {{ config('dunia.contact.city') }}, {{ config('dunia.contact.region') }} {{ config('dunia.contact.postal') }}. Konsultasi WhatsApp +62 878-1065-6600, {{ config('dunia.contact.hours') }}.</dd>
+      </div>
+    </dl>
   </div>
 </section>
 @endsection
