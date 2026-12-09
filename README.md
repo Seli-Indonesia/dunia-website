@@ -65,12 +65,13 @@ Dibangun dengan **Laravel 12**, diekspor menjadi static site di **Vercel Edge CD
 
 ## Fitur Utama
 
-- **Sumber Data Tunggal:** Seluruh konten paket, 42 portofolio, `phone_shots`, FAQ, blog, SEO JSON-LD, dan testimoni terpusat di [`config/dunia.php`](config/dunia.php).
-- **Hero Slideshow Interaktif:** Frame laptop dan ponsel di beranda memutar proyek portofolio nyata secara bergantian lengkap dengan URL domain masing-masing website.
-- **Pencari Paket & Filter Kategori:** Kalkulator rekomendasi kebutuhan di `/layanan-paket` serta filter kategori paket interaktif di `/portofolio`.
-- **Form Kontak WhatsApp & Email (`/kontak`):** Pengunjung dapat langsung menghubungi Dunia Website lewat **WhatsApp** atau **Email** tanpa kirim pesan ke database web.
-- **Testimoni & Bukti Proyek Bergaya Ulasan Maps (`/#testimoni`):** Ringkasan rating rata-rata, filter kategori bukti (`Semua`, `Bukti TF`, `Chat WA`, `Web Jadi`), kartu ulasan dengan grid foto `4:3`, tautan proyek, dan lightbox keyboard-accessible (`Escape`/panah/swipe) yang disinkronkan dari Supabase & bucket `dw-media`.
-- **Static Export SEO-Ready:** Skrip [`scripts/build-static.php`](scripts/build-static.php) merender semua rute Laravel ke HTML statis berkecepatan CDN lengkap dengan `canonical`, Open Graph, `ProfessionalService` + `FAQPage` JSON-LD, `sitemap.xml`, dan `robots.txt`.
+- **Sumber Data Tunggal:** Seluruh konten 5 paket (termasuk info pengerjaan, revisi, domain, admin, & garansi), 42 portofolio terklasifikasi dalam 10 kategori bisnis, payment gateway, alur kerja 5 tahap, `phone_shots`, 6 FAQ, 9 artikel blog, SEO/GEO JSON-LD, dan testimoni terpusat di [`config/dunia.php`](config/dunia.php).
+- **Hero Slideshow & Showcase 5 Layanan:** Frame laptop dan ponsel di beranda memutar proyek portofolio nyata (`aspect-ratio: 16/9`, `object-cover object-top`), ditambah showcase 5 tab layanan lengkap (**Landing Page**, **Company Profile**, **Website Usaha**, **Online Shop**, **Toko Online Otomatis**) beserta modal **Live Preview** interaktif (`#dw-preview`).
+- **Carousel 5 Paket + Payment Gateway:** Pencari kebutuhan + horizontal scroll-snap carousel 5 paket (`Prev`/`Next` & indikator) lengkap dengan detail operasional transparan serta dukungan **Midtrans, Xendit, Duitku, Tripay, QRIS, Virtual Account (BCA, Mandiri, BNI, BRI), dan E-Wallet (GoPay, OVO, DANA, ShopeePay)**.
+- **Alur Kerja 5 Langkah & Portofolio Filter Ganda:** Diagram alur horizontal 5 langkah dengan label *"Dari Anda"* & *"Yang Anda Dapat"*, serta `/portofolio` dengan filter utama **10 Kategori Bisnis** + dropdown sekunder **Kelas Paket** dan pagination kelipatan 3 (`9` kartu/halaman).
+- **Form Kontak WhatsApp & Email (`/kontak`):** Pengunjung dapat langsung menghubungi Dunia Website lewat **WhatsApp** atau **Email**, dilengkapi informasi jam layanan & alamat kantor Mantrijeron Yogyakarta.
+- **Testimoni & Bukti Proyek (`/#testimoni`):** Ringkasan rating rata-rata, filter kategori bukti (`Semua`, `Bukti TF`, `Chat WA`, `Web Jadi`), kartu seragam dengan grid foto `4:3`, tautan proyek, dan lightbox keyboard-accessible yang disinkronkan dari Supabase & bucket `dw-media`.
+- **Static Export SEO & GEO-Ready:** Skrip [`scripts/build-static.php`](scripts/build-static.php) merender semua rute Laravel ke HTML statis berkecepatan CDN lengkap dengan `canonical`, Open Graph, Twitter Card, `LocalBusiness`/`ProfessionalService` + `OfferCatalog` + `FAQPage` + `BlogPosting` + `BreadcrumbList` JSON-LD, `sitemap.xml`, `robots.txt` (izin crawler AI), `llms.txt`, dan `pricing.md`.
 
 ---
 
@@ -106,13 +107,13 @@ flowchart LR
 
 ## Paket Layanan & Harga
 
-| Paket | Harga | Tagline | Fitur Termasuk |
+| Paket | Harga | Lingkup & Estimasi | Operasional & Support |
 |---|---|---|---|
-| **Landing** | **Rp 100.000** | Satu halaman untuk satu tujuan | 1 halaman, domain tidak termasuk, tampil rapi di HP |
-| **Company** | **Rp 500.000** | Satu halaman lengkap dengan domain | 1 halaman, domain termasuk, tampil rapi di HP |
-| **Medium** *(Populer)* | **Rp 1.500.000** | Isi website bisa Anda ubah sendiri | 5 halaman bebas, domain termasuk, panel admin |
-| **Premium** | **Rp 3.500.000** | Mulai berjualan online | Semua fitur Medium, katalog & sistem online shop |
-| **Pro** | **Rp 5.000.000** | Toko online pembayaran otomatis | Semua fitur Premium, payment gateway Midtrans, integrasi ongkir, live chat |
+| **Landing** | **Rp 100.000** | 1 halaman fokus promo · 1–2 hari kerja | 1x revisi minor · domain/hosting opsional · garansi bug 7 hari |
+| **Company** | **Rp 500.000** | 1 halaman profil bisnis · 2–3 hari kerja | 2x revisi · gratis domain (`.com`/`.id`/`.my.id`) & hosting thn 1 · garansi 14 hari |
+| **Medium** *(Paling Dipilih)* | **Rp 1.500.000** | Hingga 5 halaman bebas · 4–6 hari kerja | 3x revisi · domain, hosting, SSL thn 1 · panel admin + panduan · garansi & support 30 hari |
+| **Premium** | **Rp 3.500.000** | Medium + Katalog & Keranjang · 7–10 hari kerja | 3x revisi · manajemen produk & pesanan · training admin + garansi 30 hari |
+| **Pro** | **Rp 5.000.000** | Premium + Payment Gateway, ongkir & Live Chat · 10–14 hari kerja | 4x revisi · Midtrans/Xendit/Duitku/Tripay · training operasional + support prioritas 60 hari |
 
 ---
 
@@ -208,16 +209,16 @@ Total **42 website proyek klien** (`public/images/portofolio/*.webp`) terbagi da
 
 | Rute | Keterangan | Status / Redirect |
 |---|---|---|
-| `/` | Beranda lengkap + hero slideshow, metrik, layanan, paket, cara kerja, carousel portofolio, testimoni, FAQ | `200 OK` |
-| `/tentang-kami` | Profil Dunia Website, visi, 4 misi, marquee teknologi | `200 OK` |
-| `/layanan-paket` | 4 tab layanan, 5 kartu paket, pencari paket, FAQ | `200 OK` |
-| `/portofolio` | Galeri 42 portofolio + filter kategori (`Semua`, `Landing`, `Company`, `Medium`, `Premium`, `Pro`) | `200 OK` |
-| `/cara-order` | 4 langkah pemesanan & checklist materi | `200 OK` |
-| `/blog` & `/blog/{slug}` | 3 artikel edukasi usaha (`kenapa-usaha-kecil-perlu-website`, `landing-page-atau-company-profile`, `apa-itu-payment-gateway`) | `200 OK` |
-| `/kontak` | Kontak langsung, Google Maps embed, form kirim lewat WhatsApp & Email | `200 OK` |
+| `/` | Beranda lengkap: hero, metrik, 5 layanan showcase, carousel 5 paket + payment gateway, teknologi, alur 5 tahap, portofolio, testimoni, FAQ chevron, ringkasan GEO | `200 OK` |
+| `/tentang-kami` | Profil Dunia Website, standar pengerjaan kode rapi, transparansi domain/biaya, jam support, visi & misi | `200 OK` |
+| `/layanan-paket` | 5 tab layanan + modal Live Preview, pencari paket, scroll-snap carousel 5 paket, payment gateway, FAQ | `200 OK` |
+| `/portofolio` | Galeri 42 portofolio, filter 10 kategori bisnis + dropdown kelas paket, pagination `9` kartu/halaman | `200 OK` |
+| `/cara-order` | Alur horizontal 5 langkah (*Dari Anda* & *Yang Anda Dapat*) + checklist materi | `200 OK` |
+| `/blog` & `/blog/{slug}` | 9 artikel edukasi (`Website UMKM`, `SEO & GEO`, `Toko Online`, `Strategi Bisnis`, `Panduan Teknis`) + filter kategori & pagination | `200 OK` |
+| `/kontak` | Kontak WA/IG/Email, Google Maps embed, jam operasional, form kirim lewat WA & Email | `200 OK` |
 | `/layanan`, `/paket` | Rute kompatibilitas versi awal | `308 -> /layanan-paket` |
 | `/testimoni` | Rute kompatibilitas versi awal | `308 -> /#testimoni` |
-| `/sitemap.xml`, `/robots.txt` | Peta situs XML & konfigurasi crawler SEO | `200 OK` |
+| `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/pricing.md` | Peta situs XML, izin crawler & AI search, dan ringkasan harga terstruktur GEO | `200 OK` |
 
 ---
 
@@ -294,23 +295,23 @@ dunia-website/
 ├── DESIGN.md                     # Spesifikasi arah desain, palet WCAG AA, tipografi, & liveliness dials
 ├── docs/preview-home.png         # Screenshot pratinjau beranda live untuk README
 ├── public/
-│   ├── css/dunia.css             # Stylesheet utama, slider hero, galeri filter, & kartu ulasan
-│   ├── js/dunia.js               # Interaksi UI + window.DuniaSB (sinkron paket & testimoni live)
-│   └── images/                   # Logo, OG, ikon teknologi SVG, & file .webp portofolio (desktop + phone_shots)
+│   ├── css/dunia.css             # Stylesheet utama: carousel scroll-snap, 16:9 frame, alur 5 tahap, modal & filter
+│   ├── js/dunia.js               # Interaksi UI, Live Preview modal, filter ganda, pagination, & window.DuniaSB
+│   └── images/                   # Logo, OG, ikon teknologi SVG, cover SVG blog, & .webp portofolio (16:9 + phone_shots)
 ├── resources/views/
-│   ├── layouts/app.blade.php     # Layout utama, JSON-LD SEO, meta Supabase, navbar & footer
+│   ├── layouts/app.blade.php     # Layout utama, JSON-LD SEO/GEO, Live Preview modal, meta Supabase, navbar & footer
 │   ├── errors/404.blade.php      # Halaman error 404 bahasa Indonesia
-│   ├── home.blade.php            # Beranda utama
-│   ├── tentang.blade.php         # Profil, visi, misi berikon SVG, & teknologi
-│   ├── layanan-paket.blade.php   # Layanan & pencari paket
-│   ├── portofolio.blade.php      # Galeri 42 portofolio + filter & pagination interaktif
-│   ├── cara-order.blade.php      # Panduan pemesanan 4 langkah
-│   ├── blog.blade.php            # Indeks artikel
-│   ├── blog-show.blade.php       # Detail artikel
-│   ├── kontak.blade.php          # Form WhatsApp & Email + Google Maps
-│   └── partials/                 # Komponen mock card, packages, services, steps, tech
-├── routes/web.php                # Definisi rute web, sitemap.xml, & robots.txt
-├── scripts/build-static.php      # Generator static export Laravel -> dist/
+│   ├── home.blade.php            # Beranda utama + blok ringkasan GEO
+│   ├── tentang.blade.php         # Profil, standar kode, transparansi aset, jam operasional, visi & misi
+│   ├── layanan-paket.blade.php   # 5 layanan showcase, pencari paket, carousel 5 paket & payment gateway
+│   ├── portofolio.blade.php      # Galeri 42 portofolio + filter kategori bisnis, dropdown paket & pagination 9/hal
+│   ├── cara-order.blade.php      # Panduan pemesanan 5 langkah horizontal + checklist materi
+│   ├── blog.blade.php            # Indeks 9 artikel + filter kategori & pagination
+│   ├── blog-show.blade.php       # Detail artikel + BlogPosting JSON-LD
+│   ├── kontak.blade.php          # Form WhatsApp & Email + jam layanan + Google Maps
+│   └── partials/                 # Komponen mock card, packages, showcase, steps, tech
+├── routes/web.php                # Definisi rute web, sitemap.xml, robots.txt, llms.txt, & pricing.md
+├── scripts/build-static.php      # Generator static export Laravel -> dist/ (21 target)
 ├── supabase/schema.sql           # DDL PostgreSQL, dw_role(), kebijakan RLS, & dw_health()
 ├── vercel.json                   # Konfigurasi cleanUrls & redirects 308
 └── .vercelignore                 # Mengecualikan vendor/env/database saat upload ke Vercel

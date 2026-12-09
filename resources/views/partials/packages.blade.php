@@ -1,16 +1,101 @@
 @php($wa = 'https://wa.me/'.config('dunia.wa').'?text=')
-<div class="pkgs">
-  @foreach(config('dunia.packages') as $p)
-  @php($pop = $p['popular'] ?? false)
-  <article data-name="{{ $p['name'] }}" class="pkg rv {{ $pop ? 'best' : '' }}" style="--d:{{ $loop->index * .08 }}s">
-    @if($pop)<span class="tag">★ Paling dipilih</span>@endif
-    <h3>{{ $p['name'] }}</h3>
-    <p class="desc">{{ $p['desc'] }}</p>
-    <p class="price"><small>Rp</small>{{ number_format($p['price'], 0, ',', '.') }}</p>
-    <ul>
-      @foreach($p['features'] as $f)<li>{{ $f }}</li>@endforeach
-    </ul>
-    <a class="btn {{ $pop ? 'light' : 'ghost' }}" href="{{ $wa.rawurlencode('Halo Dunia Website, saya tertarik paket '.$p['name'].'.') }}" target="_blank" rel="noopener">Pilih {{ $p['name'] }}</a>
-  </article>
-  @endforeach
+@php($packages = config('dunia.packages'))
+@php($pg = config('dunia.payment_gateways'))
+<div class="pkg-car-wrap" data-pkg-carousel>
+  <div class="pkg-car-bar">
+    <p class="pkg-hint">Geser atau pakai tombol panah untuk membandingkan semua 5 paket secara lengkap.</p>
+    <div class="pkg-arrows">
+      <button type="button" class="pkg-arrow" data-pkg-dir="-1" aria-label="Geser paket ke kiri">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="pkg-arrow" data-pkg-dir="1" aria-label="Geser paket ke kanan">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="pkgs" data-pkg-track tabindex="0" aria-label="Daftar 5 paket pembuatan website">
+    @foreach($packages as $idx => $p)
+    @php($pop = $p['popular'] ?? false)
+    @php($pv = $p['preview'] ?? [])
+    @php($ops = $p['ops'] ?? [])
+    @php($waMsg = rawurlencode('Halo Dunia Website, saya tertarik memesan Paket '.$p['name'].' (Rp '.number_format($p['price'], 0, ',', '.').').'))
+    <article data-name="{{ $p['name'] }}" class="pkg rv {{ $pop ? 'best' : '' }}" style="--d:{{ $idx * .06 }}s">
+      <div class="pkg-top">
+        <div class="pkg-badges">
+          <span class="pkg-tier">{{ $p['service_label'] }}</span>
+          @if($pop)<span class="tag">Paling Dipilih</span>@endif
+        </div>
+        <h3>Paket {{ $p['name'] }}</h3>
+        <p class="desc">{{ $p['desc'] }}</p>
+        <p class="price"><small>Rp</small>{{ number_format($p['price'], 0, ',', '.') }}</p>
+      </div>
+
+      <dl class="pkg-ops">
+        <div><dt>Lingkup</dt><dd>{{ $ops['scope'] ?? '' }}</dd></div>
+        <div><dt>Estimasi</dt><dd>{{ $ops['timeline'] ?? '' }}</dd></div>
+        <div><dt>Revisi</dt><dd>{{ $ops['revision'] ?? '' }}</dd></div>
+        <div><dt>Domain &amp; Hosting</dt><dd>{{ $ops['domain'] ?? '' }}</dd></div>
+        <div><dt>Kelola &amp; Akses</dt><dd>{{ $ops['admin'] ?? '' }}</dd></div>
+        <div><dt>Garansi</dt><dd>{{ $ops['support'] ?? '' }}</dd></div>
+      </dl>
+
+      <div class="pkg-act">
+        <button
+          type="button"
+          class="btn ghost sm"
+          data-preview-open
+          data-pv-title="{{ $pv['title'] ?? 'Contoh Paket '.$p['name'] }}"
+          data-pv-pkg="Paket {{ $p['name'] }}"
+          data-pv-cat="{{ $pv['cat'] ?? $p['service_label'] }}"
+          data-pv-url="{{ $pv['url'] ?? url('/portofolio') }}"
+          data-pv-img="{{ asset($pv['img'] ?? 'images/portofolio/warungonline.webp') }}"
+          data-pv-desc="{{ $pv['desc'] ?? $p['desc'] }}"
+          data-pv-wa="{{ $wa.$waMsg }}"
+        >Lihat Live Preview</button>
+        <a class="btn {{ $pop ? 'light' : 'primary' }} sm" href="{{ $wa.$waMsg }}" target="_blank" rel="noopener">Pilih Paket {{ $p['name'] }}</a>
+      </div>
+    </article>
+    @endforeach
+  </div>
+
+  <div class="pkg-dots" data-pkg-dots role="group" aria-label="Indikator geser paket">
+    @foreach($packages as $idx => $p)
+    <button type="button" class="pkg-dot {{ $idx === 0 ? 'on' : '' }}" data-pkg-index="{{ $idx }}" aria-label="Tampilkan Paket {{ $p['name'] }}" aria-pressed="{{ $idx === 0 ? 'true' : 'false' }}">
+      <span>{{ $p['name'] }}</span>
+    </button>
+    @endforeach
+  </div>
+</div>
+
+<div class="pg-box rv">
+  <div class="pg-head">
+    <span class="pg-eyebrow">Integrasi Pembayaran Otomatis</span>
+    <h3>Dukungan Payment Gateway &amp; Metode Pembayaran</h3>
+    <p>{{ $pg['note'] }}</p>
+  </div>
+  <div class="pg-groups">
+    <div class="pg-group">
+      <h4>Payment Gateway</h4>
+      <div class="pg-badges">
+        @foreach($pg['providers'] as $prov)
+        <span class="pg-pill">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          {{ $prov }}
+        </span>
+        @endforeach
+      </div>
+    </div>
+    <div class="pg-group">
+      <h4>Metode Pembayaran Didukung</h4>
+      <div class="pg-badges">
+        @foreach($pg['methods'] as $m)
+        <span class="pg-pill pg-pill-soft">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+          {{ $m }}
+        </span>
+        @endforeach
+      </div>
+    </div>
+  </div>
 </div>

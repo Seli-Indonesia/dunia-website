@@ -5,29 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 @php
   $seo = config('dunia.seo');
-  $desc = $desc ?? 'Jasa pembuatan website mulai Rp100.000: landing page, website usaha dengan panel admin, online shop, hingga payment gateway Midtrans.';
-  $title = $title ?? config('dunia.brand').' – Jasa Pembuatan Website'.($seo['city'] ? ' '.$seo['city'] : '').' mulai Rp100.000';
-  $offers = collect(config('dunia.packages'))->map(fn ($p) => [
-    '@type' => 'Offer', 'priceCurrency' => 'IDR', 'price' => $p['price'],
-    'itemOffered' => ['@type' => 'Service', 'name' => 'Website paket '.$p['name'], 'description' => implode(', ', $p['features'])],
-  ])->all();
-  $biz = [
-    '@type' => 'ProfessionalService', 'name' => config('dunia.brand'), 'url' => url('/'), 'logo' => asset('images/logo.png'),
-    'telephone' => '+'.config('dunia.wa'), 'description' => $desc, 'areaServed' => $seo['area'],
-    'priceRange' => 'Rp100.000 - Rp5.000.000', 'makesOffer' => $offers,
-  ];
   $ct = config('dunia.contact');
-  $biz['email'] = $ct['email'];
-  $biz['sameAs'] = ['https://www.instagram.com/'.$ct['ig']];
-  $biz['address'] = ['@type' => 'PostalAddress', 'streetAddress' => $ct['street'], 'addressLocality' => $ct['city'], 'addressRegion' => $ct['region'], 'postalCode' => $ct['postal'], 'addressCountry' => 'ID'];
-  $schema = ['@context' => 'https://schema.org', '@graph' => [$biz, [
-    '@type' => 'FAQPage',
-    'mainEntity' => collect(config('dunia.faq'))->map(fn ($f) => [
-      '@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
-    ])->all(),
-  ]]];
-  if (empty($faq)) { array_pop($schema['@graph']); }
+  $desc = $desc ?? 'Jasa pembuatan website UMKM Jogja & Indonesia mulai Rp100.000: landing page, company profile berdomain, website usaha panel admin, hingga toko online Midtrans.';
+  $title = $title ?? config('dunia.brand').' - Jasa Pembuatan Website UMKM Jogja & Indonesia mulai Rp100.000';
+  $offers = collect(config('dunia.packages'))->map(fn ($p) => [
+    '@type' => 'Offer',
+    'name' => 'Paket '.$p['name'].' ('.$p['service_label'].')',
+    'priceCurrency' => 'IDR',
+    'price' => $p['price'],
+    'availability' => 'https://schema.org/InStock',
+    'itemOffered' => [
+      '@type' => 'Service',
+      'name' => $p['service_label'].' - Paket '.$p['name'],
+      'description' => implode('. ', $p['features']),
+    ],
+  ])->all();
+
+  $biz = [
+    '@type' => ['LocalBusiness', 'ProfessionalService'],
+    '@id' => url('/').'#business',
+    'name' => config('dunia.brand'),
+    'url' => url('/'),
+    'logo' => asset('images/logo.png'),
+    'image' => $seo['og_image'] ?: asset('images/og.png'),
+    'telephone' => '+'.config('dunia.wa'),
+    'email' => $ct['email'],
+    'description' => $desc,
+    'areaServed' => ['Yogyakarta', 'Indonesia'],
+    'priceRange' => 'Rp100.000 - Rp5.000.000',
+    'sameAs' => ['https://www.instagram.com/'.$ct['ig']],
+    'address' => [
+      '@type' => 'PostalAddress',
+      'streetAddress' => $ct['street'],
+      'addressLocality' => $ct['city'],
+      'addressRegion' => $ct['region'],
+      'postalCode' => $ct['postal'],
+      'addressCountry' => 'ID',
+    ],
+    'openingHoursSpecification' => [[
+      '@type' => 'OpeningHoursSpecification',
+      'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      'opens' => '09:00',
+      'closes' => '20:00',
+    ]],
+    'hasOfferCatalog' => [
+      '@type' => 'OfferCatalog',
+      'name' => 'Paket Jasa Pembuatan Website Dunia Website',
+      'itemListElement' => $offers,
+    ],
+  ];
+
+  $graph = [$biz];
+  if (!empty($faq)) {
+    $graph[] = [
+      '@type' => 'FAQPage',
+      'mainEntity' => collect(config('dunia.faq'))->map(fn ($f) => [
+        '@type' => 'Question',
+        'name' => $f['q'],
+        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
+      ])->all(),
+    ];
+  }
+  if (!empty($breadcrumbs) && is_array($breadcrumbs)) {
+    $graph[] = [
+      '@type' => 'BreadcrumbList',
+      'itemListElement' => collect($breadcrumbs)->values()->map(fn ($bc, $idx) => [
+        '@type' => 'ListItem',
+        'position' => $idx + 1,
+        'name' => $bc['name'],
+        'item' => $bc['url'],
+      ])->all(),
+    ];
+  }
+  if (!empty($articleSchema) && is_array($articleSchema)) {
+    $graph[] = $articleSchema;
+  }
+
+  $schema = ['@context' => 'https://schema.org', '@graph' => $graph];
   $gid = $seo['ga_id'] ?: $seo['ads_id'];
+  $fullAddr = $ct['street'].', '.$ct['city'].', '.$ct['region'].' '.$ct['postal'];
+  $ogImg = $seo['og_image'] ?: asset('images/og.png');
 @endphp
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
@@ -42,14 +99,17 @@
 <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
 <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
 <meta name="theme-color" content="#050C2B">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ !empty($articleSchema) ? 'article' : 'website' }}">
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="{{ config('dunia.brand') }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ url()->current() }}">
-<meta property="og:image" content="{{ $seo['og_image'] ?: asset('images/og.png') }}">
+<meta property="og:image" content="{{ $ogImg }}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $ogImg }}">
 <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
 @if($gid)
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gid }}"></script>
@@ -68,15 +128,15 @@
 </head>
 <body>
 @php($wa = 'https://wa.me/'.config('dunia.wa').'?text=')
-@php($waHi = $wa.rawurlencode('Halo Dunia Website, saya ingin konsultasi.'))
+@php($waHi = $wa.rawurlencode('Halo Dunia Website, saya ingin konsultasi pembuatan website.'))
 <header class="top">
   <div class="wrap">
     <nav aria-label="Menu utama">
-      <a class="logo" href="{{ route('home') }}" aria-label="{{ config('dunia.brand') }}">
-        <img src="{{ asset('images/logo-icon.png') }}" alt="" width="36" height="40">
+      <a class="logo" href="{{ route('home') }}">
+        <img src="{{ asset('images/logo-icon.png') }}" alt="Logo Dunia Website" width="36" height="40">
         <span class="lt"><b>Dunia</b><b class="w">Website</b></span>
       </a>
-      <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false"><span></span></button>
+      <button class="burger" type="button" aria-label="Buka menu navigasi" aria-expanded="false"><span></span></button>
       <ul>
         <li><a href="{{ route('tentang') }}" @if(request()->routeIs('tentang*')) aria-current="page" class="on" @endif>Tentang Kami</a></li>
         <li><a href="{{ route('layanan-paket') }}" @if(request()->routeIs('layanan-paket*')) aria-current="page" class="on" @endif>Layanan &amp; Paket</a></li>
@@ -90,7 +150,7 @@
   </div>
 </header>
 
-<main>
+<main id="main-content">
 @yield('content')
 </main>
 
@@ -99,10 +159,10 @@
   <div class="wrap rv">
     <span class="eyebrow">Mulai sekarang</span>
     <h2>Siap membawa usaha Anda <span class="gt">go online?</span></h2>
-    <p>Ceritakan usaha Anda, kami bantu pilih paket yang paling sesuai. Konsultasi gratis, tanpa komitmen.</p>
+    <p>Ceritakan jenis usaha Anda, kami bantu rekomendasikan paket website yang paling sesuai. Konsultasi gratis via WhatsApp.</p>
     <div class="cta">
-      <a class="btn light" href="{{ $waHi }}" target="_blank" rel="noopener">Chat WhatsApp</a>
-      <a class="btn ghost" href="{{ route('layanan-paket') }}">Lihat paket &amp; harga</a>
+      <a class="btn light" href="{{ $waHi }}" target="_blank" rel="noopener">Chat WhatsApp Sekarang</a>
+      <a class="btn ghost" href="{{ route('layanan-paket') }}">Lihat 5 Paket &amp; Harga</a>
     </div>
   </div>
 </section>
@@ -112,33 +172,66 @@
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a class="logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-icon.png') }}" alt="" width="36" height="40"><span class="lt"><b>Dunia</b><b class="w">Website</b></span></a>
-        <p>Jasa pembuatan website untuk usaha kecil dan menengah. Dari landing page sampai toko online dengan pembayaran otomatis.</p>
+        <a class="logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-icon.png') }}" alt="Logo Dunia Website" width="36" height="40"><span class="lt"><b>Dunia</b><b class="w">Website</b></span></a>
+        <p>Jasa pembuatan website UMKM dan perusahaan di Yogyakarta serta seluruh Indonesia. Mulai dari landing page sampai toko online pembayaran otomatis.</p>
       </div>
       <div>
-        <h4>Menu</h4>
+        <h3>Menu</h3>
         <ul>
           <li><a href="{{ route('tentang') }}">Tentang Kami</a></li>
           <li><a href="{{ route('layanan-paket') }}">Layanan &amp; Paket</a></li>
           <li><a href="{{ route('portofolio') }}">Portofolio</a></li>
           <li><a href="{{ route('cara-order') }}">Cara Order</a></li>
           <li><a href="{{ route('blog') }}">Blog</a></li>
+          <li><a href="{{ route('kontak') }}">Kontak</a></li>
         </ul>
       </div>
       <div>
-        <h4>Hubungi kami</h4>
-        <ul>
-          <li><a href="{{ $waHi }}" target="_blank" rel="noopener">WhatsApp +62 878-1065-6600</a></li>
-          <li><a href="https://www.instagram.com/{{ config('dunia.contact.ig') }}" target="_blank" rel="noopener">Instagram {{ '@'.config('dunia.contact.ig') }}</a></li>
-          <li><a href="mailto:{{ config('dunia.contact.email') }}">{{ config('dunia.contact.email') }}</a></li>
-          <li>{{ config('dunia.contact.street') }}, {{ config('dunia.contact.city') }}, {{ config('dunia.contact.region') }} {{ config('dunia.contact.postal') }}</li>
-        </ul>
+        <h3>Hubungi kami</h3>
+        <div class="fsocial" aria-label="Saluran kontak Dunia Website">
+          <a class="fsoc" href="{{ $waHi }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp Dunia Website (+62 878-1065-6600)" title="WhatsApp: +62 878-1065-6600">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
+          </a>
+          <a class="fsoc" href="https://www.instagram.com/{{ $ct['ig'] }}" target="_blank" rel="noopener" aria-label="Instagram resmi @{{ $ct['ig'] }}" title="Instagram: {{ '@'.$ct['ig'] }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg>
+          </a>
+          <a class="fsoc" href="mailto:{{ $ct['email'] }}" aria-label="Kirim email ke {{ $ct['email'] }}" title="Email: {{ $ct['email'] }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
+        </div>
+        <p class="faddr">{{ $fullAddr }}</p>
+        <p class="fhours">{{ $ct['hours'] }}</p>
       </div>
     </div>
-    <div class="copy"><span>© {{ date('Y') }} {{ config('dunia.brand') }}. Seluruh hak dilindungi.</span><span>{{ config('dunia.contact.city') }}, Indonesia</span></div>
+    <div class="copy"><span>© {{ date('Y') }} {{ config('dunia.brand') }}. Seluruh hak dilindungi.</span><span>{{ $ct['city'] }}, {{ $ct['region'] }}, Indonesia</span></div>
   </div>
 </footer>
-<a class="wafab" href="{{ $waHi }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
+
+<div id="dw-preview" class="dw-pv" role="dialog" aria-modal="true" aria-labelledby="dw-pv-title" hidden>
+  <div class="dw-pv-box">
+    <div class="dw-pv-top">
+      <div class="dw-pv-meta">
+        <span id="dw-pv-badge" class="pv-badge">Paket</span>
+        <span id="dw-pv-cat" class="pv-cat">Kategori</span>
+        <strong id="dw-pv-title">Pratinjau Website</strong>
+      </div>
+      <button type="button" id="dw-pv-close" class="dw-lb-btn" aria-label="Tutup jendela pratinjau">&times;</button>
+    </div>
+    <div class="dw-pv-frame">
+      <div class="shot-bar"><i></i><i></i><i></i><em id="dw-pv-url">xar.biz.id</em></div>
+      <div class="shot-view">
+        <img id="dw-pv-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pratinjau website proyek klien Dunia Website">
+      </div>
+    </div>
+    <p id="dw-pv-desc" class="dw-pv-desc"></p>
+    <div class="dw-pv-act">
+      <a id="dw-pv-open" class="btn" href="https://xar.biz.id" target="_blank" rel="noopener noreferrer">Buka Website Langsung</a>
+      <a id="dw-pv-wa" class="btn line" href="{{ $waHi }}" target="_blank" rel="noopener noreferrer">Konsultasi Paket Ini</a>
+    </div>
+  </div>
+</div>
+
+<a class="wafab" href="{{ $waHi }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp Dunia Website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
 <script src="{{ asset('js/dunia.js') }}?v={{ filemtime(public_path('js/dunia.js')) }}" defer></script>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="https://wa.me"]');if(!a)return;

@@ -50,7 +50,6 @@ foreach ($itPub as $f) {
     }
 }
 
-// Bootstrap environment via first request, then force target root URL
 $bootReq = Request::create($targetUrl . '/', 'GET', [], [], [], [
     'HTTP_HOST' => $host,
     'SERVER_NAME' => $host,
@@ -69,6 +68,8 @@ $routes = [
     '/kontak' => 'kontak.html',
     '/sitemap.xml' => 'sitemap.xml',
     '/robots.txt' => 'robots.txt',
+    '/llms.txt' => 'llms.txt',
+    '/pricing.md' => 'pricing.md',
 ];
 foreach (config('dunia.blog') as $post) {
     $slug = Str::slug($post['title']);
@@ -97,7 +98,6 @@ foreach ($routes as $uri => $outRel) {
     echo "BUILT $uri -> dist/$outRel\n";
 }
 
-// Render custom 404 page directly from Blade for Vercel fallback
 $html404 = view('errors.404')->render();
 file_put_contents($dist . '/404.html', $html404);
 echo "BUILT /404 -> dist/404.html\n";

@@ -1,43 +1,45 @@
-@extends('layouts.app', [])
+@extends('layouts.app', ['faq' => true])
 @php($wa = 'https://wa.me/'.config('dunia.wa').'?text=')
+@php($allPorts = collect(config('dunia.portfolio')))
+@php($bCats = config('dunia.business_categories'))
 @section('content')
 <div class="hero">
   <div class="wrap">
     <div>
-      <div class="badge rv">Website mulai Rp100.000</div>
-      <h1 class="rv" style="--d:.06s">Bisnis Anda layak <span class="gt">dikenal di seluruh dunia.</span></h1>
-      <p class="sub rv" style="--d:.12s">Dari satu halaman sampai toko online dengan pembayaran otomatis. Cepat dibuka, rapi di HP, dan mudah ditemukan di Google.</p>
-      <div class="cta rv" style="--d:.18s">
-        <a class="btn" href="{{ route('layanan-paket') }}">Lihat 5 paket</a>
-        <a class="btn ghost" href="{{ $wa.rawurlencode('Halo Dunia Website, saya ingin konsultasi.') }}" target="_blank" rel="noopener">Konsultasi gratis</a>
+      <div class="badge">Website UMKM &amp; Bisnis mulai Rp100.000</div>
+      <h1>Bisnis Anda layak <span class="gt">dikenal dan dipercaya online.</span></h1>
+      <p class="sub">Jasa pembuatan website di Yogyakarta untuk UMKM hingga perusahaan seluruh Indonesia. Dari landing page Rp100.000 sampai toko online payment gateway otomatis.</p>
+      <div class="cta">
+        <a class="btn" href="#paket">Lihat 5 paket &amp; harga</a>
+        <a class="btn ghost" href="{{ $wa.rawurlencode('Halo Dunia Website, saya ingin konsultasi website usaha saya.') }}" target="_blank" rel="noopener">Konsultasi gratis WA</a>
       </div>
-      <ul class="chips rv" style="--d:.24s"><li>Domain &amp; panel admin</li><li>Rapi di HP</li><li>Siap SEO</li></ul>
+      <ul class="chips"><li>Domain milik klien</li><li>Panel admin mudah</li><li>Siap SEO &amp; AI Search (GEO)</li></ul>
     </div>
-    @php($__w = collect(config('dunia.portfolio'))->filter(fn($w) => !empty($w['img']))->groupBy('cat'))
+    @php($__w = $allPorts->filter(fn($w) => !empty($w['img']))->groupBy('cat'))
     @php($hs = $__w->map->first()->values()->merge($__w->map(fn($g) => $g->get(1))->filter()->values())->values())
-    <div class="herovis" aria-hidden="true">
-      <span class="glow"></span>
-      <span class="ring r1"></span><span class="ring r2"></span>
+    <div class="herovis">
+      <span class="glow" aria-hidden="true"></span>
+      <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
       <div class="laptop">
         <div class="lscreen">
           <div class="bar"><i></i><i></i><i></i><em data-hs-url>{{ parse_url($hs[0]['url'] ?? 'https://xar.biz.id', PHP_URL_HOST) ?: 'xar.biz.id' }}</em></div>
           <div class="hs" data-hs data-step="0" data-label>
             @foreach($hs as $k => $w)
             <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" data-name="{{ $w['title'] }}" data-pkg="Paket {{ config('dunia.portfolio_categories.'.$w['cat']) }}" data-host="{{ parse_url($w['url'], PHP_URL_HOST) }}">
-              <img src="{{ asset($w['img']) }}" alt="" width="1000" height="520" decoding="async" @if($k > 0) loading="lazy" @else fetchpriority="high" @endif>
+              <img src="{{ asset($w['img']) }}" alt="Contoh website proyek klien {{ $w['title'] }} - Paket {{ config('dunia.portfolio_categories.'.$w['cat']) }}" width="1000" height="625" decoding="async" @if($k > 0) loading="lazy" @else fetchpriority="high" @endif>
             </div>
             @endforeach
             <div class="hs-cap"><b data-cap-name>{{ $hs[0]['title'] }}</b><small data-cap-pkg>Paket {{ config('dunia.portfolio_categories.'.$hs[0]['cat']) }}</small></div>
           </div>
         </div>
-        <div class="lbase"></div>
+        <div class="lbase" aria-hidden="true"></div>
       </div>
       <div class="phone">
-        <div class="notch"></div>
+        <div class="notch" aria-hidden="true"></div>
         <div class="pscr">
           <div class="hs phs" data-hs data-step="0">
             @foreach(config('dunia.phone_shots') as $k => $img)
-            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}"><img src="{{ asset($img) }}" alt="" width="480" height="948" decoding="async" @if($k > 0) loading="lazy" @endif></div>
+            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}"><img src="{{ asset($img) }}" alt="Tampilan mobile responsif website UMKM buatan Dunia Website {{ $k + 1 }}" width="480" height="948" decoding="async" @if($k > 0) loading="lazy" @endif></div>
             @endforeach
           </div>
         </div>
@@ -50,102 +52,62 @@
 <div class="stats">
   <div class="wrap">
     <div class="box rv">
-      <div class="stat"><b data-count="5">5</b><span>Paket pilihan</span></div>
+      <div class="stat"><b data-count="5">5</b><span>Paket layanan jelas</span></div>
       <div class="stat"><b data-count="100" data-prefix="Rp" data-suffix="rb">Rp100rb</b><span>Harga mulai</span></div>
-      <div class="stat"><b data-count="4">4</b><span>Langkah sampai online</span></div>
-      <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>Rapi di HP</span></div>
+      <div class="stat"><b data-count="5">5</b><span>Langkah terarah</span></div>
+      <div class="stat"><b data-count="{{ $allPorts->count() }}">{{ $allPorts->count() }}</b><span>Proyek klien aktif</span></div>
     </div>
   </div>
 </div>
 
 <section id="layanan">
   <div class="wrap">
-    <div class="head center rv"><span class="eyebrow">Layanan &amp; paket</span><h2>Pilih layanan yang <span class="gt">sesuai usaha Anda</span></h2></div>
-    <p class="lead center rv">Klik salah satu untuk melihat isi, fitur, dan harganya. Naik paket kapan saja.</p>
+    <div class="head center rv"><span class="eyebrow">Layanan &amp; paket</span><h2>Pilih layanan yang <span class="gt">sesuai bisnis Anda</span></h2></div>
+    <p class="lead center rv">Lengkap dari Landing Page, Company Profile, Website Usaha berpanel admin, Online Shop, sampai Toko Online otomatis.</p>
     <div class="rv">@include('partials.showcase')</div>
   </div>
 </section>
 
-<section id="kenapa" class="alt">
-  <div class="wrap">
-    <div class="head center rv"><span class="eyebrow">Kenapa Dunia Website</span><h2>Sederhana, jelas, dan <span class="gt">mudah dipakai</span></h2></div>
-    <p class="lead center rv">Empat hal yang kami jaga di setiap website.</p>
-    @php($pk = collect(config('dunia.packages')))
-    @php($max = $pk->max('price'))
-    <div class="bb">
-      <div class="bc b1 rv">
-        <span class="lbl">Harga jelas</span>
-        <h3>Mulai <em class="gt">Rp100rb</em></h3>
-        <p>Setiap paket menuliskan apa saja yang Anda dapat.</p>
-        <div class="bars">
-          @foreach($pk as $p)
-          <div><i style="height:{{ max(14, round($p['price'] / $max * 100)) }}%"></i><span>{{ $p['name'] }}</span></div>
-          @endforeach
-        </div>
-      </div>
-      <div class="bc b2 rv" style="--d:.08s">
-        <span class="lbl">Bisa naik paket</span>
-        <h3>Tumbuh bersama usaha</h3>
-        <p>Website dikembangkan dari yang sudah ada, cukup bayar selisihnya.</p>
-        <div class="ladder">@foreach($pk as $p)<span>{{ $p['name'] }}</span>@if(!$loop->last)<i>→</i>@endif @endforeach</div>
-      </div>
-      <div class="bc b3 rv" style="--d:.12s">
-        <span class="lbl">Ubah isi sendiri</span>
-        <h3>Panel admin</h3>
-        <p>Tersedia mulai paket Medium.</p>
-        <div class="adm"><div><u></u><i class="sw on"></i></div><div><u></u><i class="sw"></i></div><div><u class="s"></u><i class="sw on"></i></div></div>
-      </div>
-      <div class="bc b4 rv" style="--d:.16s">
-        <span class="lbl">Chat langsung</span>
-        <h3>Konsultasi via WhatsApp</h3>
-        <div class="chat"><p class="in">Halo, saya ingin buat website.</p><p class="out">Siap, ceritakan usaha Anda ya.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-@include('partials.tech')
-
 <section id="paket" class="dark">
-  <i class="wv wt" style="--wc:#fff"></i><i class="wv wb" style="--wc:var(--bg)"></i>
+  <i class="wv wt" style="--wc:var(--bg)"></i><i class="wv wb" style="--wc:#fff"></i>
   <div class="wrap">
     <div class="head center rv"><span class="eyebrow">Paket &amp; harga</span><h2>Temukan paket yang <span class="gt">pas</span></h2></div>
-    <p class="lead center rv">Pilih kebutuhan Anda, kami tunjukkan paket yang cocok.</p>
+    <p class="lead center rv">Pilih kebutuhan usaha Anda untuk menyorot paket yang cocok, lengkap dengan estimasi kerja, revisi, domain, dan garansi.</p>
     <div class="finder rv" data-finder>
       <div class="fch">
-        <button type="button" data-pkg="Landing" aria-pressed="false">Promo satu penawaran</button>
-        <button type="button" data-pkg="Company" aria-pressed="false">Profil usaha + domain</button>
-        <button type="button" data-pkg="Medium" aria-pressed="false">Ubah isi sendiri</button>
-        <button type="button" data-pkg="Premium" aria-pressed="false">Mulai jualan online</button>
-        <button type="button" data-pkg="Pro" aria-pressed="false">Pembayaran otomatis</button>
+        @foreach(config('dunia.packages') as $p)
+        <button type="button" data-pkg="{{ $p['name'] }}" aria-pressed="false">{{ $p['finder_label'] }}</button>
+        @endforeach
       </div>
-      <p class="fres" aria-live="polite">Pilih salah satu kebutuhan di atas.</p>
+      <p class="fres" aria-live="polite">Pilih salah satu kebutuhan di atas untuk melihat rekomendasi paket.</p>
     </div>
     @include('partials.packages')
   </div>
 </section>
 
+@include('partials.tech')
+
 <section id="proses">
   <div class="wrap">
-    <div class="head center rv"><span class="eyebrow">Cara kerja</span><h2>Dari ide sampai online</h2></div>
-    <p class="lead center rv">Empat langkah, dengan kabar progres di setiap tahap.</p>
+    <div class="head center rv"><span class="eyebrow">Cara kerja</span><h2>Lima langkah <span class="gt">sampai website online</span></h2></div>
+    <p class="lead center rv">Alur ringkas yang jelas bagi pemilik usaha awam: terlihat apa yang perlu disiapkan dan hasil di setiap tahap.</p>
     @include('partials.steps')
-    <p class="center rv" style="text-align:center;margin-top:34px"><a class="btn" href="{{ route('cara-order') }}">Lihat cara order</a></p>
+    <p class="center rv" style="text-align:center;margin-top:32px"><a class="btn" href="{{ route('cara-order') }}">Pelajari detail cara order</a></p>
   </div>
 </section>
 
 <section id="portofolio" class="alt">
   <div class="wrap">
     <div class="carhead">
-      <div class="head rv"><span class="eyebrow">Portofolio</span><h2>Website yang sudah kami bangun</h2><p class="lead" style="margin-bottom:0">Geser untuk melihat hasil proyek klien per kategori paket.</p></div>
-      <div class="cbtns"><button type="button" class="cbtn" data-dir="-1" aria-label="Sebelumnya">←</button><button type="button" class="cbtn" data-dir="1" aria-label="Berikutnya">→</button></div>
+      <div class="head rv"><span class="eyebrow">Portofolio</span><h2>Website yang sudah kami bangun</h2><p class="lead" style="margin-bottom:0">Geser untuk melihat hasil pengerjaan proyek klien per kategori bisnis dan paket.</p></div>
+      <div class="cbtns"><button type="button" class="cbtn" data-dir="-1" aria-label="Geser portofolio ke kiri">←</button><button type="button" class="cbtn" data-dir="1" aria-label="Geser portofolio ke kanan">→</button></div>
     </div>
-    <div class="car" data-car tabindex="0" aria-label="Hasil proyek klien">
-      @foreach(collect(config('dunia.portfolio'))->unique('cat')->values() as $i => $w)
+    <div class="car" data-car tabindex="0" aria-label="Hasil proyek klien Dunia Website">
+      @foreach($allPorts->unique('cat')->values() as $i => $w)
         @include('partials.mock', ['i' => $i, 'w' => $w])
       @endforeach
     </div>
-    <p class="center rv" style="text-align:center;margin-top:8px"><a class="btn" href="{{ route('portofolio') }}">Lihat semua {{ count(config('dunia.portfolio')) }} proyek</a></p>
+    <p class="center rv" style="text-align:center;margin-top:8px"><a class="btn" href="{{ route('portofolio') }}">Lihat semua {{ $allPorts->count() }} proyek klien</a></p>
   </div>
 </section>
 
@@ -153,8 +115,8 @@
 @if($tlist->count())
 <section id="testimoni">
   <div class="wrap">
-    <div class="head center rv"><span class="eyebrow">Testimoni</span><h2>Ulasan &amp; <span class="gt">bukti proyek</span></h2></div>
-    <p class="lead center rv">Pengalaman klien Dunia Website lengkap dengan bukti transfer, chat WhatsApp, dan hasil web.</p>
+    <div class="head center rv"><span class="eyebrow">Ulasan &amp; bukti proyek</span><h2>Testimoni Klien &amp; Hasil Proyek <span class="gt">Jasa Pembuatan Website UMKM</span></h2></div>
+    <p class="lead center rv">Dipercaya puluhan pemilik usaha di Yogyakarta dan seluruh Indonesia, dilengkapi bukti transaksi, percakapan WhatsApp, dan website yang sudah aktif.</p>
 
     <div class="rsummary rv" data-rv-summary>
       <div class="rscore">
@@ -179,7 +141,7 @@
       @php($pt = $t['proof_type'] ?? 'review')
       @php($bmap = ['tf' => ['Bukti TF', 'rbadge-tf'], 'wa' => ['Chat WA', 'rbadge-wa'], 'web' => ['Web Jadi', 'rbadge-web'], 'review' => ['Ulasan', 'rbadge-review']])
       @php($binfo = $bmap[$pt] ?? $bmap['review'])
-      <article class="qcard grev rv" data-cat="{{ $pt }}" style="--d:{{ $i * .08 }}s">
+      <article class="qcard grev rv" data-cat="{{ $pt }}" style="--d:{{ ($i % 3) * .06 }}s">
         <header class="rhead">
           <span class="qav" aria-hidden="true">{{ mb_strtoupper(mb_substr($t['name'], 0, 1)) }}</span>
           <div class="rmeta">
@@ -197,7 +159,7 @@
         <div class="rproj">
           <span class="rproj-label">{{ $t['project_label'] ?? 'Proyek Website' }}</span>
           @if(!empty($t['project_url']))
-          <a class="rlink" href="{{ $t['project_url'] }}" target="_blank" rel="noopener noreferrer">Lihat web ↗</a>
+          <a class="rlink" href="{{ $t['project_url'] }}" target="_blank" rel="noopener noreferrer">Lihat web</a>
           @endif
         </div>
         @endif
@@ -222,7 +184,7 @@
   </div>
   <div class="dw-lb-stage">
     <button type="button" id="dw-lb-prev" class="dw-lb-btn dw-lb-nav dw-lb-prev" aria-label="Foto sebelumnya">&#8249;</button>
-    <img id="dw-lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    <img id="dw-lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bukti proyek klien Dunia Website">
     <button type="button" id="dw-lb-next" class="dw-lb-btn dw-lb-nav dw-lb-next" aria-label="Foto berikutnya">&#8250;</button>
   </div>
   <p id="dw-lb-cap" class="dw-lb-cap"></p>
@@ -233,14 +195,50 @@
   <div class="wrap two-c faqw">
     <div class="rv">
       <span class="eyebrow">FAQ</span>
-      <h2>Masih ada <span class="gt">pertanyaan?</span></h2>
-      <p class="lead">Jawaban singkat untuk hal yang paling sering ditanyakan.</p>
-      <a class="btn" href="{{ $wa.rawurlencode('Halo Dunia Website, saya ingin bertanya.') }}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+      <h2>Pertanyaan yang <span class="gt">sering diajukan</span></h2>
+      <p class="lead">Jawaban langsung seputar lama pengerjaan, biaya perpanjangan domain, panel admin, hingga add-on payment gateway.</p>
+      <a class="btn" href="{{ $wa.rawurlencode('Halo Dunia Website, saya ingin bertanya soal pembuatan website.') }}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
     </div>
     <div>
       @foreach(config('dunia.faq') as $f)
-      <details class="rv" @if($loop->first) open @endif><summary>{{ $f['q'] }}</summary><p>{{ $f['a'] }}</p></details>
+      <details class="rv faq-item" @if($loop->first) open @endif>
+        <summary>
+          <span class="faq-q">{{ $f['q'] }}</span>
+          <span class="faq-ind">
+            <span class="faq-lbl-open">Lihat jawaban</span>
+            <span class="faq-lbl-close">Tutup</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </summary>
+        <p>{{ $f['a'] }}</p>
+      </details>
       @endforeach
+    </div>
+  </div>
+</section>
+
+<section id="ringkasan-dunia-website" class="geo-summary">
+  <div class="wrap">
+    <div class="geo-box rv">
+      <div class="geo-intro">
+        <span class="eyebrow">Ringkasan Layanan (SEO &amp; AI Info)</span>
+        <h2>Mengenal Dunia Website</h2>
+        <p><strong>Dunia Website</strong> adalah penyedia jasa pembuatan website UMKM dan bisnis profesional yang berkantor di Mantrijeron, Kota Yogyakarta, melayani klien di seluruh Indonesia secara online.</p>
+      </div>
+      <dl class="geo-facts">
+        <div>
+          <dt>Pilihan Layanan &amp; Biaya</dt>
+          <dd>5 paket mulai dari Landing Page (Rp100.000), Company Profile berdomain (Rp500.000), Website Usaha 5 halaman + panel admin (Rp1.500.000), Online Shop (Rp3.500.000), hingga Toko Online Otomatis Payment Gateway (Rp5.000.000).</dd>
+        </div>
+        <div>
+          <dt>Estimasi Pengerjaan &amp; Support</dt>
+          <dd>Pengerjaan berlangsung 1 hingga 14 hari kerja sesuai kelas paket, sudah disertai kuota revisi, panduan pemakaian, kepemilikan domain atas nama klien, serta garansi perbaikan bug 7 hingga 60 hari.</dd>
+        </div>
+        <div>
+          <dt>Lokasi &amp; Konsultasi</dt>
+          <dd>{{ config('dunia.contact.street') }}, {{ config('dunia.contact.city') }}, {{ config('dunia.contact.region') }} {{ config('dunia.contact.postal') }}. Konsultasi WhatsApp +62 878-1065-6600, {{ config('dunia.contact.hours') }}.</dd>
+        </div>
+      </dl>
     </div>
   </div>
 </section>
