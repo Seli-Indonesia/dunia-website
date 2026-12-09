@@ -1,6 +1,6 @@
 @extends('layouts.app', [
   'title' => 'Layanan & Paket Pembuatan Website UMKM Jogja mulai Rp100.000 - Dunia Website',
-  'desc'  => 'Daftar lengkap 5 layanan & harga jasa pembuatan website di Yogyakarta: Landing Rp100rb, Company Rp500rb, Medium Rp1,5jt, Premium Rp3,5jt, Pro Rp5jt dengan payment gateway Midtrans & QRIS.',
+  'desc'  => 'Daftar lengkap 5 layanan & harga jasa pembuatan website di Yogyakarta: Landing Rp100rb, Starter Rp500rb, Medium Rp1,5jt, Premium Rp3,5jt, Pro Rp5jt dengan payment gateway Midtrans & QRIS.',
   'faq'   => true,
   'breadcrumbs' => [
     ['name' => 'Beranda', 'url' => url('/')],
@@ -10,17 +10,17 @@
 @section('content')
 <div class="phero">
   <div class="wrap">
-    <div class="crumb rv"><a href="{{ route('home') }}">Beranda</a><span>/</span>Layanan &amp; Paket</div>
-    <h1 class="rv">Layanan &amp; Paket <span class="gt">Pembuatan Website</span></h1>
-    <p class="lead rv">Pilih paket sesuai tahap usaha Anda: mulai Rp100.000 hingga toko online otomatis, lengkap dengan info pengerjaan, revisi, domain, dan garansi.</p>
+    <div class="crumb"><a href="{{ route('home') }}">Beranda</a><span>/</span>Layanan &amp; Paket</div>
+    <h1>Layanan &amp; Paket <span class="gt">Pembuatan Website</span></h1>
+    <p class="lead">Pilih paket sesuai tahap usaha Anda: mulai Rp100.000 hingga toko online otomatis, lengkap dengan info pengerjaan, revisi, domain, dan garansi.</p>
   </div>
   <div class="wave"></div>
 </div>
 
 <section class="pull" id="layanan">
   <div class="wrap">
-    <div class="head rv"><span class="eyebrow">5 Pilihan Layanan</span><h2>Bandingkan tiap layanan sebelum memilih</h2></div>
-    <div class="rv">@include('partials.showcase')</div>
+    <div class="head"><span class="eyebrow">5 Pilihan Layanan</span><h2>Bandingkan tiap layanan sebelum memilih</h2></div>
+    <div>@include('partials.showcase')</div>
   </div>
 </section>
 

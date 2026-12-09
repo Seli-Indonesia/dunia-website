@@ -44,7 +44,7 @@ Dibangun dengan **Laravel 12**, diekspor menjadi static site di **Vercel Edge CD
       <a href="https://fitness-club-green.vercel.app">
         <img src="public/images/portofolio/pulse-fitness-club.webp" alt="PULSE Fitness Club" width="100%">
       </a>
-      <br><sub><b>PULSE Fitness Club</b> · Paket Company</sub>
+      <br><sub><b>PULSE Fitness Club</b> · Paket Starter</sub>
     </td>
     <td width="33.3%" align="center">
       <a href="https://kencana-dining.vercel.app">
@@ -65,8 +65,8 @@ Dibangun dengan **Laravel 12**, diekspor menjadi static site di **Vercel Edge CD
 
 ## Fitur Utama
 
-- **Sumber Data Tunggal:** Seluruh konten 5 paket (termasuk info pengerjaan, revisi, domain, admin, & garansi), 42 portofolio terklasifikasi dalam 10 kategori bisnis, payment gateway, alur kerja 5 tahap, `phone_shots`, 6 FAQ, 9 artikel blog, SEO/GEO JSON-LD, dan testimoni terpusat di [`config/dunia.php`](config/dunia.php).
-- **Hero Slideshow & Showcase 5 Layanan:** Frame laptop dan ponsel di beranda memutar proyek portofolio nyata (`aspect-ratio: 16/9`, `object-cover object-top`), ditambah showcase 5 tab layanan lengkap (**Landing Page**, **Company Profile**, **Website Usaha**, **Online Shop**, **Toko Online Otomatis**) beserta modal **Live Preview** interaktif (`#dw-preview`).
+- **Sumber Data Tunggal:** Seluruh konten 5 paket (termasuk info pengerjaan, revisi, domain, admin, & garansi), 42 portofolio terklasifikasi dalam 10 kategori bisnis, payment gateway, alur kerja 5 & 7 tahap, `phone_shots`, 6 FAQ, 15 artikel blog, SEO/GEO JSON-LD, dan testimoni carousel terpusat di [`config/dunia.php`](config/dunia.php).
+- **Hero Slideshow & Showcase 5 Layanan:** Frame laptop dan ponsel di beranda memutar proyek portofolio nyata (`aspect-ratio: 16/10`, `object-cover object-top`), ditambah showcase 5 tab layanan lengkap (**Landing Page**, **Website Starter**, **Website Usaha**, **Online Shop**, **Toko Online Otomatis**) beserta modal **Live Preview** interaktif (`#dw-preview`).
 - **Carousel 5 Paket + Payment Gateway:** Pencari kebutuhan + horizontal scroll-snap carousel 5 paket (`Prev`/`Next` & indikator) lengkap dengan detail operasional transparan serta dukungan **Midtrans, Xendit, Duitku, Tripay, QRIS, Virtual Account (BCA, Mandiri, BNI, BRI), dan E-Wallet (GoPay, OVO, DANA, ShopeePay)**.
 - **Alur Kerja 5 Langkah & Portofolio Filter Ganda:** Diagram alur horizontal 5 langkah dengan label *"Dari Anda"* & *"Yang Anda Dapat"*, serta `/portofolio` dengan filter utama **10 Kategori Bisnis** + dropdown sekunder **Kelas Paket** dan pagination kelipatan 3 (`9` kartu/halaman).
 - **Form Kontak WhatsApp & Email (`/kontak`):** Pengunjung dapat langsung menghubungi Dunia Website lewat **WhatsApp** atau **Email**, dilengkapi informasi jam layanan & alamat kantor Mantrijeron Yogyakarta.
@@ -110,7 +110,7 @@ flowchart LR
 | Paket | Harga | Lingkup & Estimasi | Operasional & Support |
 |---|---|---|---|
 | **Landing** | **Rp 100.000** | 1 halaman fokus promo · 1–2 hari kerja | 1x revisi minor · domain/hosting opsional · garansi bug 7 hari |
-| **Company** | **Rp 500.000** | 1 halaman profil bisnis · 2–3 hari kerja | 2x revisi · gratis domain (`.com`/`.id`/`.my.id`) & hosting thn 1 · garansi 14 hari |
+| **Starter** | **Rp 500.000** | 1 halaman profil bisnis · 2-3 hari kerja | 2x revisi · gratis domain (`.com`/`.id`/`.my.id`) & hosting thn 1 · garansi 14 hari |
 | **Medium** *(Paling Dipilih)* | **Rp 1.500.000** | Hingga 5 halaman bebas · 4–6 hari kerja | 3x revisi · domain, hosting, SSL thn 1 · panel admin + panduan · garansi & support 30 hari |
 | **Premium** | **Rp 3.500.000** | Medium + Katalog & Keranjang · 7–10 hari kerja | 3x revisi · manajemen produk & pesanan · training admin + garansi 30 hari |
 | **Pro** | **Rp 5.000.000** | Premium + Payment Gateway, ongkir & Live Chat · 10–14 hari kerja | 4x revisi · Midtrans/Xendit/Duitku/Tripay · training operasional + support prioritas 60 hari |
@@ -126,7 +126,7 @@ Total **42 website proyek klien** (`public/images/portofolio/*.webp`) terbagi da
 
 | Nama Proyek | Website Live | Thumbnail |
 |---|---|---|
-| WarungOnline | https://zumi.biz.id | `public/images/portofolio/warungonline.webp` |
+| Kala Roastery | https://kala-roastery-cyan.vercel.app | `public/images/portofolio/kala-roastery.webp` |
 | AI Proyeka | https://neza.biz.id | `public/images/portofolio/ai-proyeka.webp` |
 | 9Router AI Gateway | https://router.kyo.biz.id | `public/images/portofolio/9router.webp` |
 | Kyyoa Reach | https://reach.kyo.biz.id | `public/images/portofolio/kyyoa-reach.webp` |
@@ -136,14 +136,14 @@ Total **42 website proyek klien** (`public/images/portofolio/*.webp`) terbagi da
 </details>
 
 <details>
-<summary><b>Company (14)</b> · klik untuk lihat daftar</summary>
+<summary><b>Starter (13)</b> · klik untuk lihat daftar</summary>
 
 | Nama Proyek | Website Live | Thumbnail |
 |---|---|---|
 | PULSE Fitness Club | https://fitness-club-green.vercel.app | `public/images/portofolio/pulse-fitness-club.webp` |
 | IRONWORKS Gym Center | https://gym-center-wheat.vercel.app | `public/images/portofolio/ironworks-gym-center.webp` |
 | Coach Dedi | https://personal-trainer-ivory-two.vercel.app | `public/images/portofolio/coach-dedi.webp` |
-| Lumière Pilates Studio | https://studio-pilates-sepia.vercel.app | `public/images/portofolio/lumiere-pilates.webp` |
+| Lumiere Pilates Studio | https://studio-pilates-sepia.vercel.app | `public/images/portofolio/lumiere-pilates.webp` |
 | Shanti Yoga | https://studio-yoga-wine.vercel.app | `public/images/portofolio/shanti-yoga.webp` |
 | Arta Dental Studio | https://klinikgigi-nine.vercel.app | `public/images/portofolio/arta-dental-studio.webp` |
 | Rumah Bunda | https://rumah-bunda-pusat-kesehatan.vercel.app | `public/images/portofolio/rumah-bunda.webp` |
@@ -153,7 +153,6 @@ Total **42 website proyek klien** (`public/images/portofolio/*.webp`) terbagi da
 | Dalam Studio | https://4-kontraktor-interior.vercel.app | `public/images/portofolio/dalam-studio.webp` |
 | Menara Utama | https://5-konstruksi-komersial.vercel.app | `public/images/portofolio/menara-utama.webp` |
 | Kencana Dining | https://kencana-dining.vercel.app | `public/images/portofolio/kencana-dining.webp` |
-| Kala Roastery | https://kala-roastery-cyan.vercel.app | `public/images/portofolio/kala-roastery.webp` |
 
 </details>
 
@@ -184,12 +183,13 @@ Total **42 website proyek klien** (`public/images/portofolio/*.webp`) terbagi da
 </details>
 
 <details>
-<summary><b>Premium (2)</b> · klik untuk lihat daftar</summary>
+<summary><b>Premium (3)</b> · klik untuk lihat daftar</summary>
 
 | Nama Proyek | Website Live | Thumbnail |
 |---|---|---|
 | Crumb & Co | https://crumb-and-co-sable.vercel.app | `public/images/portofolio/crumb-and-co.webp` |
 | Kuroi Ramen | https://kuroi-ramen.vercel.app | `public/images/portofolio/kuroi-ramen.webp` |
+| WarungOnline | https://zumi.biz.id | `public/images/portofolio/warungonline.webp` |
 
 </details>
 
@@ -213,9 +213,10 @@ Total **42 website proyek klien** (`public/images/portofolio/*.webp`) terbagi da
 | `/tentang-kami` | Profil Dunia Website, standar pengerjaan kode rapi, transparansi domain/biaya, jam support, visi & misi | `200 OK` |
 | `/layanan-paket` | 5 tab layanan + modal Live Preview, pencari paket, scroll-snap carousel 5 paket, payment gateway, FAQ | `200 OK` |
 | `/portofolio` | Galeri 42 portofolio, filter 10 kategori bisnis + dropdown kelas paket, pagination `9` kartu/halaman | `200 OK` |
-| `/cara-order` | Alur horizontal 5 langkah (*Dari Anda* & *Yang Anda Dapat*) + checklist materi | `200 OK` |
-| `/blog` & `/blog/{slug}` | 9 artikel edukasi (`Website UMKM`, `SEO & GEO`, `Toko Online`, `Strategi Bisnis`, `Panduan Teknis`) + filter kategori & pagination | `200 OK` |
+| `/cara-order` | Panduan super detail 7 langkah dalam Grid 2x4 (*Dari Anda* & *Yang Anda Dapat*) + CTA penutup | `200 OK` |
+| `/blog` & `/blog/{slug}` | 15 artikel edukasi tepat 3/kategori (`Website UMKM`, `SEO & GEO`, `Toko Online`, `Strategi Bisnis`, `Panduan Teknis`) | `200 OK` |
 | `/kontak` | Kontak WA/IG/Email, Google Maps embed, jam operasional, form kirim lewat WA & Email | `200 OK` |
+| `/syarat-ketentuan`, `/kebijakan-privasi` | Halaman ringkas ketentuan layanan, kepemilikan domain, revisi & privasi | `200 OK` |
 | `/layanan`, `/paket` | Rute kompatibilitas versi awal | `308 -> /layanan-paket` |
 | `/testimoni` | Rute kompatibilitas versi awal | `308 -> /#testimoni` |
 | `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/pricing.md` | Peta situs XML, izin crawler & AI search, dan ringkasan harga terstruktur GEO | `200 OK` |

@@ -13,9 +13,9 @@
 @section('content')
 <div class="phero">
   <div class="wrap">
-    <div class="crumb rv"><a href="{{ route('home') }}">Beranda</a><span>/</span>Portofolio</div>
-    <h1 class="rv">Portofolio <span class="gt">Proyek Klien</span></h1>
-    <p class="lead rv">{{ $all->count() }} website aktif hasil pengerjaan tim Dunia Website untuk berbagai bidang usaha UMKM hingga perusahaan.</p>
+    <div class="crumb"><a href="{{ route('home') }}">Beranda</a><span>/</span>Portofolio</div>
+    <h1>Portofolio <span class="gt">Proyek Klien</span></h1>
+    <p class="lead">{{ $all->count() }} website aktif hasil pengerjaan tim Dunia Website untuk berbagai bidang usaha UMKM hingga perusahaan.</p>
   </div>
   <div class="wave"></div>
 </div>
@@ -23,7 +23,7 @@
 <section class="pull" id="portofolio">
   <div class="wrap">
     <h2 class="sr-only">Filter proyek berdasarkan kategori bisnis dan kelas paket</h2>
-    <div class="pcontrols rv">
+    <div class="pcontrols">
       <div class="tfilter" data-pbiz role="group" aria-label="Filter kategori bisnis">
         <button type="button" class="on" data-bcat="all" aria-pressed="true">Semua <em>{{ $all->count() }}</em></button>
         @foreach($bizCats as $bSlug => $bLabel)
@@ -47,7 +47,7 @@
 
     <div class="port" data-port>
       @foreach($all as $i => $w)
-        @include('partials.mock', ['i' => $i, 'w' => $w])
+        @include('partials.mock', ['i' => $i, 'w' => $w, 'eager' => true, 'no_rv' => true])
       @endforeach
     </div>
 
@@ -60,7 +60,7 @@
     </div>
 
     <nav class="ppag" data-ppag data-per-page="9" aria-label="Navigasi halaman portofolio" hidden></nav>
-    <p class="note">Seluruh website di atas adalah hasil pengerjaan tim kami untuk proyek klien yang sudah online. Klik "Lihat Live Preview" untuk melihat pratinjau atau membuka situs langsung.</p>
+    <p class="note" data-pnote>Seluruh website di atas adalah hasil pengerjaan tim kami untuk proyek klien yang sudah online. Klik "Lihat Live Preview" untuk melihat pratinjau atau membuka situs langsung.</p>
   </div>
 </section>
 @endsection

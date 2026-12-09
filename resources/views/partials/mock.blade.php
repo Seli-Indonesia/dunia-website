@@ -3,20 +3,23 @@ $catLabel = config('dunia.portfolio_categories.'.$w['cat'], $w['cat']);
 $bSlug = $w['bcat'] ?? 'company-profile';
 $bLabel = config('dunia.business_categories.'.$bSlug, 'Company Profile');
 $host = parse_url($w['url'], PHP_URL_HOST) ?: 'xar.biz.id';
-$imgUrl = !empty($w['img']) ? asset($w['img']) : 'https://s0.wp.com/mshots/v1/'.rawurlencode($w['url']).'?w=1000&h=625';
+$imgUrl = !empty($w['img']) ? asset($w['img']) : 'https://s0.wp.com/mshots/v1/'.rawurlencode($w['url']).'?w=1200&h=750';
 $descLine = $w['desc'] ?? ('Website '.$bLabel.' dibangun dengan Paket '.$catLabel.'.');
 $waUrl = 'https://wa.me/'.config('dunia.wa').'?text='.rawurlencode('Halo Dunia Website, saya tertarik website seperti '.$w['title'].' (Paket '.$catLabel.').');
+$isEager = !empty($eager) && $i < 3;
+$cardClass = !empty($no_rv) ? 'pcard' : 'pcard rv';
 @endphp
-<article class="pcard rv" data-cat="{{ $w['cat'] }}" data-bcat="{{ $bSlug }}" style="--d:{{ ($i % 3) * .06 }}s">
+<article class="{{ $cardClass }}" data-cat="{{ $w['cat'] }}" data-bcat="{{ $bSlug }}" @if(empty($no_rv))style="--d:{{ ($i % 3) * .06 }}s"@endif>
   <div class="shot s{{ $i % 3 }}">
     <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><em>{{ $host }}</em></div>
     <div class="shot-view">
       <img
         class="snap"
-        loading="lazy"
+        loading="{{ $isEager ? 'eager' : 'lazy' }}"
+        @if($isEager) fetchpriority="high" @endif
         decoding="async"
-        width="1000"
-        height="625"
+        width="1200"
+        height="750"
         src="{{ $imgUrl }}"
         alt="Preview website {{ $w['title'] }} kategori {{ $bLabel }} Paket {{ $catLabel }}"
       >

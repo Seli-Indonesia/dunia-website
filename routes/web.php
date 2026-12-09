@@ -13,6 +13,8 @@ Route::view('/cara-order', 'cara-order')->name('cara-order');
 Route::redirect('/testimoni', '/#testimoni', 301);
 Route::view('/blog', 'blog')->name('blog');
 Route::view('/kontak', 'kontak')->name('kontak');
+Route::view('/syarat-ketentuan', 'syarat-ketentuan')->name('syarat-ketentuan');
+Route::view('/kebijakan-privasi', 'kebijakan-privasi')->name('kebijakan-privasi');
 
 Route::get('/blog/{slug}', function (string $slug) {
     $post = collect(config('dunia.blog'))->first(fn ($b) => Str::slug($b['title']) === $slug);
@@ -23,13 +25,15 @@ Route::get('/blog/{slug}', function (string $slug) {
 Route::get('/sitemap.xml', function () {
     $today = date('Y-m-d');
     $pages = collect([
-        ['route' => 'home',          'freq' => 'weekly',  'prio' => '1.0', 'mod' => $today],
-        ['route' => 'layanan-paket', 'freq' => 'weekly',  'prio' => '0.9', 'mod' => $today],
-        ['route' => 'portofolio',    'freq' => 'weekly',  'prio' => '0.9', 'mod' => $today],
-        ['route' => 'cara-order',    'freq' => 'monthly', 'prio' => '0.8', 'mod' => $today],
-        ['route' => 'tentang',       'freq' => 'monthly', 'prio' => '0.8', 'mod' => $today],
-        ['route' => 'blog',          'freq' => 'weekly',  'prio' => '0.8', 'mod' => $today],
-        ['route' => 'kontak',        'freq' => 'monthly', 'prio' => '0.8', 'mod' => $today],
+        ['route' => 'home',               'freq' => 'weekly',  'prio' => '1.0', 'mod' => $today],
+        ['route' => 'layanan-paket',      'freq' => 'weekly',  'prio' => '0.9', 'mod' => $today],
+        ['route' => 'portofolio',         'freq' => 'weekly',  'prio' => '0.9', 'mod' => $today],
+        ['route' => 'cara-order',         'freq' => 'monthly', 'prio' => '0.8', 'mod' => $today],
+        ['route' => 'tentang',            'freq' => 'monthly', 'prio' => '0.8', 'mod' => $today],
+        ['route' => 'blog',               'freq' => 'weekly',  'prio' => '0.8', 'mod' => $today],
+        ['route' => 'kontak',             'freq' => 'monthly', 'prio' => '0.8', 'mod' => $today],
+        ['route' => 'syarat-ketentuan',   'freq' => 'yearly',  'prio' => '0.4', 'mod' => $today],
+        ['route' => 'kebijakan-privasi',  'freq' => 'yearly',  'prio' => '0.4', 'mod' => $today],
     ])->map(fn ($p) => [
         'loc' => route($p['route']), 'mod' => $p['mod'], 'freq' => $p['freq'], 'prio' => $p['prio'],
     ]);
@@ -104,10 +108,12 @@ Route::get('/llms.txt', function () {
     $lines[] = '- Beranda: '.url('/');
     $lines[] = '- Layanan & Paket: '.url('/layanan-paket');
     $lines[] = '- Portofolio Klien ('.count(config('dunia.portfolio')).' proyek): '.url('/portofolio');
-    $lines[] = '- Cara Order: '.url('/cara-order');
+    $lines[] = '- Cara Order (7 Langkah): '.url('/cara-order');
     $lines[] = '- Tentang Kami: '.url('/tentang-kami');
-    $lines[] = '- Blog Edukasi: '.url('/blog');
+    $lines[] = '- Blog Edukasi ('.count(config('dunia.blog')).' artikel): '.url('/blog');
     $lines[] = '- Kontak: '.url('/kontak');
+    $lines[] = '- Syarat & Ketentuan: '.url('/syarat-ketentuan');
+    $lines[] = '- Kebijakan Privasi: '.url('/kebijakan-privasi');
 
     return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
 });

@@ -20,7 +20,7 @@
     @php($pv = $p['preview'] ?? [])
     @php($ops = $p['ops'] ?? [])
     @php($waMsg = rawurlencode('Halo Dunia Website, saya tertarik memesan Paket '.$p['name'].' (Rp '.number_format($p['price'], 0, ',', '.').').'))
-    <article data-name="{{ $p['name'] }}" class="pkg rv {{ $pop ? 'best' : '' }}" style="--d:{{ $idx * .06 }}s">
+    <article id="paket-{{ $p['slug'] }}" data-name="{{ $p['name'] }}" data-slug="{{ $p['slug'] }}" class="pkg rv {{ $pop ? 'best' : '' }}" style="--d:{{ $idx * .06 }}s">
       <div class="pkg-top">
         <div class="pkg-badges">
           <span class="pkg-tier">{{ $p['service_label'] }}</span>
@@ -49,7 +49,7 @@
           data-pv-pkg="Paket {{ $p['name'] }}"
           data-pv-cat="{{ $pv['cat'] ?? $p['service_label'] }}"
           data-pv-url="{{ $pv['url'] ?? url('/portofolio') }}"
-          data-pv-img="{{ asset($pv['img'] ?? 'images/portofolio/warungonline.webp') }}"
+          data-pv-img="{{ asset($pv['img'] ?? 'images/portofolio/kala-roastery.webp') }}"
           data-pv-desc="{{ $pv['desc'] ?? $p['desc'] }}"
           data-pv-wa="{{ $wa.$waMsg }}"
         >Lihat Live Preview</button>

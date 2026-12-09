@@ -26,7 +26,7 @@
           <div class="hs" data-hs data-step="0" data-label>
             @foreach($hs as $k => $w)
             <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" data-name="{{ $w['title'] }}" data-pkg="Paket {{ config('dunia.portfolio_categories.'.$w['cat']) }}" data-host="{{ parse_url($w['url'], PHP_URL_HOST) }}">
-              <img src="{{ asset($w['img']) }}" alt="Contoh website proyek klien {{ $w['title'] }} - Paket {{ config('dunia.portfolio_categories.'.$w['cat']) }}" width="1000" height="625" decoding="async" @if($k > 0) loading="lazy" @else fetchpriority="high" @endif>
+              <img src="{{ asset($w['img']) }}" alt="Contoh website proyek klien {{ $w['title'] }} - Paket {{ config('dunia.portfolio_categories.'.$w['cat']) }}" width="1200" height="750" decoding="async" @if($k > 0) loading="lazy" @else loading="eager" fetchpriority="high" @endif>
             </div>
             @endforeach
             <div class="hs-cap"><b data-cap-name>{{ $hs[0]['title'] }}</b><small data-cap-pkg>Paket {{ config('dunia.portfolio_categories.'.$hs[0]['cat']) }}</small></div>
@@ -39,7 +39,7 @@
         <div class="pscr">
           <div class="hs phs" data-hs data-step="0">
             @foreach(config('dunia.phone_shots') as $k => $img)
-            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}"><img src="{{ asset($img) }}" alt="Tampilan mobile responsif website UMKM buatan Dunia Website {{ $k + 1 }}" width="480" height="948" decoding="async" @if($k > 0) loading="lazy" @endif></div>
+            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}"><img src="{{ asset($img) }}" alt="Tampilan mobile responsif website UMKM buatan Dunia Website {{ $k + 1 }}" width="480" height="948" decoding="async" @if($k > 0) loading="lazy" @else loading="eager" @endif></div>
             @endforeach
           </div>
         </div>
@@ -51,10 +51,10 @@
 
 <div class="stats">
   <div class="wrap">
-    <div class="box rv">
+    <div class="box">
       <div class="stat"><b data-count="5">5</b><span>Paket layanan jelas</span></div>
       <div class="stat"><b data-count="100" data-prefix="Rp" data-suffix="rb">Rp100rb</b><span>Harga mulai</span></div>
-      <div class="stat"><b data-count="5">5</b><span>Langkah terarah</span></div>
+      <div class="stat"><b data-count="7">7</b><span>Tahap order transparan</span></div>
       <div class="stat"><b data-count="{{ $allPorts->count() }}">{{ $allPorts->count() }}</b><span>Proyek klien aktif</span></div>
     </div>
   </div>
@@ -62,8 +62,8 @@
 
 <section id="layanan">
   <div class="wrap">
-    <div class="head center rv"><span class="eyebrow">Layanan &amp; paket</span><h2>Pilih layanan yang <span class="gt">sesuai bisnis Anda</span></h2></div>
-    <p class="lead center rv">Lengkap dari Landing Page, Company Profile, Website Usaha berpanel admin, Online Shop, sampai Toko Online otomatis.</p>
+    <div class="head center rv"><span class="eyebrow">Layanan &amp; paket</span><h2>Bandingkan tiap layanan <span class="gt">sebelum memilih</span></h2></div>
+    <p class="lead center rv">Lengkap dari Landing Page, Website Starter berdomain, Website Usaha berpanel admin, Online Shop, sampai Toko Online otomatis.</p>
     <div class="rv">@include('partials.showcase')</div>
   </div>
 </section>
@@ -92,7 +92,7 @@
     <div class="head center rv"><span class="eyebrow">Cara kerja</span><h2>Lima langkah <span class="gt">sampai website online</span></h2></div>
     <p class="lead center rv">Alur ringkas yang jelas bagi pemilik usaha awam: terlihat apa yang perlu disiapkan dan hasil di setiap tahap.</p>
     @include('partials.steps')
-    <p class="center rv" style="text-align:center;margin-top:32px"><a class="btn" href="{{ route('cara-order') }}">Pelajari detail cara order</a></p>
+    <p class="center rv" style="text-align:center;margin-top:24px"><a class="btn" href="{{ route('cara-order') }}">Lihat Rincian 7 Langkah Cara Order →</a></p>
   </div>
 </section>
 
@@ -100,11 +100,18 @@
   <div class="wrap">
     <div class="carhead">
       <div class="head rv"><span class="eyebrow">Portofolio</span><h2>Website yang sudah kami bangun</h2><p class="lead" style="margin-bottom:0">Geser untuk melihat hasil pengerjaan proyek klien per kategori bisnis dan paket.</p></div>
-      <div class="cbtns"><button type="button" class="cbtn" data-dir="-1" aria-label="Geser portofolio ke kiri">←</button><button type="button" class="cbtn" data-dir="1" aria-label="Geser portofolio ke kanan">→</button></div>
+      <div class="cbtns">
+        <button type="button" class="cbtn" data-dir="-1" aria-label="Geser portofolio ke kiri">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="cbtn" data-dir="1" aria-label="Geser portofolio ke kanan">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
     </div>
     <div class="car" data-car tabindex="0" aria-label="Hasil proyek klien Dunia Website">
       @foreach($allPorts->unique('cat')->values() as $i => $w)
-        @include('partials.mock', ['i' => $i, 'w' => $w])
+        @include('partials.mock', ['i' => $i, 'w' => $w, 'no_rv' => true])
       @endforeach
     </div>
     <p class="center rv" style="text-align:center;margin-top:8px"><a class="btn" href="{{ route('portofolio') }}">Lihat semua {{ $allPorts->count() }} proyek klien</a></p>
@@ -136,35 +143,51 @@
 
     <p class="fstatus err" data-rv-status role="status" aria-live="polite" hidden></p>
 
-    <div class="qgrid rgrid" data-sb-testimonials>
-      @foreach($tlist as $i => $t)
-      @php($pt = $t['proof_type'] ?? 'review')
-      @php($bmap = ['tf' => ['Bukti TF', 'rbadge-tf'], 'wa' => ['Chat WA', 'rbadge-wa'], 'web' => ['Web Jadi', 'rbadge-web'], 'review' => ['Ulasan', 'rbadge-review']])
-      @php($binfo = $bmap[$pt] ?? $bmap['review'])
-      <article class="qcard grev rv" data-cat="{{ $pt }}" style="--d:{{ ($i % 3) * .06 }}s">
-        <header class="rhead">
-          <span class="qav" aria-hidden="true">{{ mb_strtoupper(mb_substr($t['name'], 0, 1)) }}</span>
-          <div class="rmeta">
-            <b>{{ $t['name'] }}</b>
-            <small>{{ $t['role'] }}</small>
+    <div class="rv-car-wrap" data-rv-carousel>
+      <div class="rv-car-bar">
+        <p class="rv-hint">Geser atau gunakan tombol panah untuk membaca seluruh testimoni klien.</p>
+        <div class="cbtns">
+          <button type="button" class="cbtn" data-rv-dir="-1" aria-label="Geser testimoni ke kiri">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="cbtn" data-rv-dir="1" aria-label="Geser testimoni ke kanan">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="rtrack" data-sb-testimonials tabindex="0" aria-label="Daftar testimoni klien Dunia Website">
+        @foreach($tlist as $i => $t)
+        @php($pt = $t['proof_type'] ?? 'review')
+        @php($bmap = ['tf' => ['Bukti TF', 'rbadge-tf'], 'wa' => ['Chat WA', 'rbadge-wa'], 'web' => ['Web Jadi', 'rbadge-web'], 'review' => ['Ulasan', 'rbadge-review']])
+        @php($binfo = $bmap[$pt] ?? $bmap['review'])
+        <article class="qcard grev" data-cat="{{ $pt }}">
+          <header class="rhead">
+            <span class="qav" aria-hidden="true">{{ mb_strtoupper(mb_substr($t['name'], 0, 1)) }}</span>
+            <div class="rmeta">
+              <b>{{ $t['name'] }}</b>
+              <small>{{ $t['role'] }}</small>
+            </div>
+            <span class="rbadge {{ $binfo[1] }}">{{ $binfo[0] }}</span>
+          </header>
+          <div class="rrating-row">
+            <span class="rstars" aria-label="Rating 5 dari 5 bintang">★★★★★</span>
+            <span class="rdate">{{ $t['review_date'] ?? 'Klien Terverifikasi' }}</span>
           </div>
-          <span class="rbadge {{ $binfo[1] }}">{{ $binfo[0] }}</span>
-        </header>
-        <div class="rrating-row">
-          <span class="rstars" aria-label="Rating 5 dari 5 bintang">★★★★★</span>
-          <span class="rdate">{{ $t['review_date'] ?? 'Klien Terverifikasi' }}</span>
-        </div>
-        <blockquote class="rquote">{{ $t['text'] }}</blockquote>
-        @if(!empty($t['project_label']) || !empty($t['project_url']))
-        <div class="rproj">
-          <span class="rproj-label">{{ $t['project_label'] ?? 'Proyek Website' }}</span>
-          @if(!empty($t['project_url']))
-          <a class="rlink" href="{{ $t['project_url'] }}" target="_blank" rel="noopener noreferrer">Lihat web</a>
+          <blockquote class="rquote">{{ $t['text'] }}</blockquote>
+          @if(!empty($t['project_label']) || !empty($t['project_url']))
+          <div class="rproj">
+            <span class="rproj-label">{{ $t['project_label'] ?? 'Proyek Website' }}</span>
+            @if(!empty($t['project_url']))
+            <a class="rlink" href="{{ $t['project_url'] }}" target="_blank" rel="noopener noreferrer">Lihat web</a>
+            @endif
+          </div>
           @endif
-        </div>
-        @endif
-      </article>
-      @endforeach
+        </article>
+        @endforeach
+      </div>
+
+      <div class="rv-dots" data-rv-dots role="group" aria-label="Indikator ulasan klien"></div>
     </div>
 
     <div class="rempty" data-rv-empty hidden>
@@ -228,7 +251,7 @@
       <dl class="geo-facts">
         <div>
           <dt>Pilihan Layanan &amp; Biaya</dt>
-          <dd>5 paket mulai dari Landing Page (Rp100.000), Company Profile berdomain (Rp500.000), Website Usaha 5 halaman + panel admin (Rp1.500.000), Online Shop (Rp3.500.000), hingga Toko Online Otomatis Payment Gateway (Rp5.000.000).</dd>
+          <dd>5 paket mulai dari Landing Page (Rp100.000), Website Starter berdomain (Rp500.000), Website Usaha 5 halaman + panel admin (Rp1.500.000), Online Shop (Rp3.500.000), hingga Toko Online Otomatis Payment Gateway (Rp5.000.000).</dd>
         </div>
         <div>
           <dt>Estimasi Pengerjaan &amp; Support</dt>

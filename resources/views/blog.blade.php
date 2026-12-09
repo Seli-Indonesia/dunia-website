@@ -1,6 +1,6 @@
 @extends('layouts.app', [
   'title' => 'Blog & Panduan Website UMKM, SEO, GEO & Toko Online - Dunia Website',
-  'desc'  => 'Artikel praktis seputar pembuatan website UMKM, optimasi SEO & AI Search (GEO), pilihan payment gateway Indonesia, serta manajemen domain dan hosting.',
+  'desc'  => '15 artikel edukasi praktis seputar Website UMKM, SEO & GEO, Toko Online, Strategi Bisnis, dan Panduan Teknis domain, hosting serta panel admin.',
   'breadcrumbs' => [
     ['name' => 'Beranda', 'url' => url('/')],
     ['name' => 'Blog', 'url' => url('/blog')],
@@ -11,9 +11,9 @@
 @section('content')
 <div class="phero">
   <div class="wrap">
-    <div class="crumb rv"><a href="{{ route('home') }}">Beranda</a><span>/</span>Blog</div>
-    <h1 class="rv">Blog &amp; Panduan <span class="gt">Website Bisnis</span></h1>
-    <p class="lead rv">Panduan ringkas dan aplikatif bagi pemilik usaha soal pembuatan website, SEO, GEO, dan transaksi toko online.</p>
+    <div class="crumb"><a href="{{ route('home') }}">Beranda</a><span>/</span>Blog</div>
+    <h1>Blog &amp; Panduan <span class="gt">Website Bisnis</span></h1>
+    <p class="lead">{{ count($posts) }} panduan praktis untuk pemilik usaha: strategi Website UMKM, SEO &amp; GEO, Toko Online, hingga teknis domain &amp; panel admin.</p>
   </div>
   <div class="wave"></div>
 </div>
@@ -21,7 +21,7 @@
 <section class="pull" id="blog-list">
   <div class="wrap">
     <h2 class="sr-only">Daftar artikel berdasarkan kategori</h2>
-    <div class="pfwrap rv">
+    <div class="pfwrap">
       <div class="tfilter" data-bfilter role="group" aria-label="Filter kategori artikel blog">
         <button type="button" class="on" data-bcat="all" aria-pressed="true">Semua <em>{{ count($posts) }}</em></button>
         @foreach($bCats as $bc)
@@ -33,7 +33,7 @@
 
     <div class="posts" data-bposts>
       @foreach($posts as $i => $b)
-      <article class="post rv" data-bcat="{{ $b['cat'] }}" style="--d:{{ ($i % 3) * .06 }}s">
+      <article class="post" data-bcat="{{ $b['cat'] }}">
         <a class="post-link" href="{{ route('blog.show', \Illuminate\Support\Str::slug($b['title'])) }}">
           <div class="post-cov">
             <img
@@ -41,7 +41,8 @@
               alt="{{ $b['alt'] }}"
               width="800"
               height="500"
-              loading="lazy"
+              loading="{{ $i < 3 ? 'eager' : 'lazy' }}"
+              @if($i < 3) fetchpriority="high" @endif
               decoding="async"
             >
           </div>
@@ -62,7 +63,7 @@
       @endforeach
     </div>
 
-    <nav class="ppag" data-bpag data-per-page="6" aria-label="Navigasi halaman blog" hidden></nav>
+    <nav class="ppag" data-bpag data-per-page="9" aria-label="Navigasi halaman blog" hidden></nav>
   </div>
 </section>
 @endsection

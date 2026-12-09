@@ -174,11 +174,11 @@
     }
   }
 
-  d.querySelectorAll('.cbtn').forEach(function(b){
+  d.querySelectorAll('[data-dir]').forEach(function(b){
     b.addEventListener('click',function(){
       var c=d.querySelector('[data-car]');
       if(!c||!c.firstElementChild)return;
-      c.scrollBy({left:(+b.dataset.dir)*(c.firstElementChild.offsetWidth+22),behavior:reduceMotion?'auto':'smooth'});
+      c.scrollBy({left:(+b.dataset.dir)*(c.firstElementChild.offsetWidth+20),behavior:reduceMotion?'auto':'smooth'});
     });
   });
 
@@ -345,6 +345,7 @@
     var nav=document.querySelector('[data-ppag]');
     var countEl=document.querySelector('[data-pcount]');
     var emptyEl=document.querySelector('[data-port-empty]');
+    var noteEl=document.querySelector('[data-pnote]');
     var resetBtn=document.querySelector('[data-preset]');
     var perPage=Math.max(1,parseInt(nav&&nav.dataset.perPage||'9',10)||9);
     var curBiz='all',curPkg='all',curPage=1;
@@ -374,6 +375,7 @@
         countEl.textContent=total===0?'0 proyek cocok dengan filter saat ini':'Menampilkan '+(start+1)+'-'+Math.min(end,total)+' dari '+total+' proyek klien';
       }
       if(emptyEl)emptyEl.hidden=total>0;
+      if(noteEl)noteEl.hidden=total===0;
 
       renderPagination(nav,curPage,total,perPage,function(p){curPage=p;renderPort(true);});
       if(doScroll)scrollTarget(document.getElementById('portofolio'));
@@ -405,12 +407,12 @@
     renderPort(false);
   }
 
-  // Blog Filter + Pagination
+  // Blog Filter + Pagination (9 per page on all, exact 3 per category)
   var bFilter=document.querySelector('[data-bfilter]');
   if(bFilter){
     var bPosts=[].slice.call(document.querySelectorAll('[data-bposts] .post'));
     var bNav=document.querySelector('[data-bpag]');
-    var bPer=Math.max(1,parseInt(bNav&&bNav.dataset.perPage||'6',10)||6);
+    var bPer=Math.max(1,parseInt(bNav&&bNav.dataset.perPage||'9',10)||9);
     var curBCat='all',curBPage=1;
 
     function renderBlog(doScroll){
@@ -444,27 +446,35 @@
   }
 })();
 
-/* Supabase dynamic hydration for packages price/subtitle + testimonials gallery */
+/* Testimonials Scroll-Snap Carousel + Supabase Dynamic Hydration */
 (function(){
   var uMeta=document.querySelector('meta[name="dw-sb-url"]');
   var kMeta=document.querySelector('meta[name="dw-sb-key"]');
   var SB_URL=uMeta?(uMeta.getAttribute('content')||'').replace(/\/+$/,''):'';
   var SB_KEY=kMeta?(kMeta.getAttribute('content')||''):'';
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function ready(){return !!(SB_URL&&SB_KEY);}
   function formatIdr(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 
+  // Keep Package names accurate ("Company" in DB maps seamlessly to "Starter" UI)
   function hydratePackages(){
     var cards=document.querySelectorAll('.pkg[data-name]');
     if(!cards.length||!ready())return;
-    fetch(SB_URL+'/rest/v1/dw_packages?select=name,price,active&order=sort_order.asc',{
+    fetch(SB_URL+'/rest/v1/dw_packages?select=slug,name,price,active&order=sort_order.asc',{
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
     }).then(function(r){return r.ok?r.json():[];}).then(function(rows){
       if(!Array.isArray(rows)||!rows.length)return;
-      var byName={};
-      rows.forEach(function(x){byName[x.name]=x;});
+      var byKey={};
+      rows.forEach(function(x){
+        if(x.name)byKey[x.name.toLowerCase()]=x;
+        if(x.slug)byKey[x.slug.toLowerCase()]=x;
+      });
+      if(byKey.company&&!byKey.starter)byKey.starter=byKey.company;
       cards.forEach(function(el){
-        var item=byName[el.dataset.name];
+        var nm=(el.dataset.name||'').toLowerCase();
+        var sg=(el.dataset.slug||'').toLowerCase();
+        var item=byKey[sg]||byKey[nm];
         if(!item)return;
         el.hidden=!item.active;
         var pr=el.querySelector('.price');
@@ -498,9 +508,92 @@
     return {text:out,val:v};
   }
 
+  function setupReviewCarousel(track,dotsWrap,carWrap){
+    if(!track)return {refresh:function(){}};
+    var arrows=[].slice.call((carWrap||document).querySelectorAll('[data-rv-dir]'));
+
+    function visibleCards(){
+      return [].slice.call(track.querySelectorAll('.qcard')).filter(function(c){return !c.hidden;});
+    }
+
+    function setActiveDot(idx){
+      if(!dotsWrap)return;
+      dotsWrap.querySelectorAll('.rv-dot').forEach(function(d,k){
+        var on=k===idx;
+        d.classList.toggle('on',on);
+        d.setAttribute('aria-pressed',on?'true':'false');
+      });
+    }
+
+    function scrollToCard(idx){
+      var cards=visibleCards();
+      if(!cards.length)return;
+      var safe=Math.max(0,Math.min(idx,cards.length-1));
+      var left=cards[safe].offsetLeft-track.offsetLeft;
+      track.scrollTo({left:left,behavior:reduceMotion?'auto':'smooth'});
+      setActiveDot(safe);
+    }
+
+    function rebuildDots(){
+      var cards=visibleCards();
+      if(carWrap){
+        var bar=carWrap.querySelector('.rv-car-bar');
+        if(bar)bar.hidden=cards.length===0;
+      }
+      if(!dotsWrap)return;
+      dotsWrap.innerHTML='';
+      if(cards.length<=1){dotsWrap.hidden=true;return;}
+      dotsWrap.hidden=false;
+      cards.forEach(function(_c,idx){
+        var b=document.createElement('button');
+        b.type='button';
+        b.className='rv-dot'+(idx===0?' on':'');
+        b.textContent=String(idx+1);
+        b.setAttribute('aria-label','Lihat testimoni ke-'+(idx+1));
+        b.setAttribute('aria-pressed',idx===0?'true':'false');
+        b.addEventListener('click',function(){scrollToCard(idx);});
+        dotsWrap.appendChild(b);
+      });
+      track.scrollLeft=0;
+      setActiveDot(0);
+    }
+
+    if(!track.dataset.rvWired){
+      track.dataset.rvWired='1';
+      arrows.forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var cards=visibleCards();
+          if(!cards.length)return;
+          var dir=parseInt(btn.dataset.rvDir||'1',10);
+          var w=(cards[0]?cards[0].offsetWidth:340)+20;
+          track.scrollBy({left:dir*w,behavior:reduceMotion?'auto':'smooth'});
+        });
+      });
+      var st;
+      track.addEventListener('scroll',function(){
+        clearTimeout(st);
+        st=setTimeout(function(){
+          var cards=visibleCards();
+          if(!cards.length)return;
+          var sl=track.scrollLeft,best=0,bestD=1e9;
+          cards.forEach(function(c,idx){
+            var d=Math.abs((c.offsetLeft-track.offsetLeft)-sl);
+            if(d<bestD){bestD=d;best=idx;}
+          });
+          setActiveDot(best);
+        },70);
+      },{passive:true});
+    }
+
+    rebuildDots();
+    return {refresh:rebuildDots};
+  }
+
   function hydrateTestimonials(){
     var grid=document.querySelector('[data-sb-testimonials]');
-    if(!grid||!ready())return;
+    if(!grid)return;
+    var carWrap=document.querySelector('[data-rv-carousel]');
+    var dotsWrap=document.querySelector('[data-rv-dots]');
     var emptyBox=document.querySelector('[data-rv-empty]');
     var statusBox=document.querySelector('[data-rv-status]');
     var avgEl=document.querySelector('[data-rv-avg]');
@@ -508,6 +601,8 @@
     var countEl=document.querySelector('[data-rv-count]');
     var filterBtns=Array.prototype.slice.call(document.querySelectorAll('[data-rfilter]'));
     var resetBtn=document.querySelector('[data-rreset]');
+
+    var rvCar=setupReviewCarousel(grid,dotsWrap,carWrap);
 
     var lb=document.getElementById('dw-lightbox');
     var lbImg=document.getElementById('dw-lb-img');
@@ -606,10 +701,9 @@
       var shown=allItems.filter(function(item){return matchesFilter(item,activeFilter);});
       grid.innerHTML='';
       if(emptyBox)emptyBox.hidden=shown.length>0;
-      shown.forEach(function(item,i){
+      shown.forEach(function(item){
         var card=document.createElement('article');
-        card.className='qcard grev rv in';
-        card.style.setProperty('--d',(i*.05)+'s');
+        card.className='qcard grev';
 
         var head=document.createElement('header');head.className='rhead';
         var av=document.createElement('span');av.className='qav';av.setAttribute('aria-hidden','true');
@@ -642,7 +736,7 @@
               var btn=document.createElement('button');btn.type='button';btn.className='rthumb';
               btn.setAttribute('aria-label','Lihat '+imMeta.label+' dari '+item.name);
               var imEl=document.createElement('img');imEl.src=imgObj.url;
-              imEl.alt=imgObj.caption||(imMeta.label+' proyek '+item.name);imEl.loading='lazy';
+              imEl.alt=imgObj.caption||(imMeta.label+' proyek '+item.name);imEl.loading='eager';
               btn.appendChild(imEl);
               var tag=document.createElement('span');tag.className='rthumb-tag';tag.textContent=imMeta.label;
               btn.appendChild(tag);
@@ -660,7 +754,7 @@
         var safeProj=safeHttpUrl(item.project_url);
         if(item.project_label||safeProj){
           var proj=document.createElement('div');proj.className='rproj';
-          var plab=document.createElement('span');plab.className='rproj-label';plab.textContent=item.project_label||'Proyek Website';
+          var plab=document.createElement('span');plab.className='rproj-label';plab.textContent=(item.project_label||'Proyek Website').replace(/Paket Company/gi,'Paket Starter');
           proj.appendChild(plab);
           if(safeProj){
             var a=document.createElement('a');a.className='rlink';a.href=safeProj;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Lihat web';
@@ -671,15 +765,17 @@
 
         grid.appendChild(card);
       });
+      rvCar.refresh();
     }
 
     function filterSsrCards(){
       var ssr=[].slice.call(grid.querySelectorAll('.qcard[data-cat]')),vis=0;
       ssr.forEach(function(k){
         var show=activeFilter==='all'||k.dataset.cat===activeFilter;
-        k.hidden=!show;k.classList.add('in');if(show)vis++;
+        k.hidden=!show;if(show)vis++;
       });
       if(emptyBox)emptyBox.hidden=vis>0;
+      rvCar.refresh();
     }
 
     filterBtns.forEach(function(btn){
@@ -694,6 +790,8 @@
         if(allItems.length)renderGrid();else filterSsrCards();
       });
     }
+
+    if(!ready())return;
 
     fetch(SB_URL+'/rest/v1/dw_testimonials?select=id,name,role,quote,rating,project_label,project_url,review_date,proof_type,proof_images&active=eq.true&order=sort_order.asc',{
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}

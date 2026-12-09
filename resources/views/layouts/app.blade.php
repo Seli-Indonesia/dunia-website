@@ -6,7 +6,7 @@
 @php
   $seo = config('dunia.seo');
   $ct = config('dunia.contact');
-  $desc = $desc ?? 'Jasa pembuatan website UMKM Jogja & Indonesia mulai Rp100.000: landing page, company profile berdomain, website usaha panel admin, hingga toko online Midtrans.';
+  $desc = $desc ?? 'Jasa pembuatan website UMKM Jogja & Indonesia mulai Rp100.000: landing page, Website Starter berdomain, website usaha panel admin, hingga toko online Midtrans.';
   $title = $title ?? config('dunia.brand').' - Jasa Pembuatan Website UMKM Jogja & Indonesia mulai Rp100.000';
   $offers = collect(config('dunia.packages'))->map(fn ($p) => [
     '@type' => 'Offer',
@@ -84,6 +84,7 @@
   $schema = ['@context' => 'https://schema.org', '@graph' => $graph];
   $gid = $seo['ga_id'] ?: $seo['ads_id'];
   $fullAddr = $ct['street'].', '.$ct['city'].', '.$ct['region'].' '.$ct['postal'];
+  $mapsUrl = 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($fullAddr);
   $ogImg = $seo['og_image'] ?: asset('images/og.png');
 @endphp
 <title>{{ $title }}</title>
@@ -171,13 +172,21 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div>
+      <div class="fcol fcol-brand">
         <a class="logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-icon.png') }}" alt="Logo Dunia Website" width="36" height="40"><span class="lt"><b>Dunia</b><b class="w">Website</b></span></a>
-        <p>Jasa pembuatan website UMKM dan perusahaan di Yogyakarta serta seluruh Indonesia. Mulai dari landing page sampai toko online pembayaran otomatis.</p>
+        <p class="fdesc">Jasa pembuatan website profesional untuk UMKM dan bisnis berkembang di Yogyakarta serta seluruh Indonesia. Mulai dari landing page fokus promo hingga toko online pembayaran otomatis.</p>
       </div>
-      <div>
+      <div class="fcol fcol-srv">
+        <h3>Layanan</h3>
+        <ul class="flist">
+          @foreach(config('dunia.packages') as $fp)
+          <li><a href="{{ route('layanan-paket') }}#paket-{{ $fp['slug'] }}">{{ $fp['footer_label'] }}</a></li>
+          @endforeach
+        </ul>
+      </div>
+      <div class="fcol fcol-menu">
         <h3>Menu</h3>
-        <ul>
+        <ul class="flist">
           <li><a href="{{ route('tentang') }}">Tentang Kami</a></li>
           <li><a href="{{ route('layanan-paket') }}">Layanan &amp; Paket</a></li>
           <li><a href="{{ route('portofolio') }}">Portofolio</a></li>
@@ -186,24 +195,33 @@
           <li><a href="{{ route('kontak') }}">Kontak</a></li>
         </ul>
       </div>
-      <div>
-        <h3>Hubungi kami</h3>
+      <div class="fcol fcol-contact">
+        <h3>Hubungi Kami</h3>
         <div class="fsocial" aria-label="Saluran kontak Dunia Website">
-          <a class="fsoc" href="{{ $waHi }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp Dunia Website (+62 878-1065-6600)" title="WhatsApp: +62 878-1065-6600">
+          <a class="fsoc" href="{{ $waHi }}" target="_blank" rel="noopener" data-tooltip="Chat WhatsApp" aria-label="Chat WhatsApp Dunia Website (+62 878-1065-6600)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
           </a>
-          <a class="fsoc" href="https://www.instagram.com/{{ $ct['ig'] }}" target="_blank" rel="noopener" aria-label="Instagram resmi @{{ $ct['ig'] }}" title="Instagram: {{ '@'.$ct['ig'] }}">
+          <a class="fsoc" href="https://www.instagram.com/{{ $ct['ig'] }}" target="_blank" rel="noopener" data-tooltip="{{ '@'.$ct['ig'] }}" aria-label="Instagram resmi {{ '@'.$ct['ig'] }}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg>
           </a>
-          <a class="fsoc" href="mailto:{{ $ct['email'] }}" aria-label="Kirim email ke {{ $ct['email'] }}" title="Email: {{ $ct['email'] }}">
+          <a class="fsoc" href="mailto:{{ $ct['email'] }}" data-tooltip="{{ $ct['email'] }}" aria-label="Kirim email ke {{ $ct['email'] }}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
           </a>
         </div>
-        <p class="faddr">{{ $fullAddr }}</p>
-        <p class="fhours">{{ $ct['hours'] }}</p>
+        <a class="faddr-link" href="{{ $mapsUrl }}" target="_blank" rel="noopener" aria-label="Buka alamat kantor Dunia Website di Google Maps">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span>{{ $fullAddr }}</span>
+        </a>
+        <p class="fhours">{{ $ct['hours_short'] }}</p>
       </div>
     </div>
-    <div class="copy"><span>© {{ date('Y') }} {{ config('dunia.brand') }}. Seluruh hak dilindungi.</span><span>{{ $ct['city'] }}, {{ $ct['region'] }}, Indonesia</span></div>
+    <div class="copy">
+      <span>© {{ date('Y') }} {{ config('dunia.brand') }} · Kota Yogyakarta, Indonesia</span>
+      <nav class="copy-links" aria-label="Tautan hukum">
+        <a href="{{ route('syarat-ketentuan') }}">Syarat &amp; Ketentuan</a>
+        <a href="{{ route('kebijakan-privasi') }}">Kebijakan Privasi</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
@@ -232,7 +250,7 @@
 </div>
 
 <a class="wafab" href="{{ $waHi }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp Dunia Website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
-<script src="{{ asset('js/dunia.js') }}?v={{ filemtime(public_path('js/dunia.js')) }}" defer></script>
+<script src="{{ asset('js/dunia.js') }}?v={{ filemtime(public_path('css/dunia.css')) . '-' . filemtime(public_path('js/dunia.js')) }}" defer></script>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="https://wa.me"]');if(!a)return;
 if(window.gtag)gtag('event','generate_lead',{method:'whatsapp',link_text:a.textContent.trim()});

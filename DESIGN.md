@@ -1,7 +1,7 @@
 # DESIGN.md: Dunia Website (`https://xar.biz.id`)
 
 - **Design Read:** Reading this as: B2B/UMKM web agency service showcase for Indonesian small-to-medium businesses, with a structured light architectural canvas anchored by high-contrast deep-navy commercial bands, dial `ENERGY 2 / RHYTHM 3 / MOTION 1`.
-- **Identity:** Dunia Website (Mantrijeron, Yogyakarta, Indonesia): jasa pembuatan website profesional mulai Rp100.000 (Landing, Company, Medium, Premium, Pro).
+- **Identity:** Dunia Website (Mantrijeron, Yogyakarta, Indonesia): jasa pembuatan website profesional mulai Rp100.000 (Landing, Starter, Medium, Premium, Pro).
 - **Color Palette (WCAG AA Checked):**
   - Core Light Ground & Surface: `--bg: #F4F8FF`, `--white: #FFFFFF`, `--line: #DCE6F8`
   - Core Dark Contrast Surface: `--n9: #050C2B`, `--n7: #0B1B5E`, `--n6: #0D357A`, `--dark-end: #0B3A5E`
@@ -12,12 +12,12 @@
 - **Typography:**
   - `Plus Jakarta Sans` (`--head` & `--body`) for crisp Indonesian legibility, numeric `tabular-nums` alignment for Rupiah (`Rp`) pricing, and balanced heading hierarchy (`h1` -> `h2` -> `h3`) without level skips.
 - **Spacing & Container Architecture (8px scale):**
-  - Core scale: `8px`, `16px`, `24px`, `32px`, `48px`, `64px`, `80px`, `96px`.
-  - Equal-height card grids (`display: flex; flex-direction: column; height: 100%`), unified `16/10` browser-frame containers (`object-fit: cover; object-position: top center`) for all site previews.
+  - Core scale: `max-width: 1280px` (`32px` desktop / `24px` tablet / `16px` mobile), section spacing `py-12 md:py-16` (`48px` mobile / `64px` desktop, compact `48px` waves).
+  - Equal-height card grids (`display: flex; flex-direction: column; height: 100%`), unified `16/10` browser-frame containers (`object-fit: cover; object-position: top center`) matched 1:1 with `1200x750` WebP screenshots so headers, logos, and hero edges never clip.
 - **Liveliness Dials & Levers:**
-  - `ENERGY 2`: Strong hero hierarchy, clean dual-panel interactive tab showcase, and high-contrast navy pricing band.
-  - `RHYTHM 3`: Distinct section compositions: Hero + Stats Strip -> 5-Tab Service Showcase -> Horizontal Scroll-Snap 5-Package Carousel + Payment Gateway Band -> Tech Marquee -> 5-Step Connected Horizontal Flow -> Portfolio Preview Carousel -> Verified Testimonials + Lightbox -> 2-Col Chevron FAQ -> GEO Fact Block.
-  - `MOTION 1`: Fast `ease-out` (<300ms) press/hover states, scroll-snap track navigation, modal dialog transitions, and `prefers-reduced-motion` support.
+  - `ENERGY 2`: Strong hero hierarchy, dual-panel interactive tab showcase with explicit tier-differentiator header, and high-contrast navy pricing band.
+  - `RHYTHM 3`: Distinct section compositions: Hero + Stats Strip -> 5-Tab Service Showcase -> Horizontal Scroll-Snap 5-Package Carousel + Payment Gateway Band -> Tech Marquee -> 5-Step Aligned Horizontal Flow (`/`) / 2x4 7-Step Grid (`/cara-order`) -> Portfolio Preview Carousel -> Horizontal Scroll-Snap Testimonials + Lightbox -> 2-Col Chevron FAQ -> GEO Fact Block -> Compact 4-Column Footer (`4 / 3 / 2 / 3`).
+  - `MOTION 1`: Instant above-the-fold first paint (zero `opacity: 0` delay in `.phero`/`.pull`), fast `ease-out` (<300ms) hover/focus transitions, scroll-snap track navigation, modal dialog transitions, and `prefers-reduced-motion` support.
 - **Radius & Elevation Hierarchy:**
-  - Cards & Containers: `24px` (`--r`), interactive controls/badges `8px-14px`, pill `999px` scoped to primary navigation pills, filter chips, and primary action CTAs.
+  - Cards & Containers: `20px-24px`, interactive controls/badges `8px-14px`, pill `999px` scoped to primary action CTAs and carousel/FAQ chips.
   - Elevation: flat `1px solid var(--line)` cards by default, lift shadow reserved for the hero stat strip, active showcase panel, highlighted package carousel card, and Live Preview modal.

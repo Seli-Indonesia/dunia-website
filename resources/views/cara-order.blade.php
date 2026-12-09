@@ -1,53 +1,68 @@
 @extends('layouts.app', [
-  'title' => 'Cara Order Pembuatan Website UMKM dalam 5 Langkah - Dunia Website',
-  'desc'  => 'Alur 5 langkah mudah memesan website di Dunia Website Jogja: konsultasi, pengumpulan materi, pratinjau desain, uji coba perangkat, hingga website tayang bergaransi.',
+  'title' => 'Cara Order Website dalam 7 Langkah Lengkap & Transparan - Dunia Website',
+  'desc'  => 'Panduan lengkap cara order website di Dunia Website Yogyakarta dalam 7 langkah: konsultasi, pembayaran DP, pengumpulan materi, pratinjau, uji coba, pelunasan, hingga garansi.',
+  'hideCta' => true,
   'breadcrumbs' => [
     ['name' => 'Beranda', 'url' => url('/')],
     ['name' => 'Cara Order', 'url' => url('/cara-order')],
   ],
 ])
+@php($waHi = 'https://wa.me/'.config('dunia.wa').'?text='.rawurlencode('Halo Dunia Website, saya ingin memesan pembuatan website untuk usaha saya.'))
 @section('content')
 <div class="phero">
   <div class="wrap">
-    <div class="crumb rv"><a href="{{ route('home') }}">Beranda</a><span>/</span>Cara Order</div>
-    <h1 class="rv">Cara Order <span class="gt">Website dalam 5 Langkah</span></h1>
-    <p class="lead rv">Panduan sederhana bagi pemilik usaha: tahu persis apa yang perlu dikirim dan hasil apa yang diterima di setiap tahap.</p>
+    <div class="crumb"><a href="{{ route('home') }}">Beranda</a><span>/</span>Cara Order</div>
+    <h1>Cara Order <span class="gt">Website dalam 7 Langkah</span></h1>
+    <p class="lead">Proses pemesanan website yang mudah, transparan, dan terarah. Kami membantu bisnis Anda memiliki website profesional mulai dari konsultasi hingga website siap digunakan untuk mengembangkan usaha.</p>
   </div>
   <div class="wave"></div>
 </div>
 
 <section class="pull" id="cara-order">
   <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Alur Pengerjaan</span><h2>Dari konsultasi hingga siap jualan</h2></div>
-    @include('partials.steps')
-  </div>
-</section>
+    <div class="head"><span class="eyebrow">Alur Pemesanan Resmi</span><h2>Rincian 7 Tahap Pengerjaan &amp; Serah Terima</h2></div>
+    <div class="order7-grid">
+      @foreach(config('dunia.order_steps_7') as $step)
+      <article class="o7-card">
+        <div class="o7-top">
+          <span class="o7-num" aria-hidden="true">{{ $step['num'] }}</span>
+          <div class="o7-title-wrap">
+            <h3>{{ $step['title'] }}</h3>
+          </div>
+        </div>
+        <p class="o7-desc">{{ $step['desc'] }}</p>
+        <div class="o7-io">
+          <div class="o7-box o7-from">
+            <span class="o7-lbl">Dari Anda</span>
+            <ul>
+              @foreach($step['from'] as $fItem)
+              <li>{{ $fItem }}</li>
+              @endforeach
+            </ul>
+          </div>
+          <div class="o7-box o7-get">
+            <span class="o7-lbl">Yang Anda Dapat</span>
+            <ul>
+              @foreach($step['deliver'] as $dItem)
+              <li>{{ $dItem }}</li>
+              @endforeach
+            </ul>
+          </div>
+        </div>
+      </article>
+      @endforeach
 
-<section class="alt" id="siapkan">
-  <div class="wrap two-c">
-    <div class="rv">
-      <span class="eyebrow">Sebelum mulai</span>
-      <h2>Materi yang perlu <span class="gt">Anda siapkan</span></h2>
-      <p class="lead">Tidak harus menunggu lengkap semua. Materi yang belum ada bisa kami bantu susun bersama saat konsultasi.</p>
-      <a class="btn" href="{{ route('layanan-paket') }}">Bandingkan 5 paket</a>
-    </div>
-    <div class="faq rv">
-      <details class="faq-item" open>
-        <summary><span class="faq-q">Nama usaha dan logo (bila sudah ada)</span><span class="faq-ind"><span class="faq-lbl-open">Lihat jawaban</span><span class="faq-lbl-close">Tutup</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-        <p>Jika belum memiliki logo atau warna khusus brand, cukup ceritakan konsep usaha Anda agar kami buatkan penyesuaian tampilan yang serasi.</p>
-      </details>
-      <details class="faq-item" open>
-        <summary><span class="faq-q">Foto produk, tempat usaha, dan daftar layanan</span><span class="faq-ind"><span class="faq-lbl-open">Lihat jawaban</span><span class="faq-lbl-close">Tutup</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-        <p>Kirim foto asli usaha Anda lewat WhatsApp beserta daftar jasa atau produk serta harganya. Teks deskripsi dapat kami bantu rapikan agar ramah dibaca pembeli dan Google.</p>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-q">Nomor WhatsApp admin, lokasi &amp; media sosial</span><span class="faq-ind"><span class="faq-lbl-open">Lihat jawaban</span><span class="faq-lbl-close">Tutup</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-        <p>Kontak ini dipasang pada tombol WhatsApp langsung, footer, dan peta lokasi usaha agar calon pembeli mudah menghubungi atau mengunjungi toko Anda.</p>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-q">Satu contoh website referensi yang Anda sukai</span><span class="faq-ind"><span class="faq-lbl-open">Lihat jawaban</span><span class="faq-lbl-close">Tutup</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-        <p>Anda bisa memilih referensi langsung dari halaman <a href="{{ route('portofolio') }}">Portofolio</a> agar tim kami cepat memahami selera tata letak yang Anda inginkan.</p>
-      </details>
+      <article class="o7-card o7-cta">
+        <div class="o7-cta-inner">
+          <span class="o7-cta-tag">Langkah ke-8 · Mulai Proyek</span>
+          <h3>Siap Memiliki Website Profesional?</h3>
+          <p>Wujudkan website impian bisnis Anda bersama kami. Konsultasikan kebutuhan website sekarang dan dapatkan rekomendasi paket yang sesuai dengan usaha Anda.</p>
+        </div>
+        <div class="o7-cta-act">
+          <a class="btn light o7-cta-btn" href="{{ $waHi }}" target="_blank" rel="noopener">Pesan Website Sekarang melalui WhatsApp</a>
+          <a class="btn ghost o7-cta-sec" href="{{ route('layanan-paket') }}">Bandingkan 5 Paket Website</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>

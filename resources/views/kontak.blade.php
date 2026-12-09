@@ -11,16 +11,16 @@
 @section('content')
 <div class="phero">
   <div class="wrap">
-    <div class="crumb rv"><a href="{{ route('home') }}">Beranda</a><span>/</span>Kontak</div>
-    <h1 class="rv">Konsultasi Website <span class="gt">Gratis</span></h1>
-    <p class="lead rv">Isi formulir singkat atau hubungi kami langsung. Jam layanan: {{ $ct['hours'] }}.</p>
+    <div class="crumb"><a href="{{ route('home') }}">Beranda</a><span>/</span>Kontak</div>
+    <h1>Konsultasi Website <span class="gt">Gratis</span></h1>
+    <p class="lead">Isi formulir singkat atau hubungi kami langsung. Jam layanan: {{ $ct['hours'] }}.</p>
   </div>
   <div class="wave"></div>
 </div>
 
 <section class="pull cpage">
   <div class="wrap">
-    <div class="cwrap rv">
+    <div class="cwrap">
       <aside class="cinfo">
         <h2>Informasi kontak</h2>
         <p>Pilih jalur komunikasi yang paling nyaman untuk usaha Anda.</p>
