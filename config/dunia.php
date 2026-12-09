@@ -855,8 +855,8 @@ return [
         'city'    => 'Kota Yogyakarta',
         'region'  => 'Daerah Istimewa Yogyakarta',
         'postal'  => '55143',
-        'hours'   => 'Senin - Sabtu, 09.00 - 20.00 WIB (konsultasi & support WhatsApp)',
-        'hours_short' => 'Senin - Sabtu, 09.00 - 20.00 WIB',
+        'hours'   => 'Senin - Jumat, 08.00 - 16.00 WIB (konsultasi & support WhatsApp)',
+        'hours_short' => 'Senin - Jumat, 08.00 - 16.00 WIB',
     ],
 
     'seo' => [

@@ -42,11 +42,12 @@
       'postalCode' => $ct['postal'],
       'addressCountry' => 'ID',
     ],
+    'openingHours' => 'Mo-Fr 08:00-16:00',
     'openingHoursSpecification' => [[
       '@type' => 'OpeningHoursSpecification',
-      'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      'opens' => '09:00',
-      'closes' => '20:00',
+      'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      'opens' => '08:00',
+      'closes' => '16:00',
     ]],
     'hasOfferCatalog' => [
       '@type' => 'OfferCatalog',
@@ -157,16 +158,6 @@
 
 <footer>
   <div class="wrap">
-    <div class="fcta-row">
-      <h2 class="fcta-title">Punya rencana buat website usaha? <span>Mari wujudkan.</span></h2>
-      <a class="fcta-btn" href="{{ $waHi }}" target="_blank" rel="noopener">
-        <span>Chat via WhatsApp</span>
-        <span class="fcta-arr" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </span>
-      </a>
-    </div>
-
     <div class="fgrid">
       <div class="fcol fcol-brand">
         <a class="logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-icon.png') }}" alt="Logo Dunia Website" width="36" height="40"><span class="lt"><b>Dunia</b><b class="w">Website</b></span></a>
@@ -210,10 +201,6 @@
         </a>
         <p class="fhours">{{ $ct['hours_short'] }}</p>
       </div>
-    </div>
-
-    <div class="fmark-wrap" aria-hidden="true">
-      <div class="fmark-text">DUNIA WEBSITE</div>
     </div>
   </div>
 

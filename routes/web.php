@@ -133,6 +133,10 @@ Route::get('/pricing.md', function () {
     }
     $out[] = '## Add-on Payment Gateway';
     $out[] = config('dunia.payment_gateways.note');
+    $out[] = '';
+    $out[] = '## Konsultasi & Jam Kerja';
+    $out[] = '- Jam Operasional: '.config('dunia.contact.hours');
+    $out[] = '- WhatsApp: +'.config('dunia.wa');
 
     return response(implode("\n", $out)."\n", 200, ['Content-Type' => 'text/markdown; charset=UTF-8']);
 });
