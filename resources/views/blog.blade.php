@@ -39,8 +39,8 @@
             <img
               src="{{ asset($b['img']) }}"
               alt="{{ $b['alt'] }}"
-              width="800"
-              height="500"
+              width="1200"
+              height="750"
               loading="{{ $i < 3 ? 'eager' : 'lazy' }}"
               @if($i < 3) fetchpriority="high" @endif
               decoding="async"

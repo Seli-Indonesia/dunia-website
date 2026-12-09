@@ -81,6 +81,13 @@
   if (!empty($articleSchema) && is_array($articleSchema)) {
     $graph[] = $articleSchema;
   }
+  if (!empty($extraSchemas) && is_array($extraSchemas)) {
+    foreach ($extraSchemas as $ex) {
+      if (is_array($ex) && !empty($ex)) {
+        $graph[] = $ex;
+      }
+    }
+  }
 
   $schema = ['@context' => 'https://schema.org', '@graph' => $graph];
   $gid = $seo['ga_id'] ?: $seo['ads_id'];

@@ -946,4 +946,35 @@
       }
     });
   }
+
+  /* Article Table of Contents: mobile collapse + active heading indicator */
+  var tocNav=document.querySelector('[data-toc]');
+  if(tocNav){
+    var tocBtn=tocNav.querySelector('[data-toc-toggle]');
+    var tocLbl=tocBtn?tocBtn.querySelector('span'):null;
+    if(tocBtn){
+      if(window.innerWidth<=980){
+        tocNav.classList.add('is-collapsed');
+        tocBtn.setAttribute('aria-expanded','false');
+        if(tocLbl)tocLbl.textContent='Lihat';
+      }
+      tocBtn.addEventListener('click',function(){
+        var collapsed=tocNav.classList.toggle('is-collapsed');
+        tocBtn.setAttribute('aria-expanded',collapsed?'false':'true');
+        if(tocLbl)tocLbl.textContent=collapsed?'Lihat':'Tutup';
+      });
+    }
+    var tocLinks=[].slice.call(tocNav.querySelectorAll('[data-toc-link]'));
+    var targets=tocLinks.map(function(a){return document.getElementById(a.dataset.tocLink);}).filter(Boolean);
+    function setActiveToc(id){
+      tocLinks.forEach(function(a){a.classList.toggle('is-active',a.dataset.tocLink===id);});
+    }
+    if(targets.length){setActiveToc(targets[0].id);}
+    if('IntersectionObserver' in window&&targets.length){
+      var tocIo=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){setActiveToc(e.target.id);}});
+      },{rootMargin:'-96px 0px -65% 0px',threshold:0});
+      targets.forEach(function(el){tocIo.observe(el);});
+    }
+  }
 })();
