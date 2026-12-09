@@ -221,7 +221,7 @@ return [
             'deliver' => 'Web teruji lintas perangkat',
         ],
         [
-            'title'   => 'Online, Panduan & Support',
+            'title'   => 'Online & Support',
             'desc'    => 'Website tayang di domain Anda, disertai panduan singkat cara pakai dan garansi support.',
             'from'    => 'Pelunasan & data domain',
             'deliver' => 'Domain aktif, akses & garansi bug',

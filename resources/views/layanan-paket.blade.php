@@ -44,7 +44,7 @@
 <section id="faq" class="alt">
   @include('partials.faq', [
     'prefix' => 'pkg',
-    'eyebrow' => 'FAQ Paket &amp; Biaya',
+    'eyebrow' => 'FAQ Paket & Biaya',
     'title' => 'Pertanyaan seputar <span class="gt">paket, domain &amp; bayar</span>',
     'lead' => 'Semua detail mengenai lama pengerjaan, kepemilikan domain atas nama klien, panel admin, hingga payment gateway otomatis.',
   ])

@@ -36,7 +36,7 @@
             <span><small>Email</small><b>{{ $ct['email'] }}</b></span></a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&query={{ rawurlencode($full) }}" target="_blank" rel="noopener">
             <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i>
-            <span><small>Alamat &amp; Jam Layanan</small><b>{{ $full }}</b></span></a></li>
+            <span><small>Alamat &amp; Jam Layanan</small><b>{{ $full }}</b><em class="clist-sub">{{ $ct['hours_short'] }}</em></span></a></li>
         </ul>
       </aside>
 

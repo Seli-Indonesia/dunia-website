@@ -248,13 +248,6 @@
   </div>
 </div>
 
-<button type="button" class="dw-totop" id="dw-totop" aria-label="Kembali ke atas halaman">
-  <svg class="dw-totop-svg" viewBox="0 0 54 54" width="54" height="54" aria-hidden="true">
-    <circle class="dw-totop-track" cx="27" cy="27" r="24"/>
-    <circle class="dw-totop-ring" id="dw-totop-ring" cx="27" cy="27" r="24"/>
-  </svg>
-  <svg class="dw-totop-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
 <a class="wafab" href="{{ $waHi }}" target="_blank" rel="noopener" aria-label="Chat WhatsApp Dunia Website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
 <script src="{{ asset('js/dunia.js') }}?v={{ filemtime(public_path('css/dunia.css')) . '-' . filemtime(public_path('js/dunia.js')) }}" defer></script>
 <script>

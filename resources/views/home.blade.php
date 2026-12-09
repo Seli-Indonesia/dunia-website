@@ -52,10 +52,10 @@
 <div class="stats">
   <div class="wrap">
     <div class="box">
-      <div class="stat"><b data-count="5">5</b><span>Paket layanan jelas</span></div>
-      <div class="stat"><b data-count="100" data-prefix="Rp" data-suffix="rb">Rp100rb</b><span>Harga mulai</span></div>
-      <div class="stat"><b data-count="7">7</b><span>Tahap order transparan</span></div>
-      <div class="stat"><b data-count="{{ $allPorts->count() }}">{{ $allPorts->count() }}</b><span>Proyek klien aktif</span></div>
+      <div class="stat"><b>5</b><span>Paket layanan jelas</span></div>
+      <div class="stat"><b>Rp100.000</b><span>Harga mulai</span></div>
+      <div class="stat"><b>7</b><span>Tahap order transparan</span></div>
+      <div class="stat"><b>{{ $allPorts->count() }}</b><span>Proyek klien aktif</span></div>
     </div>
   </div>
 </div>
@@ -187,7 +187,11 @@
         @endforeach
       </div>
 
-      <div class="rv-dots" data-rv-dots role="group" aria-label="Indikator ulasan klien"></div>
+      <div class="rv-progress" aria-hidden="true">
+        <div class="rv-progress-track">
+          <span class="rv-progress-fill" data-rv-progress></span>
+        </div>
+      </div>
     </div>
 
     <div class="rempty" data-rv-empty hidden>
