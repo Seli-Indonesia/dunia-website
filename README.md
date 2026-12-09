@@ -107,11 +107,11 @@ flowchart LR
 
 ## Paket Layanan & Harga
 
-| Paket | Harga | Lingkup & Estimasi | Operasional & Support |
+| Paket | Harga | Layanan Utama & Estimasi | Serah Terima & Support |
 |---|---|---|---|
-| **Landing** | **Rp 100.000** | 1 halaman fokus promo · 1–2 hari kerja | 1x revisi minor · domain/hosting opsional · garansi bug 7 hari |
-| **Starter** | **Rp 500.000** | 1 halaman profil bisnis · 2-3 hari kerja | 2x revisi · gratis domain (`.com`/`.id`/`.my.id`) & hosting thn 1 · garansi 14 hari |
-| **Medium** *(Paling Dipilih)* | **Rp 1.500.000** | Hingga 5 halaman bebas · 4–6 hari kerja | 3x revisi · domain, hosting, SSL thn 1 · panel admin + panduan · garansi & support 30 hari |
+| **Landing** | **Rp 100.000** | Setup web promo fokus konversi siap pakai · 1–2 hari kerja | 1x revisi minor · domain/hosting opsional · link siap pakai + WA · garansi bug 7 hari |
+| **Starter** | **Rp 500.000** | Web profil bisnis resmi + aktivasi domain · 2-3 hari kerja | 2x revisi · gratis domain (`.com`/`.id`/`.my.id`) & hosting thn 1 · garansi 14 hari |
+| **Medium** *(★ Paling Dipilih)* | **Rp 1.500.000** | Web bisnis dinamis + instalasi Panel Admin CMS · 4–6 hari kerja | 3x revisi · domain, hosting, SSL thn 1 · akses admin + panduan · garansi & support 30 hari |
 | **Premium** | **Rp 3.500.000** | Medium + Katalog & Keranjang · 7–10 hari kerja | 3x revisi · manajemen produk & pesanan · training admin + garansi 30 hari |
 | **Pro** | **Rp 5.000.000** | Premium + Payment Gateway, ongkir & Live Chat · 10–14 hari kerja | 4x revisi · Midtrans/Xendit/Duitku/Tripay · training operasional + support prioritas 60 hari |
 
