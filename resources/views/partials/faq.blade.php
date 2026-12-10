@@ -29,18 +29,18 @@
     @foreach(config('dunia.faq') as $idx => $f)
     @php($qid = 'faq-q-'.($prefix ?? 'main').'-'.$idx)
     @php($aid = 'faq-a-'.($prefix ?? 'main').'-'.$idx)
-    <article class="dw-faq-item {{ $idx === 0 ? 'is-open' : '' }}">
+    <article class="dw-faq-item">
       <h3 class="dw-faq-heading">
         <button
           type="button"
           id="{{ $qid }}"
           class="dw-faq-btn"
-          aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}"
+          aria-expanded="false"
           aria-controls="{{ $aid }}"
         >
           <span class="dw-faq-q">{{ $f['q'] }}</span>
           <span class="dw-faq-plus" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </span>
         </button>
       </h3>

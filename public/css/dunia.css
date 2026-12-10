@@ -407,7 +407,7 @@ section{position:relative;padding:64px 0}
   transition:transform 300ms var(--ease-out),background 260ms var(--ease-out),color 260ms var(--ease-out);
 }
 .dw-faq-btn:hover .dw-faq-plus{background:var(--blue);color:#fff}
-.dw-faq-item.is-open .dw-faq-plus{background:var(--n7);color:var(--mint);transform:rotate(45deg)}
+.dw-faq-item.is-open .dw-faq-plus{background:var(--n7);color:var(--mint);transform:rotate(180deg)}
 .dw-faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows 340ms var(--ease-out)}
 .dw-faq-item.is-open .dw-faq-panel{grid-template-rows:1fr}
 .dw-faq-inner{overflow:hidden}
