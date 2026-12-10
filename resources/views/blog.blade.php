@@ -23,10 +23,9 @@
     <h2 class="sr-only">Daftar artikel berdasarkan kategori</h2>
     <div class="pfwrap">
       <div class="tfilter" data-bfilter role="group" aria-label="Filter kategori artikel blog">
-        <button type="button" class="on" data-bcat="all" aria-pressed="true">Semua <em>{{ count($posts) }}</em></button>
+        <button type="button" class="on" data-bcat="all" aria-pressed="true">Semua</button>
         @foreach($bCats as $bc)
-        @php($cnt = collect($posts)->where('cat', $bc)->count())
-        <button type="button" data-bcat="{{ $bc }}" aria-pressed="false">{{ $bc }} <em>{{ $cnt }}</em></button>
+        <button type="button" data-bcat="{{ $bc }}" aria-pressed="false">{{ $bc }}</button>
         @endforeach
       </div>
     </div>

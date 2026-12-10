@@ -246,7 +246,7 @@ return [
         'lead'         => 'Salah satu hambatan terbesar pemilik toko online yang berjualan secara mandiri adalah kebocoran pesanan di jam sibuk atau tengah malam. Calon pembeli sudah memilih produk, tetapi membatalkan niat membeli karena harus menunggu balasan nomor rekening admin atau takut salah mengetik angka unik transfer. Pada skala puluhan pesanan per minggu saja, memeriksa mutasi m-banking satu per satu sudah sangat menyita waktu dan rentan tertukar antara dua transaksi bernilai sama. Payment gateway hadir untuk mengotomatisasi tahap pembayaran tersebut dari awal hingga status pesanan berubah menjadi lunas dalam hitungan detik.',
         'sections'     => [
             [
-                'h'    => 'Bagaimana Cara Kerja Payment Gateway di Website Toko Online?',
+                'h'    => 'Bagaimana Mekanisme Payment Gateway di Website Toko Online?',
                 'p'    => 'Secara sederhana, payment gateway bertindak sebagai kasir digital resmi yang menjembatani website toko Anda dengan berbagai bank serta penyedia dompet digital. Ketika pembeli menekan tombol bayar di halaman checkout, sistem menerbitkan tagihan unik berupa kode QRIS atau nomor Virtual Account khusus untuk transaksi tersebut.',
                 'p2'   => 'Begitu pembeli menyelesaikan pembayaran di aplikasi bank atau e-wallet, server penyedia gateway mengirimkan sinyal callback terenkripsi ke website Anda. Website secara otomatis menandai pesanan sebagai lunas, mengurangi stok barang bila diatur, dan memberi notifikasi siap kemas kepada admin.',
                 'sub'  => [
@@ -437,7 +437,7 @@ return [
         'img'          => 'images/blog/cara-optimasi-website-umkm-agar-mudah-ditemukan-di-google-dan-ai-search-geo.webp',
         'photo_credit' => 'Foto dokumentasi stok bebas royalti Pexels',
         'alt'          => 'Laptop menampilkan grafik analitik performa pencarian Google dan metrik kunjungan website UMKM',
-        'text'         => 'Pahami cara kerja Generative Engine Optimization (GEO) agar profil usaha, kisaran harga, dan layanan bisnis Anda dikutip langsung oleh Google AI Overviews dan asisten AI.',
+        'text'         => 'Pahami mekanisme Generative Engine Optimization (GEO) agar profil usaha, kisaran harga, dan layanan bisnis Anda dikutip langsung oleh Google AI Overviews dan asisten AI.',
         'takeaways'    => [
             'GEO (Generative Engine Optimization) melengkapi SEO tradisional agar fakta bisnis Anda tidak hanya terindeks di Google, tetapi juga dikutip akurat oleh AI Search seperti ChatGPT, Perplexity, dan Google AI Overviews.',
             'Sistem AI menghindari teks promosi kabur seperti "harga terjangkau" dan lebih memilih angka faktual, durasi jelas, lokasi tepat, serta batas garansi terbuka.',
@@ -491,7 +491,7 @@ return [
             ],
             [
                 'h'    => 'Menggunakan Artikel Blog Long-Form dan Mini FAQ sebagai Sumber Kutipan',
-                'p'    => 'Mesin AI jarang mengutip halaman penjualan semata. Mereka sangat menyukai artikel panduan mendalam (800 kata ke atas) yang mengulas masalah spesifik calon konsumen, dilengkapi tabel perbandingan dan blok FAQ singkat di bagian penutup. Ketika seorang calon pemilik usaha menanyakan perbedaan Midtrans vs Xendit atau cara kerja toko online otomatis, artikel edukasi di website Andalah yang berpeluang dirujuk sebagai sumber utama.',
+                'p'    => 'Mesin AI jarang mengutip halaman penjualan semata. Mereka sangat menyukai artikel panduan mendalam (800 kata ke atas) yang mengulas masalah spesifik calon konsumen, dilengkapi tabel perbandingan dan blok FAQ singkat di bagian penutup. Ketika seorang calon pemilik usaha menanyakan perbedaan Midtrans vs Xendit atau mekanisme toko online otomatis, artikel edukasi di website Andalah yang berpeluang dirujuk sebagai sumber utama.',
                 'case' => [
                     'title' => 'Penerapan Blok Ringkasan Inti dan Mini FAQ',
                     'body'  => 'Itulah alasan setiap artikel di blog Dunia Website kini dibuka dengan kotak Ringkasan Inti (Key Takeaways) dan ditutup blok Mini FAQ ber-schema FAQPage, supaya pembaca manusia maupun perayap pencarian AI memperoleh sari pati jawaban dalam hitungan detik.',

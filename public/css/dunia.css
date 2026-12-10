@@ -248,37 +248,33 @@ section{position:relative;padding:64px 0}
 .pkg-trust li{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#EEF4FF;line-height:1.4}
 .pkg-trust svg{flex:none;color:var(--mint)}
 
-/* payment gateway block */
+/* payment gateway logo tiles (2 crisp sub-rows) */
 .pg-box{margin-top:24px;background:rgba(5,12,43,.58);border:1px solid rgba(124,243,222,.28);border-radius:var(--r);padding:26px}
-.pg-head{display:grid;gap:6px;margin-bottom:18px}
+.pg-head{display:grid;gap:6px;margin-bottom:20px}
 .pg-eyebrow{display:inline-block;width:max-content;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mint)}
 .pg-head h3{font-size:clamp(22px,2.5vw,26px);color:#fff}
 .pg-head p{color:#D4E0FA;font-size:15px;max-width:74ch}
-.pg-groups{display:grid;grid-template-columns:1fr 1.25fr;gap:20px}
-.pg-group h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#CBD8F6;margin-bottom:10px}
-.pg-badges{display:flex;flex-wrap:wrap;gap:8px}
-.pg-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:13.5px;font-weight:700}
-.pg-pill-soft{background:rgba(124,243,222,.12);border-color:rgba(124,243,222,.34);color:#E6FFF9}
+.pg-groups{display:grid;gap:18px}
+.pg-group h4{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#CBD8F6;margin-bottom:10px}
+.pg-tiles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pg-tile{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 13px;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(2,6,23,.22);transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out)}
+.pg-tile:hover{transform:translateY(-2px);box-shadow:0 10px 20px -4px rgba(2,6,23,.38)}
+.pg-tile img{max-height:22px;height:22px;width:auto;max-width:100%;object-fit:contain;display:block}
 
-/* 5-step horizontal connected flow on Home (aligned bottom blocks) */
-.hflow-wrap{position:relative;margin-top:4px}
-.hflow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative;align-items:stretch}
-.hflow::before{content:"";position:absolute;left:8%;right:8%;top:23px;height:3px;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:3px;z-index:0}
-.hf-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;height:100%}
-.hf-node{width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:19px;box-shadow:0 0 0 6px var(--bg);flex:none}
-.hf-card{width:100%;flex:1;height:100%;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out)}
-.hf-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -26px rgba(11,27,94,.42)}
-.hf-body{flex:1;display:flex;flex-direction:column}
-.hf-card h3{font-size:17px;color:var(--n7);margin-bottom:8px;min-height:44px;display:flex;align-items:flex-start}
-.hf-card p{font-size:13.5px;color:var(--mut);line-height:1.55}
-.hf-io{margin-top:auto;display:grid;grid-template-rows:1fr 1fr;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
-.hf-tag{border-radius:10px;padding:8px 10px;display:grid;gap:2px;min-height:76px;align-content:center}
-.hf-tag small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-.hf-tag span{font-size:12.5px;font-weight:600;line-height:1.35}
-.hf-from{background:#EAF2FF;color:var(--n7)}
-.hf-from small{color:var(--blue)}
-.hf-get{background:#ECFDF5;color:#065F46}
-.hf-get small{color:#0E7A3E}
+/* 7-step Cara Order summary 4x2 grid on Home (8 full slots) */
+.co7-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch;margin-top:4px}
+.co7-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:10px;height:100%;transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out),border-color 180ms var(--ease-out)}
+.co7-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -26px rgba(11,27,94,.42);border-color:#93B8F8}
+.co7-num{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;font-family:var(--head);font-weight:800;font-size:16px;display:grid;place-items:center;flex:none}
+.co7-card h3{font-size:16.5px;color:var(--n7);line-height:1.3;margin:0}
+.co7-card p{font-size:13.5px;color:var(--mut);line-height:1.58;margin:0;max-width:none}
+.co7-cta{background:linear-gradient(145deg,#0B1B5E 0%,#12318F 58%,var(--dark-end) 100%);border-color:rgba(124,243,222,.38);color:#fff}
+.co7-cta:hover{border-color:var(--mint)}
+.co7-cta-tag{display:inline-flex;width:max-content;padding:4px 11px;border-radius:8px;background:rgba(124,243,222,.16);border:1px solid rgba(124,243,222,.36);color:var(--mint);font-size:11.5px;font-weight:700}
+.co7-cta h3{color:#fff}
+.co7-cta p{color:#D4E0FA}
+.co7-cta-btn{width:100%;margin-top:auto;background:#0E7A3E;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 12px 24px -10px rgba(0,0,0,.45)}
+.co7-cta-btn:hover{background:#108C47}
 
 /* /cara-order 7-step Grid 2x4 */
 .order7-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
@@ -692,10 +688,7 @@ footer>.wrap{position:relative;z-index:1}
   .pkg{flex:0 0 calc((100% - 20px) / 2.15)}
   .rtrack .qcard{flex:0 0 calc((100% - 20px) / 2)}
   .port,.posts,.ops-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hflow{grid-template-columns:1fr;gap:14px}
-  .hflow::before{left:23px;right:auto;top:24px;bottom:24px;width:3px;height:auto}
-  .hf-step{display:grid;grid-template-columns:48px 1fr;align-items:start;gap:16px}
+  .steps,.co7-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
   .fcol-brand,.fcol-srv,.fcol-menu,.fcol-contact{grid-column:span 1}
 }
@@ -748,6 +741,7 @@ footer>.wrap{position:relative;z-index:1}
   .copy-links{padding-right:0}
 }
 @media(max-width:560px){
+  .co7-grid{grid-template-columns:1fr}
   .o7-io{grid-template-columns:1fr}
   .pl-act .btn{width:100%}
 }

@@ -1,6 +1,6 @@
 @extends('layouts.app', [
   'title' => 'Portofolio Website UMKM & Bisnis Indonesia - Dunia Website',
-  'desc'  => 'Jelajahi 42 proyek website klien Dunia Website di kategori Kuliner, Klinik, Fitness, Konstruksi, SaaS, dan Company Profile dari Paket Landing hingga Pro.',
+  'desc'  => 'Jelajahi '.count(config('dunia.portfolio')).' proyek website klien Dunia Website di kategori Kuliner, Klinik, Fitness, Konstruksi, SaaS, dan Company Profile dari Paket Landing hingga Pro.',
   'breadcrumbs' => [
     ['name' => 'Beranda', 'url' => url('/')],
     ['name' => 'Portofolio', 'url' => url('/portofolio')],
@@ -25,10 +25,9 @@
     <h2 class="sr-only">Filter proyek berdasarkan kategori bisnis dan kelas paket</h2>
     <div class="pcontrols">
       <div class="tfilter" data-pbiz role="group" aria-label="Filter kategori bisnis">
-        <button type="button" class="on" data-bcat="all" aria-pressed="true">Semua <em>{{ $all->count() }}</em></button>
+        <button type="button" class="on" data-bcat="all" aria-pressed="true">Semua</button>
         @foreach($bizCats as $bSlug => $bLabel)
-        @php($cnt = $all->where('bcat', $bSlug)->count())
-        <button type="button" data-bcat="{{ $bSlug }}" aria-pressed="false">{{ $bLabel }} <em>{{ $cnt }}</em></button>
+        <button type="button" data-bcat="{{ $bSlug }}" aria-pressed="false">{{ $bLabel }}</button>
         @endforeach
       </div>
 

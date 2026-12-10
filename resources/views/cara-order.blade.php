@@ -54,7 +54,7 @@
 
       <article class="o7-card o7-cta">
         <div class="o7-cta-inner">
-          <span class="o7-cta-tag">Mulai Proyek</span>
+          <span class="o7-cta-tag">Siap Mulai?</span>
           <h3>Siap Memiliki Website Profesional?</h3>
           <p>Wujudkan website impian bisnis Anda bersama kami. Konsultasikan kebutuhan website sekarang dan dapatkan rekomendasi paket yang sesuai dengan usaha Anda.</p>
         </div>

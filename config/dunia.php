@@ -1,6 +1,6 @@
 <?php
 
-// Semua data paket, layanan, portofolio, alur kerja (5 & 7 langkah), 15 blog, FAQ & kontak Dunia Website.
+// Semua data paket, layanan, portofolio, alur Cara Order 7 langkah, 15 blog, FAQ & kontak Dunia Website.
 return [
     'brand' => 'Dunia Website',
     'wa'    => '6287810656600', // +62 878-1065-6600
@@ -34,11 +34,11 @@ return [
                 'Struktur siap dipakai untuk iklan atau link bio',
             ],
             'preview'        => [
-                'title' => 'JogjaVista — Paket Landing',
+                'title' => 'JogjaVista - Paket Landing',
                 'cat'   => 'Wisata & Travel',
                 'url'   => 'https://paket-1-landing.vercel.app/',
                 'img'   => 'images/paket/paket-1-landing.webp',
-                'desc'  => 'Contoh Paket 1 (Landing Page): 1 halaman fokus promo utama untuk satu penawaran unggulan lengkap dengan tombol CTA WhatsApp langsung.',
+                'desc'  => 'Contoh Paket 1 (Landing Page): web promo fokus untuk satu penawaran unggulan lengkap dengan tombol CTA WhatsApp langsung.',
             ],
         ],
         [
@@ -69,11 +69,11 @@ return [
                 'Alamat domain resmi usaha (.com/.id/.my.id)',
             ],
             'preview'        => [
-                'title' => 'JogjaVista — Paket Starter',
+                'title' => 'JogjaVista - Paket Starter',
                 'cat'   => 'Wisata & Travel',
                 'url'   => 'https://paket-2-starter.vercel.app/',
                 'img'   => 'images/paket/paket-2-starter.webp',
-                'desc'  => 'Contoh Paket 2 (Website Starter): 1 halaman profil bisnis lengkap dengan keunggulan usaha, galeri wisata, dan jalur kontak.',
+                'desc'  => 'Contoh Paket 2 (Website Starter): profil bisnis lengkap dengan keunggulan usaha, galeri wisata, dan jalur kontak.',
             ],
         ],
         [
@@ -105,11 +105,11 @@ return [
                 'Fondasi optimasi SEO dasar siap indeks Google',
             ],
             'preview'        => [
-                'title' => 'JogjaVista — Paket Medium',
+                'title' => 'JogjaVista - Paket Medium',
                 'cat'   => 'Wisata & Travel',
                 'url'   => 'https://paket-3-medium.vercel.app/',
                 'img'   => 'images/paket/paket-3-medium.webp',
-                'desc'  => 'Contoh Paket 3 (Website Usaha Medium): Hingga 5 halaman bebas (Beranda, Destinasi, Paket Wisata, Profil & Galeri, Kontak) + Panel Admin mandiri.',
+                'desc'  => 'Contoh Paket 3 (Website Usaha Medium): struktur konten terkelola untuk Beranda, Destinasi, Paket Wisata, Profil & Galeri, dan Kontak plus Panel Admin mandiri.',
             ],
         ],
         [
@@ -140,7 +140,7 @@ return [
                 'Alur checkout terarah untuk pembeli HP & desktop',
             ],
             'preview'        => [
-                'title' => 'JogjaVista — Paket Premium',
+                'title' => 'JogjaVista - Paket Premium',
                 'cat'   => 'Wisata & Travel',
                 'url'   => 'https://paket-4-premium.vercel.app/',
                 'img'   => 'images/paket/paket-4-premium.webp',
@@ -175,7 +175,7 @@ return [
                 'Live Chat langsung di website untuk layani pembeli',
             ],
             'preview'        => [
-                'title' => 'JogjaVista — Paket Pro',
+                'title' => 'JogjaVista - Paket Pro',
                 'cat'   => 'Wisata & Travel',
                 'url'   => 'https://paket-5-pro.vercel.app/',
                 'img'   => 'images/paket/paket-5-pro.webp',
@@ -185,54 +185,38 @@ return [
     ],
 
     'payment_gateways' => [
-        'providers' => ['Midtrans', 'Xendit', 'Duitku', 'Tripay'],
-        'methods'   => [
+        'providers'       => ['Midtrans', 'Xendit', 'Duitku', 'Tripay'],
+        'methods'         => [
             'QRIS',
             'Virtual Account (BCA, Mandiri, BNI, BRI)',
             'E-Wallet (GoPay, OVO, DANA, ShopeePay)',
         ],
-        'note'      => 'Integrasi Payment Gateway sudah termasuk di Paket Pro dan dapat ditambahkan sebagai fitur tambahan (add-on) pada paket lainnya.',
+        'provider_logos'  => [
+            ['name' => 'Midtrans', 'img' => 'images/payments/midtrans.svg', 'w' => 185, 'h' => 30, 'alt' => 'Logo payment gateway Midtrans', 'title' => 'Midtrans Payment Gateway'],
+            ['name' => 'Xendit', 'img' => 'images/payments/xendit.png', 'w' => 170, 'h' => 50, 'alt' => 'Logo payment gateway Xendit', 'title' => 'Xendit Payment Gateway'],
+            ['name' => 'Duitku', 'img' => 'images/payments/duitku.svg', 'w' => 130, 'h' => 32, 'alt' => 'Logo payment gateway Duitku', 'title' => 'Duitku Payment Gateway'],
+            ['name' => 'Tripay', 'img' => 'images/payments/tripay.png', 'w' => 196, 'h' => 47, 'alt' => 'Logo payment gateway Tripay', 'title' => 'Tripay Payment Gateway'],
+        ],
+        'method_logos'    => [
+            ['name' => 'QRIS', 'img' => 'images/payments/qris.svg', 'w' => 410, 'h' => 66, 'alt' => 'Logo pembayaran QRIS', 'title' => 'Pembayaran QRIS Instan'],
+            ['name' => 'BCA', 'img' => 'images/payments/bca.svg', 'w' => 1000, 'h' => 313, 'alt' => 'Logo Virtual Account BCA', 'title' => 'Virtual Account BCA'],
+            ['name' => 'Bank Mandiri', 'img' => 'images/payments/mandiri.svg', 'w' => 227, 'h' => 66, 'alt' => 'Logo Virtual Account Bank Mandiri', 'title' => 'Virtual Account Bank Mandiri'],
+            ['name' => 'BNI', 'img' => 'images/payments/bni.svg', 'w' => 200, 'h' => 58, 'alt' => 'Logo Virtual Account BNI', 'title' => 'Virtual Account BNI'],
+            ['name' => 'BRI', 'img' => 'images/payments/bri.svg', 'w' => 134, 'h' => 32, 'alt' => 'Logo Virtual Account BRI', 'title' => 'Virtual Account BRI'],
+            ['name' => 'GoPay', 'img' => 'images/payments/gopay.svg', 'w' => 258, 'h' => 60, 'alt' => 'Logo pembayaran GoPay', 'title' => 'E-Wallet GoPay'],
+            ['name' => 'OVO', 'img' => 'images/payments/ovo.svg', 'w' => 77, 'h' => 24, 'alt' => 'Logo pembayaran OVO', 'title' => 'E-Wallet OVO'],
+            ['name' => 'DANA', 'img' => 'images/payments/dana.svg', 'w' => 382, 'h' => 109, 'alt' => 'Logo pembayaran DANA', 'title' => 'E-Wallet DANA'],
+            ['name' => 'ShopeePay', 'img' => 'images/payments/shopeepay.svg', 'w' => 188, 'h' => 36, 'alt' => 'Logo pembayaran ShopeePay', 'title' => 'E-Wallet ShopeePay'],
+        ],
+        'note'            => 'Sudah termasuk di Paket Pro dan tersedia sebagai add-on di paket lainnya.',
     ],
 
-    // Ringkasan 5 langkah di halaman beranda.
-    'steps' => [
-        [
-            'title'   => 'Konsultasi & Pilih Paket',
-            'desc'    => 'Diskusi tujuan usaha dan memilih contoh referensi desain serta paket yang tepat.',
-            'from'    => 'Jenis usaha & referensi',
-            'deliver' => 'Rekomendasi paket & estimasi',
-        ],
-        [
-            'title'   => 'Pengumpulan Materi',
-            'desc'    => 'Kirim logo, foto produk atau usaha, dan informasi dasar (bisa kami bantu susun teksnya).',
-            'from'    => 'Foto & info usaha',
-            'deliver' => 'Struktur teks & materi siap pakai',
-        ],
-        [
-            'title'   => 'Desain & Pratinjau',
-            'desc'    => 'Kami buat rancangan tampilan web dan kirim link pratinjau agar bisa langsung dicek.',
-            'from'    => 'Catatan revisi desain',
-            'deliver' => 'Link pratinjau desktop & HP',
-        ],
-        [
-            'title'   => 'Pembuatan & Uji Coba',
-            'desc'    => 'Web dibangun hingga tombol WhatsApp, form, katalog, dan pembayaran berjalan mulus di HP & desktop.',
-            'from'    => 'Cek fitur & hasil akhir',
-            'deliver' => 'Web teruji lintas perangkat',
-        ],
-        [
-            'title'   => 'Online & Support',
-            'desc'    => 'Website tayang di domain Anda, disertai panduan singkat cara pakai dan garansi support.',
-            'from'    => 'Pelunasan & data domain',
-            'deliver' => 'Domain aktif, akses & garansi bug',
-        ],
-    ],
-
-    // Panduan super detail 7 langkah khusus halaman /cara-order.
+    // Sumber tunggal 7 langkah Cara Order untuk Home (ringkas) dan /cara-order (detail lengkap).
     'order_steps_7' => [
         [
             'num'     => '01',
             'title'   => 'Konsultasi & Pilih Paket',
+            'short'   => 'Hubungi kami via WhatsApp untuk menyampaikan kebutuhan usaha dan memilih paket yang sesuai.',
             'desc'    => 'Hubungi kami melalui WhatsApp untuk menyampaikan kebutuhan website dan jenis usaha Anda.',
             'from'    => [
                 'Jenis usaha atau bisnis',
@@ -248,6 +232,7 @@ return [
         [
             'num'     => '02',
             'title'   => 'Pemilihan Paket & Pembayaran',
+            'short'   => 'Terima rincian harga, ketentuan, dan jadwal pengerjaan, lalu lakukan pembayaran DP.',
             'desc'    => 'Setelah menentukan jenis website dan paket yang sesuai, kami akan memberikan rincian harga serta ketentuan pengerjaan.',
             'from'    => [
                 'Konfirmasi paket yang dipilih',
@@ -263,6 +248,7 @@ return [
         [
             'num'     => '03',
             'title'   => 'Pengumpulan Materi',
+            'short'   => 'Kirim logo, foto, dan informasi usaha Anda (kami bantu susun konten jika belum lengkap).',
             'desc'    => 'Kirimkan bahan yang diperlukan untuk pembuatan website. Jika belum memiliki materi lengkap, kami dapat membantu menyusun kontennya.',
             'from'    => [
                 'Logo usaha',
@@ -280,6 +266,7 @@ return [
         [
             'num'     => '04',
             'title'   => 'Desain & Pratinjau',
+            'short'   => 'Kami buat tampilan website dan kirim link pratinjau desktop & HP untuk Anda cek dan revisi.',
             'desc'    => 'Kami mulai membuat tampilan website berdasarkan konsep dan referensi yang telah disepakati.',
             'from'    => [
                 'Memeriksa tampilan website',
@@ -295,6 +282,7 @@ return [
         [
             'num'     => '05',
             'title'   => 'Pengembangan & Uji Coba',
+            'short'   => 'Seluruh fitur, tombol WhatsApp, formulir, hingga katalog diuji lintas perangkat.',
             'desc'    => 'Setelah desain disetujui, website mulai dikembangkan dan setiap fitur diperiksa agar berfungsi dengan baik.',
             'from'    => [
                 'Memeriksa fitur website',
@@ -311,6 +299,7 @@ return [
         [
             'num'     => '06',
             'title'   => 'Pelunasan & Website Online',
+            'short'   => 'Setelah disetujui, lakukan pelunasan dan website langsung dipublikasikan di domain Anda.',
             'desc'    => 'Setelah website selesai dan disetujui, pelanggan melakukan pelunasan sesuai kesepakatan. Website kemudian dipublikasikan menggunakan domain yang telah disepakati.',
             'from'    => [
                 'Pelunasan pembayaran',
@@ -326,6 +315,7 @@ return [
         [
             'num'     => '07',
             'title'   => 'Serah Terima & Support',
+            'short'   => 'Terima akses penuh, panduan pengelolaan, dan garansi perbaikan bug sesuai paket.',
             'desc'    => 'Website diserahkan kepada pelanggan beserta panduan penggunaan. Kami juga menyediakan dukungan apabila ditemukan bug sesuai ketentuan garansi.',
             'from'    => [
                 'Menerima akses website',
@@ -370,7 +360,7 @@ return [
         'hiburan'         => 'Hiburan & Media',
     ],
 
-    // 42 proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
+    // 53 proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
     'portfolio' => [
         ['title' => 'Kala Roastery', 'cat' => 'landing', 'bcat' => 'kuliner', 'desc' => 'Landing page berbahasa Indonesia untuk promosi kopi spesialti Nusantara dengan tombol menu seduh dan pendaftaran cepat.', 'url' => 'https://kala-roastery-cyan.vercel.app', 'img' => 'images/portofolio/kala-roastery.webp'],
         ['title' => 'Arta Dental Studio', 'cat' => 'starter', 'bcat' => 'kesehatan', 'desc' => 'Website Starter profil klinik gigi modern menampilkan layanan perawatan dan alur reservasi pasien.', 'url' => 'https://klinikgigi-nine.vercel.app', 'img' => 'images/portofolio/arta-dental-studio.webp'],

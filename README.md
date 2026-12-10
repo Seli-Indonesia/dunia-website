@@ -65,10 +65,10 @@ Dibangun dengan **Laravel 12**, diekspor menjadi static site di **Vercel Edge CD
 
 ## Fitur Utama
 
-- **Sumber Data Tunggal:** Seluruh konten 5 paket (termasuk info pengerjaan, revisi, domain, admin, & garansi), 42 portofolio terklasifikasi dalam 10 kategori bisnis, payment gateway, alur kerja 5 & 7 tahap, `phone_shots`, 6 FAQ, 15 artikel blog, SEO/GEO JSON-LD, dan testimoni carousel terpusat di [`config/dunia.php`](config/dunia.php).
+- **Sumber Data Tunggal:** Seluruh konten 5 paket (termasuk info pengerjaan, revisi, domain, admin, & garansi), 53 portofolio terklasifikasi dalam 11 kategori bisnis, 13 logo payment gateway & metode pembayaran lokal, Cara Order 7 langkah, `phone_shots`, 6 FAQ, 15 artikel blog, SEO/GEO JSON-LD, dan testimoni carousel terpusat di [`config/dunia.php`](config/dunia.php).
 - **Hero Slideshow & Showcase 5 Layanan:** Frame laptop dan ponsel di beranda memutar proyek portofolio nyata (`aspect-ratio: 16/10`, `object-cover object-top`), ditambah showcase 5 tab layanan lengkap (**Landing Page**, **Website Starter**, **Website Usaha**, **Online Shop**, **Toko Online Otomatis**) beserta modal **Live Preview** interaktif (`#dw-preview`).
-- **Carousel 5 Paket + Payment Gateway:** Pencari kebutuhan + horizontal scroll-snap carousel 5 paket (`Prev`/`Next` & indikator) lengkap dengan detail operasional transparan serta dukungan **Midtrans, Xendit, Duitku, Tripay, QRIS, Virtual Account (BCA, Mandiri, BNI, BRI), dan E-Wallet (GoPay, OVO, DANA, ShopeePay)**.
-- **Alur Kerja 5 Langkah & Portofolio Filter Ganda:** Diagram alur horizontal 5 langkah dengan label *"Dari Anda"* & *"Yang Anda Dapat"*, serta `/portofolio` dengan filter utama **10 Kategori Bisnis** + dropdown sekunder **Kelas Paket** dan pagination kelipatan 3 (`9` kartu/halaman).
+- **Carousel 5 Paket + Payment Gateway:** Pencari kebutuhan + horizontal scroll-snap carousel 5 paket (`Prev`/`Next` & indikator) lengkap dengan detail operasional transparan serta 13 tile logo resmi **Midtrans, Xendit, Duitku, Tripay, QRIS, Virtual Account (BCA, Mandiri, BNI, BRI), dan E-Wallet (GoPay, OVO, DANA, ShopeePay)**.
+- **Cara Order 7 Langkah & Portofolio Filter Ganda:** Ringkasan grid 4x2 (7 langkah Cara Order + kartu CTA) di beranda, panduan lengkap 7 tahap di `/cara-order` dengan label *"Dari Anda"* & *"Yang Anda Dapat"*, serta `/portofolio` dengan filter utama **11 Kategori Bisnis** + dropdown sekunder **Kelas Paket** dan pagination kelipatan 3 (`9` kartu/halaman).
 - **Form Kontak WhatsApp & Email (`/kontak`):** Pengunjung dapat langsung menghubungi Dunia Website lewat **WhatsApp** atau **Email**, dilengkapi informasi jam layanan & alamat kantor Mantrijeron Yogyakarta.
 - **Testimoni & Bukti Proyek (`/#testimoni`):** Ringkasan rating rata-rata, filter kategori bukti (`Semua`, `Bukti TF`, `Chat WA`, `Web Jadi`), kartu seragam dengan grid foto `4:3`, tautan proyek, dan lightbox keyboard-accessible yang disinkronkan dari Supabase & bucket `dw-media`.
 - **Static Export SEO & GEO-Ready:** Skrip [`scripts/build-static.php`](scripts/build-static.php) merender semua rute Laravel ke HTML statis berkecepatan CDN lengkap dengan `canonical`, Open Graph, Twitter Card, `LocalBusiness`/`ProfessionalService` + `OfferCatalog` + `FAQPage` + `BlogPosting` + `BreadcrumbList` JSON-LD, `sitemap.xml`, `robots.txt` (izin crawler AI), `llms.txt`, dan `pricing.md`.
@@ -231,7 +231,7 @@ Skema lengkap tersedia di [`supabase/schema.sql`](supabase/schema.sql) (PostgreS
 |---|---|---|
 | `public.dw_profiles` | Profil user admin (`role`: `admin`, `staff`, `viewer`) | User baca profil sendiri atau `dw_role() = 'admin'` |
 | `public.dw_packages` | Master 5 paket harga | `anon` baca `active = true`; `admin` akses penuh |
-| `public.dw_portfolio` | Master 42 proyek portofolio (katalog arsip / seed) | `anon` baca `active = true`; `admin` akses penuh |
+| `public.dw_portfolio` | Master 53 proyek portofolio (katalog arsip / seed) | `anon` baca `active = true`; `admin` akses penuh |
 | `public.dw_testimonials` | Master testimoni, rating, tipe bukti, & galeri `proof_images` | `anon` baca `active = true`; `admin` akses penuh |
 | `public.dw_inquiries` | Log pesan masuk dari `/kontak` (`baru` s.d. `arsip`) | `anon` **hanya boleh `INSERT`**; **`SELECT`/`UPDATE`/`DELETE` eksklusif `admin`** |
 | `public.dw_health()` | RPC health check publik (`anon`) | Mengembalikan jumlah paket, portofolio, dan testimoni aktif |
@@ -292,21 +292,21 @@ vercel --prod --yes
 
 ```text
 dunia-website/
-├── config/dunia.php              # Pusat data paket, 42 portofolio, FAQ, testimoni, blog, SEO, kontak, & config Supabase
+├── config/dunia.php              # Pusat data paket, 53 portofolio, FAQ, testimoni, blog, SEO, kontak, & config Supabase
 ├── DESIGN.md                     # Spesifikasi arah desain, palet WCAG AA, tipografi, & liveliness dials
 ├── docs/preview-home.png         # Screenshot pratinjau beranda live untuk README
 ├── public/
-│   ├── css/dunia.css             # Stylesheet utama: carousel scroll-snap, 16:9 frame, alur 5 tahap, modal & filter
+│   ├── css/dunia.css             # Stylesheet utama: carousel scroll-snap, 16:9 frame, grid Cara Order 7 langkah, logo tiles & filter
 │   ├── js/dunia.js               # Interaksi UI, Live Preview modal, filter ganda, pagination, & window.DuniaSB
-│   └── images/                   # Logo, OG, ikon teknologi SVG, cover SVG blog, & .webp portofolio (16:9 + phone_shots)
+│   └── images/                   # Logo, OG, ikon teknologi SVG, 13 logo payment lokal, cover WebP blog, & .webp portofolio (16:9 + phone_shots)
 ├── resources/views/
 │   ├── layouts/app.blade.php     # Layout utama, JSON-LD SEO/GEO, Live Preview modal, meta Supabase, navbar & footer
 │   ├── errors/404.blade.php      # Halaman error 404 bahasa Indonesia
-│   ├── home.blade.php            # Beranda utama + blok ringkasan GEO
+│   ├── home.blade.php            # Beranda utama + ringkasan Cara Order 7 langkah + blok GEO
 │   ├── tentang.blade.php         # Profil, standar kode, transparansi aset, jam operasional, visi & misi
 │   ├── layanan-paket.blade.php   # 5 layanan showcase, pencari paket, carousel 5 paket & payment gateway
-│   ├── portofolio.blade.php      # Galeri 42 portofolio + filter kategori bisnis, dropdown paket & pagination 9/hal
-│   ├── cara-order.blade.php      # Panduan pemesanan 5 langkah horizontal + checklist materi
+│   ├── portofolio.blade.php      # Galeri 53 portofolio + filter kategori bisnis, dropdown paket & pagination 9/hal
+│   ├── cara-order.blade.php      # Panduan pemesanan Cara Order 7 langkah lengkap + checklist materi
 │   ├── blog.blade.php            # Indeks 9 artikel + filter kategori & pagination
 │   ├── blog-show.blade.php       # Detail artikel + BlogPosting JSON-LD
 │   ├── kontak.blade.php          # Form WhatsApp & Email + jam layanan + Google Maps

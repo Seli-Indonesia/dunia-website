@@ -89,10 +89,9 @@
 
 <section id="proses">
   <div class="wrap">
-    <div class="head center rv"><span class="eyebrow">Cara kerja</span><h2>Lima langkah <span class="gt">sampai website online</span></h2></div>
-    <p class="lead center rv">Alur ringkas yang jelas bagi pemilik usaha awam: terlihat apa yang perlu disiapkan dan hasil di setiap tahap.</p>
+    <div class="head center rv"><span class="eyebrow">Cara Order</span><h2>Cara Order Website dalam <span class="gt">7 Langkah</span></h2></div>
+    <p class="lead center rv">Proses pemesanan yang mudah, transparan, dan terarah dari konsultasi hingga website siap digunakan.</p>
     @include('partials.steps')
-    <p class="center rv" style="text-align:center;margin-top:24px"><a class="btn" href="{{ route('cara-order') }}">Lihat Rincian 7 Langkah Cara Order →</a></p>
   </div>
 </section>
 

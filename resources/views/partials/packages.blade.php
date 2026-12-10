@@ -90,22 +90,20 @@
   <div class="pg-groups">
     <div class="pg-group">
       <h4>Payment Gateway</h4>
-      <div class="pg-badges">
-        @foreach($pg['providers'] as $prov)
-        <span class="pg-pill">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-          {{ $prov }}
+      <div class="pg-tiles">
+        @foreach($pg['provider_logos'] as $logo)
+        <span class="pg-tile" title="{{ $logo['title'] }}">
+          <img src="{{ asset($logo['img']) }}" alt="{{ $logo['alt'] }}" title="{{ $logo['title'] }}" width="{{ $logo['w'] }}" height="{{ $logo['h'] }}" decoding="async">
         </span>
         @endforeach
       </div>
     </div>
     <div class="pg-group">
-      <h4>Metode Pembayaran Didukung</h4>
-      <div class="pg-badges">
-        @foreach($pg['methods'] as $m)
-        <span class="pg-pill pg-pill-soft">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
-          {{ $m }}
+      <h4>QRIS, Virtual Account &amp; E-Wallet</h4>
+      <div class="pg-tiles">
+        @foreach($pg['method_logos'] as $logo)
+        <span class="pg-tile" title="{{ $logo['title'] }}">
+          <img src="{{ asset($logo['img']) }}" alt="{{ $logo['alt'] }}" title="{{ $logo['title'] }}" width="{{ $logo['w'] }}" height="{{ $logo['h'] }}" decoding="async">
         </span>
         @endforeach
       </div>
