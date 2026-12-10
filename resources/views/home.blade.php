@@ -15,7 +15,7 @@
       </div>
       <ul class="chips"><li>Domain milik klien</li><li>Panel admin mudah</li><li>Siap SEO &amp; AI Search (GEO)</li></ul>
     </div>
-    @php($__w = $allPorts->filter(fn($w) => !empty($w['img']))->groupBy('cat'))
+    @php($__w = $allPorts->filter(fn($w) => !empty($w['img']) && !str_contains($w['url'] ?? '', 'neza.biz.id'))->groupBy('cat'))
     @php($hs = $__w->map->first()->values()->merge($__w->map(fn($g) => $g->get(1))->filter()->values())->values())
     <div class="herovis">
       <span class="glow" aria-hidden="true"></span>
@@ -38,8 +38,12 @@
         <div class="notch" aria-hidden="true"></div>
         <div class="pscr">
           <div class="hs phs" data-hs data-step="0">
-            @foreach(config('dunia.phone_shots') as $k => $img)
-            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}"><img src="{{ asset($img) }}" alt="Tampilan mobile responsif website UMKM buatan Dunia Website {{ $k + 1 }}" width="480" height="948" decoding="async" @if($k > 0) loading="lazy" @else loading="eager" @endif></div>
+            @foreach(config('dunia.phone_shots') as $k => $shot)
+            @php($pImg = is_array($shot) ? $shot['img'] : $shot)
+            @php($pAlt = is_array($shot) ? $shot['alt'] : ('Tampilan mobile responsif website UMKM buatan Dunia Website ' . ($k + 1)))
+            @php($pW = is_array($shot) ? ($shot['w'] ?? 680) : 680)
+            @php($pH = is_array($shot) ? ($shot['h'] ?? 1280) : 1280)
+            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}"><img src="{{ asset($pImg) }}" alt="{{ $pAlt }}" width="{{ $pW }}" height="{{ $pH }}" decoding="async" @if($k > 0) loading="lazy" @else loading="eager" fetchpriority="high" @endif></div>
             @endforeach
           </div>
         </div>

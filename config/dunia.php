@@ -336,9 +336,24 @@ return [
     ],
 
     'phone_shots' => [
-        'images/portofolio/m-rumah-bunda.webp',
-        'images/portofolio/m-arta-dental.webp',
-        'images/portofolio/m-minimalis-id.webp',
+        [
+            'img' => 'images/portofolio/m-verdant-kitchen.webp',
+            'alt' => 'Tampilan mobile responsif website katering sehat Verdant Kitchen buatan Dunia Website',
+            'w' => 679,
+            'h' => 1280,
+        ],
+        [
+            'img' => 'images/portofolio/m-guntur-geni.webp',
+            'alt' => 'Tampilan mobile responsif website fitness Guntur Geni Gym buatan Dunia Website',
+            'w' => 681,
+            'h' => 1280,
+        ],
+        [
+            'img' => 'images/portofolio/m-crumb-and-co.webp',
+            'alt' => 'Tampilan mobile responsif website roti artisan Crumb & Co. buatan Dunia Website',
+            'w' => 689,
+            'h' => 1280,
+        ],
     ],
 
     'portfolio_categories' => [
