@@ -17,6 +17,9 @@ jobs:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      SESSION_DRIVER: array
+      CACHE_STORE: array
+      LOG_CHANNEL: stderr
 
     steps:
       - name: Checkout repository
@@ -26,7 +29,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: mbstring, dom, xml, sqlite3
+          extensions: mbstring, dom, xml, pdo_sqlite, sqlite3
           tools: composer:v2
 
       - name: Setup Node.js 22
@@ -41,8 +44,9 @@ jobs:
         run: |
           cp .env.example .env
           php artisan key:generate --force
-          mkdir -p database
+          mkdir -p storage/framework/views storage/framework/cache storage/framework/sessions bootstrap/cache database
           touch database/database.sqlite
+          php artisan migrate --force
           APP_URL=https://xar.biz.id php scripts/build-static.php
 
       - name: Deploy static dist to Vercel Production (xar.biz.id)
