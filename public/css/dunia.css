@@ -648,10 +648,8 @@ footer::before{
 footer>.wrap{position:relative;z-index:1}
 
 .fgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;padding:46px 0 34px;align-items:start}
-.fcol-brand{grid-column:span 4}
-.fcol-srv{grid-column:span 3}
-.fcol-menu{grid-column:span 2}
-.fcol-contact{grid-column:span 3}
+.fcol-brand{grid-column:span 7}
+.fcol-contact{grid-column:span 5}
 .fdesc{max-width:40ch;margin-top:12px;font-size:14px;color:#D4E0FA;line-height:1.65}
 .fgrid h3{font-family:var(--head);color:#fff;font-size:15.5px;margin-bottom:10px}
 .flist{list-style:none;display:grid;gap:0}
