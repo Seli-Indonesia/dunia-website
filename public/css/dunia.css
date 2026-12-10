@@ -661,13 +661,13 @@ footer>.wrap{position:relative;z-index:1}
 .fsoc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .fsoc[data-tooltip]::after{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 8px);left:0;transform:translateY(4px);padding:6px 10px;border-radius:8px;background:var(--n9);color:#fff;border:1px solid rgba(124,243,222,.4);font-size:12px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out);z-index:20;box-shadow:0 10px 20px rgba(0,0,0,.35)}
 .fsoc[data-tooltip]:hover::after,.fsoc[data-tooltip]:focus-visible::after{opacity:1;transform:translateY(0)}
-.faddr-link{display:flex;align-items:flex-start;gap:8px;margin-top:4px;text-decoration:none;color:#E2EBFF;font-size:13.5px;line-height:1.55;padding:6px 0;min-height:44px}
-.faddr-link svg{flex:none;margin-top:2px;color:var(--mint)}
+.faddr-link{display:flex;align-items:flex-start;gap:10px;margin-top:2px;text-decoration:none;color:#E2EBFF;font-size:14px;line-height:1.6;padding:4px 0}
+.faddr-link svg{flex:none;margin-top:3px;color:var(--mint)}
 .faddr-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.fhours{margin-top:4px;color:var(--mint);font-weight:600;font-size:13px}
+.fhours{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--mint);font-weight:600;font-size:13.5px}
+.fhours svg{flex:none;color:var(--mint)}
 
-.copy-bar{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.12);background:rgba(5,12,43,.22)}
-.copy{padding:18px 0;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;color:#D4E0FA}
+.copy{padding:18px 0 24px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;color:#D4E0FA}
 .copy-links{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding-right:96px}
 .copy-links a{text-decoration:none;color:#E2EBFF;min-height:44px;display:inline-flex;align-items:center;font-weight:600;white-space:nowrap}
 .copy-links a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}

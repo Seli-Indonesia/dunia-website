@@ -187,20 +187,19 @@
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           <span>{{ $fullAddr }}</span>
         </a>
-        <p class="fhours">{{ $ct['hours_short'] }}</p>
+        <p class="fhours">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>{{ $ct['hours_short'] }}</span>
+        </p>
       </div>
     </div>
-  </div>
 
-  <div class="copy-bar">
-    <div class="wrap">
-      <div class="copy">
-        <span>© {{ date('Y') }} {{ config('dunia.brand') }}. Seluruh hak dilindungi.</span>
-        <nav class="copy-links" aria-label="Tautan hukum">
-          <a href="{{ route('kebijakan-privasi') }}">Kebijakan Privasi</a>
-          <a href="{{ route('syarat-ketentuan') }}">Syarat &amp; Ketentuan</a>
-        </nav>
-      </div>
+    <div class="copy">
+      <span>© {{ date('Y') }} {{ config('dunia.brand') }}. Seluruh hak dilindungi.</span>
+      <nav class="copy-links" aria-label="Tautan hukum">
+        <a href="{{ route('kebijakan-privasi') }}">Kebijakan Privasi</a>
+        <a href="{{ route('syarat-ketentuan') }}">Syarat &amp; Ketentuan</a>
+      </nav>
     </div>
   </div>
 </footer>
