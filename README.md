@@ -67,7 +67,7 @@ Dibangun dengan **Laravel 12**, diekspor menjadi static site di **Vercel Edge CD
 
 - **Sumber Data Tunggal:** Seluruh konten 5 paket (termasuk info pengerjaan, revisi, domain, admin, & garansi), 53 portofolio terklasifikasi dalam 11 kategori bisnis, 13 logo payment gateway & metode pembayaran lokal, Cara Order 7 langkah, `phone_shots`, 6 FAQ, 15 artikel blog, SEO/GEO JSON-LD, dan testimoni carousel terpusat di [`config/dunia.php`](config/dunia.php).
 - **Hero Slideshow & Showcase 5 Layanan:** Frame laptop dan ponsel di beranda memutar proyek portofolio nyata (`aspect-ratio: 16/10`, `object-cover object-top`), ditambah showcase 5 tab layanan lengkap (**Landing Page**, **Website Starter**, **Website Usaha**, **Online Shop**, **Toko Online Otomatis**) beserta modal **Live Preview** interaktif (`#dw-preview`).
-- **Carousel 5 Paket + Payment Gateway:** Pencari kebutuhan + horizontal scroll-snap carousel 5 paket (`Prev`/`Next` & indikator) lengkap dengan detail operasional transparan serta 13 tile logo resmi **Midtrans, Xendit, Duitku, Tripay, QRIS, Virtual Account (BCA, Mandiri, BNI, BRI), dan E-Wallet (GoPay, OVO, DANA, ShopeePay)**.
+- **Carousel 5 Paket + Payment Gateway:** Pencari kebutuhan + horizontal scroll-snap carousel 5 paket (`Prev`/`Next` & indikator) lengkap dengan detail operasional transparan serta grid 2 kolom (`2x2` + `4x3`) berisi 16 logo resmi lokal **Midtrans, Xendit, Duitku, Tripay, QRIS, Virtual Account (BCA, Mandiri, BNI, BRI, BSI), E-Wallet (GoPay, OVO, DANA, ShopeePay), dan Gerai Retail (Alfamart, Indomaret)**.
 - **Cara Order 7 Langkah & Portofolio Filter Ganda:** Ringkasan grid 4x2 (7 langkah Cara Order + kartu CTA) di beranda, panduan lengkap 7 tahap di `/cara-order` dengan label *"Dari Anda"* & *"Yang Anda Dapat"*, serta `/portofolio` dengan filter utama **11 Kategori Bisnis** + dropdown sekunder **Kelas Paket** dan pagination kelipatan 3 (`9` kartu/halaman).
 - **Form Kontak WhatsApp & Email (`/kontak`):** Pengunjung dapat langsung menghubungi Dunia Website lewat **WhatsApp** atau **Email**, dilengkapi informasi jam layanan & alamat kantor Mantrijeron Yogyakarta.
 - **Testimoni & Bukti Proyek (`/#testimoni`):** Ringkasan rating rata-rata, filter kategori bukti (`Semua`, `Bukti TF`, `Chat WA`, `Web Jadi`), kartu seragam dengan grid foto `4:3`, tautan proyek, dan lightbox keyboard-accessible yang disinkronkan dari Supabase & bucket `dw-media`.
@@ -298,7 +298,7 @@ dunia-website/
 ├── public/
 │   ├── css/dunia.css             # Stylesheet utama: carousel scroll-snap, 16:9 frame, grid Cara Order 7 langkah, logo tiles & filter
 │   ├── js/dunia.js               # Interaksi UI, Live Preview modal, filter ganda, pagination, & window.DuniaSB
-│   └── images/                   # Logo, OG, ikon teknologi SVG, 13 logo payment lokal, cover WebP blog, & .webp portofolio (16:9 + phone_shots)
+│   └── images/                   # Logo, OG, ikon teknologi SVG, 16 logo payment lokal, cover WebP blog, & .webp portofolio (16:9 + phone_shots)
 ├── resources/views/
 │   ├── layouts/app.blade.php     # Layout utama, JSON-LD SEO/GEO, Live Preview modal, meta Supabase, navbar & footer
 │   ├── errors/404.blade.php      # Halaman error 404 bahasa Indonesia

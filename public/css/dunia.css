@@ -248,18 +248,27 @@ section{position:relative;padding:64px 0}
 .pkg-trust li{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#EEF4FF;line-height:1.4}
 .pkg-trust svg{flex:none;color:var(--mint)}
 
-/* payment gateway logo tiles (2 crisp sub-rows) */
+/* payment gateway balanced 2-col layout (2x2 left + 4x3 right = 16 logos, zero orphan) */
 .pg-box{margin-top:24px;background:rgba(5,12,43,.58);border:1px solid rgba(124,243,222,.28);border-radius:var(--r);padding:26px}
 .pg-head{display:grid;gap:6px;margin-bottom:20px}
 .pg-eyebrow{display:inline-block;width:max-content;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mint)}
 .pg-head h3{font-size:clamp(22px,2.5vw,26px);color:#fff}
-.pg-head p{color:#D4E0FA;font-size:15px;max-width:74ch}
-.pg-groups{display:grid;gap:18px}
-.pg-group h4{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#CBD8F6;margin-bottom:10px}
-.pg-tiles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pg-tile{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 13px;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(2,6,23,.22);transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out)}
+.pg-grid{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:stretch}
+.pg-panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pg-panel-head{display:grid;gap:6px}
+.pg-panel-head h4{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mint);margin:0}
+.pg-panel-right .pg-panel-head h4{color:#CBD8F6}
+.pg-note{font-size:14px;line-height:1.5;color:#E2EBFF;margin:0;max-width:none}
+.pg-tiles{display:grid;gap:12px;width:100%}
+.pg-grid-2x2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-grid-4x3{grid-template-columns:repeat(4,minmax(0,1fr));flex:1;align-content:center}
+.pg-tile{display:flex;align-items:center;justify-content:center;width:100%;height:56px;padding:0 14px;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(2,6,23,.22);transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out);min-width:0}
 .pg-tile:hover{transform:translateY(-2px);box-shadow:0 10px 20px -4px rgba(2,6,23,.38)}
-.pg-tile img{max-height:22px;height:22px;width:auto;max-width:100%;object-fit:contain;display:block}
+.pg-tile img{max-height:28px;max-width:100%;width:auto;height:auto;object-fit:contain;display:block}
+.pg-micro{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:auto;padding-top:4px;font-size:12.5px;font-weight:600;color:#D4E0FA;line-height:1.45;max-width:none}
+.pg-micro span{display:inline-flex;align-items:center;gap:5px}
+.pg-micro svg{flex:none;color:var(--mint)}
+.pg-dot{color:rgba(212,224,250,.5)}
 
 /* 7-step Cara Order summary 4x2 grid on Home (8 full slots) */
 .co7-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch;margin-top:4px}
@@ -703,7 +712,7 @@ footer>.wrap{position:relative;z-index:1}
 }
 @media(max-width:960px){
   .wrap{padding:0 24px}
-  .hero .wrap,.show,.two,.two-c,.pg-groups,.geo-facts-3,.order7-grid{grid-template-columns:1fr}
+  .hero .wrap,.show,.two,.two-c,.pg-grid,.geo-facts-3,.order7-grid{grid-template-columns:1fr}
   .herovis{min-height:360px;margin-top:8px}
   .stats .box{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .tabs{grid-template-columns:repeat(2,1fr)}
@@ -734,6 +743,13 @@ footer>.wrap{position:relative;z-index:1}
   .ppkg-filter{width:100%;justify-content:space-between}.ppkg-filter select{flex:1}
   .cta .btn,.fact .btn,.dw-pv-act .btn{width:100%}
   .cinfo,.cform,.pg-box,.geo-card,.o7-card,.faq-info-card{padding:20px 18px}
+  .pg-grid{gap:16px}
+  .pg-panel{padding:16px 14px}
+  .pg-tiles{gap:10px}
+  .pg-grid-4x3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pg-tile{padding:0 10px}
+  .pg-tile img{max-height:24px}
+  .pg-dot{display:none}
   .pkg-trust{justify-content:flex-start}
   .dw-lb-nav{top:auto;bottom:8px;transform:none}
   .wafab{right:14px;bottom:14px;width:48px;height:48px}

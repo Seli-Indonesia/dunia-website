@@ -188,8 +188,9 @@ return [
         'providers'       => ['Midtrans', 'Xendit', 'Duitku', 'Tripay'],
         'methods'         => [
             'QRIS',
-            'Virtual Account (BCA, Mandiri, BNI, BRI)',
+            'Virtual Account (BCA, Mandiri, BNI, BRI, BSI)',
             'E-Wallet (GoPay, OVO, DANA, ShopeePay)',
+            'Gerai Retail (Alfamart, Indomaret)',
         ],
         'provider_logos'  => [
             ['name' => 'Midtrans', 'img' => 'images/payments/midtrans.svg', 'w' => 185, 'h' => 30, 'alt' => 'Logo payment gateway Midtrans', 'title' => 'Midtrans Payment Gateway'],
@@ -203,12 +204,15 @@ return [
             ['name' => 'Bank Mandiri', 'img' => 'images/payments/mandiri.svg', 'w' => 227, 'h' => 66, 'alt' => 'Logo Virtual Account Bank Mandiri', 'title' => 'Virtual Account Bank Mandiri'],
             ['name' => 'BNI', 'img' => 'images/payments/bni.svg', 'w' => 200, 'h' => 58, 'alt' => 'Logo Virtual Account BNI', 'title' => 'Virtual Account BNI'],
             ['name' => 'BRI', 'img' => 'images/payments/bri.svg', 'w' => 134, 'h' => 32, 'alt' => 'Logo Virtual Account BRI', 'title' => 'Virtual Account BRI'],
+            ['name' => 'BSI', 'img' => 'images/payments/bsi.svg', 'w' => 512, 'h' => 142, 'alt' => 'Logo Virtual Account Bank Syariah Indonesia (BSI)', 'title' => 'Virtual Account Bank Syariah Indonesia (BSI)'],
             ['name' => 'GoPay', 'img' => 'images/payments/gopay.svg', 'w' => 258, 'h' => 60, 'alt' => 'Logo pembayaran GoPay', 'title' => 'E-Wallet GoPay'],
             ['name' => 'OVO', 'img' => 'images/payments/ovo.svg', 'w' => 77, 'h' => 24, 'alt' => 'Logo pembayaran OVO', 'title' => 'E-Wallet OVO'],
             ['name' => 'DANA', 'img' => 'images/payments/dana.svg', 'w' => 382, 'h' => 109, 'alt' => 'Logo pembayaran DANA', 'title' => 'E-Wallet DANA'],
             ['name' => 'ShopeePay', 'img' => 'images/payments/shopeepay.svg', 'w' => 188, 'h' => 36, 'alt' => 'Logo pembayaran ShopeePay', 'title' => 'E-Wallet ShopeePay'],
+            ['name' => 'Alfamart', 'img' => 'images/payments/alfamart.svg', 'w' => 354, 'h' => 87, 'alt' => 'Logo pembayaran gerai Alfamart', 'title' => 'Pembayaran Tunai Gerai Alfamart'],
+            ['name' => 'Indomaret', 'img' => 'images/payments/indomaret.svg', 'w' => 1000, 'h' => 350, 'alt' => 'Logo pembayaran gerai Indomaret', 'title' => 'Pembayaran Tunai Gerai Indomaret'],
         ],
-        'note'            => 'Sudah termasuk di Paket Pro dan tersedia sebagai add-on di paket lainnya.',
+        'note'            => 'Sudah termasuk di Paket Pro, tersedia sebagai add-on di paket lainnya.',
     ],
 
     // Sumber tunggal 7 langkah Cara Order untuk Home (ringkas) dan /cara-order (detail lengkap).

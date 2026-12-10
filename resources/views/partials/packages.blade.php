@@ -85,22 +85,31 @@
   <div class="pg-head">
     <span class="pg-eyebrow">Integrasi Pembayaran Otomatis</span>
     <h3>Dukungan Payment Gateway &amp; Metode Pembayaran</h3>
-    <p>{{ $pg['note'] }}</p>
   </div>
-  <div class="pg-groups">
-    <div class="pg-group">
-      <h4>Payment Gateway</h4>
-      <div class="pg-tiles">
+  <div class="pg-grid">
+    <div class="pg-panel pg-panel-left">
+      <div class="pg-panel-head">
+        <h4>Payment Gateway</h4>
+        <p class="pg-note">{{ $pg['note'] }}</p>
+      </div>
+      <div class="pg-tiles pg-grid-2x2">
         @foreach($pg['provider_logos'] as $logo)
         <span class="pg-tile" title="{{ $logo['title'] }}">
           <img src="{{ asset($logo['img']) }}" alt="{{ $logo['alt'] }}" title="{{ $logo['title'] }}" width="{{ $logo['w'] }}" height="{{ $logo['h'] }}" decoding="async">
         </span>
         @endforeach
       </div>
+      <p class="pg-micro">
+        <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Verifikasi otomatis 24 jam</span>
+        <span class="pg-dot" aria-hidden="true">&middot;</span>
+        <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Notifikasi status pesanan real-time</span>
+      </p>
     </div>
-    <div class="pg-group">
-      <h4>QRIS, Virtual Account &amp; E-Wallet</h4>
-      <div class="pg-tiles">
+    <div class="pg-panel pg-panel-right">
+      <div class="pg-panel-head">
+        <h4>Metode Pembayaran Didukung</h4>
+      </div>
+      <div class="pg-tiles pg-grid-4x3">
         @foreach($pg['method_logos'] as $logo)
         <span class="pg-tile" title="{{ $logo['title'] }}">
           <img src="{{ asset($logo['img']) }}" alt="{{ $logo['alt'] }}" title="{{ $logo['title'] }}" width="{{ $logo['w'] }}" height="{{ $logo['h'] }}" decoding="async">
