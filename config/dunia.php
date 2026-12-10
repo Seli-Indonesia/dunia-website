@@ -420,6 +420,11 @@ return [
         ['title' => 'SuaraKita', 'cat' => 'starter', 'bcat' => 'hiburan', 'desc' => 'Platform podcast & radio online Indonesia dengan daftar kanal audio dan episode terbaru.', 'url' => 'https://suarakita-beta.vercel.app', 'img' => 'images/portofolio/suarakita.webp'],
         ['title' => 'ToonTown', 'cat' => 'medium', 'bcat' => 'hiburan', 'desc' => 'Portal hiburan anime, komik, dan kartun seru dengan katalog serial lengkap.', 'url' => 'https://toontown-eta.vercel.app', 'img' => 'images/portofolio/toontown.webp'],
         ['title' => 'PlayVerse', 'cat' => 'pro', 'bcat' => 'hiburan', 'desc' => 'Platform cloud gaming & komunitas gamer interaktif dengan daftar game dan turnamen.', 'url' => 'https://playverse-lemon.vercel.app', 'img' => 'images/portofolio/playverse.webp'],
+        ['title' => 'AutoPrime Dealer', 'cat' => 'medium', 'bcat' => 'otomotif', 'desc' => 'Website dealer otomotif modern dengan katalog unit mobil, spesifikasi, dan form test drive.', 'url' => 'https://kategori-otomotif-1-2lkp51tv2-porto101.vercel.app', 'img' => 'images/portofolio/autoprime.webp'],
+        ['title' => 'AutoServis', 'cat' => 'medium', 'bcat' => 'otomotif', 'desc' => 'Layanan booking servis kendaraan tanpa antre dengan estimasi biaya transparan dan riwayat perawatan.', 'url' => 'https://kategori-otomotif-2-9gd6jzvdz-porto101.vercel.app', 'img' => 'images/portofolio/autoservis.webp'],
+        ['title' => 'EVCharge', 'cat' => 'pro', 'bcat' => 'otomotif', 'desc' => 'Platform ekosistem kendaraan listrik dan lokasi charging hub interaktif di berbagai kota.', 'url' => 'https://kategori-otomotif-3-8pdvk1pt3-porto101.vercel.app', 'img' => 'images/portofolio/evcharge.webp'],
+        ['title' => 'AutoRent', 'cat' => 'medium', 'bcat' => 'otomotif', 'desc' => 'Website rental dan sewa kendaraan terpercaya dengan daftar armada, tarif harian, dan booking cepat.', 'url' => 'https://kategori-otomotif-4-rfrijadja-porto101.vercel.app', 'img' => 'images/portofolio/autorent.webp'],
+        ['title' => 'APEX Garage', 'cat' => 'starter', 'bcat' => 'otomotif', 'desc' => 'Profil bengkel modifikasi dan tuning otomotif lengkap dengan galeri garapan dan konsultasi servis.', 'url' => 'https://kategori-otomotif-5-1oz6x7d39-porto101.vercel.app', 'img' => 'images/portofolio/apex-garage.webp'],
     ],
 
     'blog_categories' => [
