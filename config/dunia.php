@@ -367,6 +367,7 @@ return [
         'otomotif'        => 'Otomotif',
         'rental'          => 'Sewa & Rental',
         'wisata'          => 'Wisata & Travel',
+        'hiburan'         => 'Hiburan & Media',
     ],
 
     // 42 proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
@@ -414,6 +415,11 @@ return [
         ['title' => 'Kyyoa Reach', 'cat' => 'landing', 'bcat' => 'saas', 'desc' => 'Landing page utilitas distribusi pesan dan kampanye kanal WhatsApp.', 'url' => 'https://reach.kyo.biz.id', 'img' => 'images/portofolio/kyyoa-reach.webp'],
         ['title' => 'DLHub Downloader', 'cat' => 'landing', 'bcat' => 'saas', 'desc' => 'Web utilitas pengunduhan media lintas platform yang ringan di browser HP.', 'url' => 'https://dl.kyo.biz.id', 'img' => 'images/portofolio/dlhub.webp'],
         ['title' => 'Kyyoa Destroy', 'cat' => 'landing', 'bcat' => 'saas', 'desc' => 'Web interaktif berbasis HTML5 canvas dengan respon cepat di desktop & seluler.', 'url' => 'https://vul.web.id', 'img' => 'images/portofolio/kyyoa-destroy.webp'],
+        ['title' => 'BeatWave', 'cat' => 'landing', 'bcat' => 'hiburan', 'desc' => 'Platform streaming musik kualitas lossless dengan playlist cerdas dan tampilan konser live.', 'url' => 'https://beatwave-six.vercel.app', 'img' => 'images/portofolio/beatwave.webp'],
+        ['title' => 'StreamNova', 'cat' => 'medium', 'bcat' => 'hiburan', 'desc' => 'Portal streaming film & series tanpa batas dengan katalog genre dan daftar tontonan.', 'url' => 'https://streamnova-eosin.vercel.app', 'img' => 'images/portofolio/streamnova.webp'],
+        ['title' => 'SuaraKita', 'cat' => 'starter', 'bcat' => 'hiburan', 'desc' => 'Platform podcast & radio online Indonesia dengan daftar kanal audio dan episode terbaru.', 'url' => 'https://suarakita-beta.vercel.app', 'img' => 'images/portofolio/suarakita.webp'],
+        ['title' => 'ToonTown', 'cat' => 'medium', 'bcat' => 'hiburan', 'desc' => 'Portal hiburan anime, komik, dan kartun seru dengan katalog serial lengkap.', 'url' => 'https://toontown-eta.vercel.app', 'img' => 'images/portofolio/toontown.webp'],
+        ['title' => 'PlayVerse', 'cat' => 'pro', 'bcat' => 'hiburan', 'desc' => 'Platform cloud gaming & komunitas gamer interaktif dengan daftar game dan turnamen.', 'url' => 'https://playverse-lemon.vercel.app', 'img' => 'images/portofolio/playverse.webp'],
     ],
 
     'blog_categories' => [
