@@ -6,8 +6,8 @@
 @php
   $seo = config('dunia.seo');
   $ct = config('dunia.contact');
-  $desc = $desc ?? 'Jasa pembuatan website UMKM Jogja & Indonesia mulai Rp100.000: landing page, Website Starter berdomain, website usaha panel admin, hingga toko online Midtrans.';
-  $title = $title ?? config('dunia.brand').' - Jasa Pembuatan Website UMKM Jogja & Indonesia mulai Rp100.000';
+  $desc = $desc ?? 'Jasa pembuatan website UMKM Jogja & Indonesia mulai Rp 100.000: landing page, Website Starter berdomain, website usaha panel admin, hingga toko online Midtrans.';
+  $title = $title ?? config('dunia.brand').' - Jasa Pembuatan Website UMKM Jogja & Indonesia mulai Rp 100.000';
   $offers = collect(config('dunia.packages'))->map(fn ($p) => [
     '@type' => 'Offer',
     'name' => 'Paket '.$p['name'].' ('.$p['service_label'].')',
@@ -32,7 +32,7 @@
     'email' => $ct['email'],
     'description' => $desc,
     'areaServed' => ['Yogyakarta', 'Indonesia'],
-    'priceRange' => 'Rp100.000 - Rp5.000.000',
+    'priceRange' => 'Rp 100.000 - Rp 5.000.000',
     'sameAs' => ['https://www.instagram.com/'.$ct['ig']],
     'address' => [
       '@type' => 'PostalAddress',

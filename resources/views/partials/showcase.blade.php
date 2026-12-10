@@ -57,18 +57,6 @@ $icons = [
         </div>
       </div>
       <div class="pv">
-        <div class="pv-diff">
-          <div class="pv-diff-top">
-            <span class="pv-diff-badge">{{ $p['tier_highlight'] }}</span>
-          </div>
-          @if(!empty($p['tier_pillars']))
-          <ul class="pv-pillars" aria-label="Pembeda kelas {{ $p['service_label'] }}">
-            @foreach($p['tier_pillars'] as $pil)
-            <li>{{ $pil }}</li>
-            @endforeach
-          </ul>
-          @endif
-        </div>
         <div class="vm">
           <div class="shot-bar"><i></i><i></i><i></i><em>{{ $pvHost }}</em></div>
           <div class="shot-view">

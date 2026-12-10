@@ -6,9 +6,9 @@
 <div class="hero">
   <div class="wrap">
     <div>
-      <div class="badge">Website UMKM &amp; Bisnis mulai Rp100.000</div>
+      <div class="badge">Jasa Pembuatan Website UMKM &amp; Bisnis</div>
       <h1>Bisnis Anda layak <span class="gt">dikenal dan dipercaya online.</span></h1>
-      <p class="sub">Jasa pembuatan website di Yogyakarta untuk UMKM hingga perusahaan seluruh Indonesia. Dari landing page Rp100.000 sampai toko online payment gateway otomatis.</p>
+      <p class="sub">Jasa pembuatan website di Yogyakarta untuk UMKM hingga perusahaan seluruh Indonesia. Dari landing page Rp 100.000 sampai toko online payment gateway otomatis.</p>
       <div class="cta">
         <a class="btn" href="#paket">Lihat 5 paket &amp; harga</a>
         <a class="btn ghost" href="{{ $wa.rawurlencode('Halo Dunia Website, saya ingin konsultasi website usaha saya.') }}" target="_blank" rel="noopener">Konsultasi gratis WA</a>
@@ -53,7 +53,7 @@
   <div class="wrap">
     <div class="box">
       <div class="stat"><b>5</b><span>Paket layanan jelas</span></div>
-      <div class="stat"><b>Rp100.000</b><span>Harga mulai</span></div>
+      <div class="stat"><b>Rp 100.000</b><span>Harga mulai</span></div>
       <div class="stat"><b>7</b><span>Tahap order transparan</span></div>
       <div class="stat"><b>{{ $allPorts->count() }}</b><span>Proyek klien aktif</span></div>
     </div>
@@ -63,7 +63,7 @@
 <section id="layanan">
   <div class="wrap">
     <div class="head center rv"><span class="eyebrow">Layanan &amp; paket</span><h2>Bandingkan tiap layanan <span class="gt">sebelum memilih</span></h2></div>
-    <p class="lead center rv">Lengkap dari Landing Page, Website Starter berdomain, Website Usaha berpanel admin, Online Shop, sampai Toko Online otomatis.</p>
+    <p class="lead center rv">Pilih layanan sesuai kebutuhan usaha Anda, dari web promo fokus konversi hingga toko online otomatis.</p>
     <div class="rv">@include('partials.showcase')</div>
   </div>
 </section>
@@ -133,10 +133,10 @@
         </div>
       </div>
       <div class="rfilter" role="group" aria-label="Filter bukti testimoni">
-        <button type="button" class="on" data-rfilter="all" aria-pressed="true">Semua <em data-rcount="all">{{ $tlist->count() }}</em></button>
-        <button type="button" data-rfilter="tf" aria-pressed="false">Bukti TF <em data-rcount="tf">{{ $tlist->where('proof_type', 'tf')->count() }}</em></button>
-        <button type="button" data-rfilter="wa" aria-pressed="false">Chat WA <em data-rcount="wa">{{ $tlist->where('proof_type', 'wa')->count() }}</em></button>
-        <button type="button" data-rfilter="web" aria-pressed="false">Web Jadi <em data-rcount="web">{{ $tlist->where('proof_type', 'web')->count() }}</em></button>
+        <button type="button" class="on" data-rfilter="all" aria-pressed="true">Semua</button>
+        <button type="button" data-rfilter="tf" aria-pressed="false">Bukti TF</button>
+        <button type="button" data-rfilter="wa" aria-pressed="false">Chat WA</button>
+        <button type="button" data-rfilter="web" aria-pressed="false">Web Jadi</button>
       </div>
     </div>
 
@@ -174,14 +174,16 @@
             <span class="rdate">{{ $t['review_date'] ?? 'Klien Terverifikasi' }}</span>
           </div>
           <blockquote class="rquote">{{ $t['text'] }}</blockquote>
-          @if(!empty($t['project_label']) || !empty($t['project_url']))
-          <div class="rproj">
-            <span class="rproj-label">{{ $t['project_label'] ?? 'Proyek Website' }}</span>
-            @if(!empty($t['project_url']))
-            <a class="rlink" href="{{ $t['project_url'] }}" target="_blank" rel="noopener noreferrer">Lihat web</a>
+          <div class="qcard-foot">
+            @if(!empty($t['project_label']) || !empty($t['project_url']))
+            <div class="rproj">
+              <span class="rproj-label">{{ $t['project_label'] ?? 'Proyek Website' }}</span>
+              @if(!empty($t['project_url']))
+              <a class="rlink" href="{{ $t['project_url'] }}" target="_blank" rel="noopener noreferrer">Lihat web</a>
+              @endif
+            </div>
             @endif
           </div>
-          @endif
         </article>
         @endforeach
       </div>
@@ -219,29 +221,5 @@
 
 <section id="faq" class="alt">
   @include('partials.faq', ['prefix' => 'home'])
-</section>
-
-<section id="ringkasan-dunia-website" class="geo-summary">
-  <div class="wrap">
-    <div class="head center rv">
-      <span class="eyebrow">Sekilas Dunia Website</span>
-      <h2>Ringkasan Layanan &amp; <span class="gt">Operasional</span></h2>
-      <p class="lead center"><strong>Dunia Website</strong> adalah agensi pembuatan website berbasis di Mantrijeron, Kota Yogyakarta yang melayani bisnis dan UMKM di seluruh Indonesia.</p>
-    </div>
-    <dl class="geo-facts-3 rv">
-      <div class="geo-card">
-        <dt>Pilihan Layanan &amp; Biaya</dt>
-        <dd>5 paket mulai dari Landing Page (Rp100.000), Website Starter berdomain (Rp500.000), Website Usaha berpanel admin (Rp1.500.000), Online Shop (Rp3.500.000), hingga Toko Online Otomatis Payment Gateway (Rp5.000.000).</dd>
-      </div>
-      <div class="geo-card">
-        <dt>Estimasi Pengerjaan &amp; Support</dt>
-        <dd>Pengerjaan berlangsung 1 hingga 14 hari kerja sesuai kelas paket, sudah disertai kuota revisi, panduan pemakaian, kepemilikan domain atas nama klien, serta garansi perbaikan bug 7 hingga 60 hari.</dd>
-      </div>
-      <div class="geo-card">
-        <dt>Lokasi &amp; Konsultasi</dt>
-        <dd>{{ config('dunia.contact.street') }}, {{ config('dunia.contact.city') }}, {{ config('dunia.contact.region') }} {{ config('dunia.contact.postal') }}. Konsultasi WhatsApp +62 878-1065-6600, {{ config('dunia.contact.hours') }}.</dd>
-      </div>
-    </dl>
-  </div>
 </section>
 @endsection

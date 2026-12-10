@@ -19,7 +19,7 @@ return [
             'Setiap isi di dalam JSON-LD wajib cocok 100 persen dengan teks dan harga yang benar-benar tampil di layar pengunjung.',
             'Penulisan FAQ terstruktur membantu jawaban usaha Anda lebih siap muncul pada cuplikan FAQ Google maupun rangkuman AI Search.',
         ],
-        'lead'         => 'Manusia dapat langsung memahami makna tulisan di sebuah halaman web saat melihat logo, alamat jalan, daftar harga, dan tombol pesan yang bersebelahan. Namun bagi program perayap mesin pencari maupun bot pencari AI, teks mentah tanpa konteks teknis sering menimbulkan keraguan: apakah angka Rp500.000 itu biaya konsultasi, diskon, atau harga paket layanan? Apakah nomor telepon di kaki halaman milik pemilik bisnis atau pihak pengiklan? Di sinilah Schema JSON-LD berfungsi sebagai kamus resmi berstandar internasional yang memastikan mesin pencari menangkap seluruh fakta bisnis Anda dengan tepat.',
+        'lead'         => 'Manusia dapat langsung memahami makna tulisan di sebuah halaman web saat melihat logo, alamat jalan, daftar harga, dan tombol pesan yang bersebelahan. Namun bagi program perayap mesin pencari maupun bot pencari AI, teks mentah tanpa konteks teknis sering menimbulkan keraguan: apakah angka Rp 500.000 itu biaya konsultasi, diskon, atau harga paket layanan? Apakah nomor telepon di kaki halaman milik pemilik bisnis atau pihak pengiklan? Di sinilah Schema JSON-LD berfungsi sebagai kamus resmi berstandar internasional yang memastikan mesin pencari menangkap seluruh fakta bisnis Anda dengan tepat.',
         'sections'     => [
             [
                 'h'    => 'Apa Itu Schema JSON-LD dan Bagaimana Google Membacanya?',
@@ -186,8 +186,8 @@ return [
         ],
         'faq'          => [
             [
-                'q' => 'Apakah paket termurah Rp100.000 tetap dioptimalkan kecepatannya untuk pengunjung HP?',
-                'a' => 'Ya. Paket Landing Rp100.000 maupun Paket Starter Rp500.000 menggunakan standar kode ringan, kompresi WebP, dan tata letak responsif yang sama rapinya seperti paket di atasnya.',
+                'q' => 'Apakah paket termurah Rp 100.000 tetap dioptimalkan kecepatannya untuk pengunjung HP?',
+                'a' => 'Ya. Paket Landing Rp 100.000 maupun Paket Starter Rp 500.000 menggunakan standar kode ringan, kompresi WebP, dan tata letak responsif yang sama rapinya seperti paket di atasnya.',
             ],
             [
                 'q' => 'Apa tanda paling mudah bagi orang awam untuk melihat apakah websitenya bermasalah di HP?',
@@ -219,23 +219,23 @@ return [
         'img'          => 'images/blog/katalog-online-vs-toko-online-otomatis-kapan-harus-upgrade-ke-sistem-checkout.webp',
         'photo_credit' => 'Foto dokumentasi stok bebas royalti Pexels',
         'alt'          => 'Pelanggan memegang kartu pembayaran sambil meninjau halaman katalog toko online pada laptop',
-        'text'         => 'Kenali perbedaan operasional antara katalog keranjang pesanan di Paket Premium Rp3,5jt dan toko online otomasi penuh Paket Pro Rp5jt sesuai volume order Anda.',
+        'text'         => 'Kenali perbedaan operasional antara katalog keranjang pesanan di Paket Premium Rp 3,5jt dan toko online otomasi penuh Paket Pro Rp 5jt sesuai volume order Anda.',
         'takeaways'    => [
-            'Katalog online berfitur keranjang (Paket Premium Rp3.500.000) cocok saat pembeli masih butuh konfirmasi ongkir khusus, stok custom, atau diskusi grosir sebelum transfer.',
-            'Toko online otomatis (Paket Pro Rp5.000.000) cocok ketika SKU terstandar, order harian rutin datang dari berbagai kota, dan Anda ingin pembayaran lunas berjalan otomatis 24 jam.',
+            'Katalog online berfitur keranjang (Paket Premium Rp 3.500.000) cocok saat pembeli masih butuh konfirmasi ongkir khusus, stok custom, atau diskusi grosir sebelum transfer.',
+            'Toko online otomatis (Paket Pro Rp 5.000.000) cocok ketika SKU terstandar, order harian rutin datang dari berbagai kota, dan Anda ingin pembayaran lunas berjalan otomatis 24 jam.',
             'Produk berukuran unik, kue basah jarak antar lokal, atau pesanan seragam custom sering lebih efektif dengan alur keranjang ke WhatsApp admin terlebih dahulu.',
             'Jika bisnis Anda memakai Paket Premium namun ingin membuka opsi pembayaran otomatis belakangan, sistem payment gateway tetap dapat ditambahkan.',
         ],
         'lead'         => 'Saat membangun website jualan produk fisik, banyak pelaku UMKM langsung mengira sistem checkout otomatis penuh selalu lebih unggul daripada katalog online. Padahal dalam praktik harian di Indonesia, model bisnis toko yang sukses tidak selalu menuntut alur pembayaran otomatis di hari pertama. Toko kue custom, produsen seragam kerja, atau penjual alat teknik dengan berat bervariasi justru membutuhkan konfirmasi cepat dengan admin, sementara penjual skincare, buku belajar, dan fesyen retail siap kirim sangat diuntungkan oleh sistem checkout otomatis penuh.',
         'sections'     => [
             [
-                'h'    => 'Mengenal Alur Katalog Online & Keranjang Belanja (Paket Premium Rp3.500.000)',
-                'p'    => 'Pada Paket Premium Rp3.500.000, pembeli dapat menjelajahi puluhan hingga ratusan produk berdasarkan kategori, memilih varian ukuran atau warna, memasukkannya ke keranjang belanja, dan melihat estimasi total harga barang secara terstruktur. Saat menekan tombol pesan, rangkuman isi keranjang beserta data pembeli otomatis terkirim rapi ke admin atau WhatsApp toko.',
+                'h'    => 'Mengenal Alur Katalog Online & Keranjang Belanja (Paket Premium Rp 3.500.000)',
+                'p'    => 'Pada Paket Premium Rp 3.500.000, pembeli dapat menjelajahi puluhan hingga ratusan produk berdasarkan kategori, memilih varian ukuran atau warna, memasukkannya ke keranjang belanja, dan melihat estimasi total harga barang secara terstruktur. Saat menekan tombol pesan, rangkuman isi keranjang beserta data pembeli otomatis terkirim rapi ke admin atau WhatsApp toko.',
                 'p2'   => 'Alur ini menghilangkan kerepotan pembeli mengetik manual daftar barang satu per satu di chat, sambil tetap memberi ruang fleksibilitas bagi admin untuk menghitung ongkir khusus barang besar, mengecek ketersediaan warna stok toko fisik, atau memberi diskon pembelian grosir.',
             ],
             [
-                'h'    => 'Mengenal Sistem Checkout Otomatis Penuh (Paket Pro Rp5.000.000)',
-                'p'    => 'Pada Paket Pro Rp5.000.000, seluruh proses transaksi berlangsung mandiri tanpa intervensi admin hingga pembayaran berstatus lunas. Pengunjung memilih produk, memasukkan alamat hingga level kecamatan untuk mendapat tarif ekspedisi otomatis, memilih QRIS / Virtual Account / E-Wallet lewat payment gateway (Midtrans, Xendit, Duitku, atau Tripay), lalu transaksi selesai dalam hitungan detik meski terjadi pada malam hari atau akhir pekan.',
+                'h'    => 'Mengenal Sistem Checkout Otomatis Penuh (Paket Pro Rp 5.000.000)',
+                'p'    => 'Pada Paket Pro Rp 5.000.000, seluruh proses transaksi berlangsung mandiri tanpa intervensi admin hingga pembayaran berstatus lunas. Pengunjung memilih produk, memasukkan alamat hingga level kecamatan untuk mendapat tarif ekspedisi otomatis, memilih QRIS / Virtual Account / E-Wallet lewat payment gateway (Midtrans, Xendit, Duitku, atau Tripay), lalu transaksi selesai dalam hitungan detik meski terjadi pada malam hari atau akhir pekan.',
                 'p2'   => 'Selain itu, Paket Pro turut menyertakan fitur Live Chat serta pelatihan operasional admin dan dukungan teknis prioritas selama 60 hari.',
             ],
             [
@@ -243,7 +243,7 @@ return [
                 'p'     => 'Gunakan perbandingan berikut untuk mencocokkan karakteristik barang dagangan Anda dengan sistem transaksi yang paling nyaman bagi tim gudang dan pembeli.',
                 'table' => [
                     'caption' => 'Perbandingan fitur dan kecocokan bisnis antara Paket Premium dan Paket Pro Dunia Website',
-                    'headers' => ['Aspek Penjualan', 'Paket Premium (Rp3.500.000)', 'Paket Pro (Rp5.000.000)'],
+                    'headers' => ['Aspek Penjualan', 'Paket Premium (Rp 3.500.000)', 'Paket Pro (Rp 5.000.000)'],
                     'rows'    => [
                         ['Etalase & Keranjang', 'Katalog lengkap + keranjang + manajemen produk & pesanan', 'Katalog lengkap + keranjang + manajemen produk & pesanan'],
                         ['Ongkos Kirim', 'Dikonfirmasi manual / tarif lokal area oleh admin', 'Cek ongkos kirim otomatis antar kota/kecamatan se-Indonesia'],
@@ -277,7 +277,7 @@ return [
             ],
             [
                 'h'    => 'Fleksibilitas Mulai dari Katalog Lalu Mengaktifkan Otomasi Pembayaran',
-                'p'    => 'Anda selalu dapat memulai dengan Paket Premium Rp3.500.000 terlebih dahulu jika anggaran awal difokuskan ke stok barang, lalu menambahkan integrasi payment gateway sebagai fitur add-on atau naik ke alur checkout otomatis di masa mendatang. Yang terpenting adalah menata data SKU produk, foto rapi, serta bobot gram secara konsisten sejak katalog pertama dibuat.',
+                'p'    => 'Anda selalu dapat memulai dengan Paket Premium Rp 3.500.000 terlebih dahulu jika anggaran awal difokuskan ke stok barang, lalu menambahkan integrasi payment gateway sebagai fitur add-on atau naik ke alur checkout otomatis di masa mendatang. Yang terpenting adalah menata data SKU produk, foto rapi, serta bobot gram secara konsisten sejak katalog pertama dibuat.',
                 'link' => [
                     'before' => 'Bandingkan seluruh rincian Paket Premium dan Paket Pro beserta metode pembayaran yang didukung di ',
                     'text'   => 'Halaman Layanan & Paket',
@@ -288,7 +288,7 @@ return [
         ],
         'faq'          => [
             [
-                'q' => 'Apakah di Paket Premium Rp3.500.000 sudah bisa mengelola stok produk lewat admin?',
+                'q' => 'Apakah di Paket Premium Rp 3.500.000 sudah bisa mengelola stok produk lewat admin?',
                 'a' => 'Sudah. Paket Premium mencakup manajemen katalog produk, pencatatan pesanan pelanggan, domain serta hosting tahun pertama, sesi training admin, dan garansi perbaikan bug selama 30 hari.',
             ],
             [
@@ -324,7 +324,7 @@ return [
         'text'         => 'Pelajari kerangka realistis menghitung pengembalian investasi (ROI) pembuatan website berdasarkan nilai transaksi bersih per pelanggan dan penghematan waktu admin.',
         'takeaways'    => [
             'Website bukan biaya sekali buang, melainkan aset bisnis berumur panjang tanpa biaya komisi per transaksi kepada platform luar.',
-            'Cara termudah menghitung ROI website adalah membagi biaya pembuatan paket (misal Rp500rb atau Rp1,5jt) dengan rata-rata laba bersih dari satu pelanggan atau proyek baru.',
+            'Cara termudah menghitung ROI website adalah membagi biaya pembuatan paket (misal Rp 500rb atau Rp 1,5jt) dengan rata-rata laba bersih dari satu pelanggan atau proyek baru.',
             'Untuk bisnis bernilai transaksi menengah seperti klinik gigi, studio gym, kontraktor, dan paket katering, 1 hingga 4 transaksi tambahan sering kali sudah menutup modal website.',
             'Selain tambahan omzet baru, nilai ROI nyata juga datang dari berjam-jam waktu admin yang hemat berkat FAQ, jadwal, dan tarif sudah tersaji jelas.',
         ],
@@ -342,9 +342,9 @@ return [
                     'caption' => 'Contoh simulasi titik impas (break-even) investasi pembuatan website berdasarkan margin sektor',
                     'headers' => ['Contoh Sektor (Ilustratif)', 'Paket Contoh', 'Simulasi Laba Bersih per Klien', 'Estimasi Titik Impas'],
                     'rows'    => [
-                        ['Klinik Gigi / Fisioterapi', 'Paket Medium (Rp1.500.000)', 'Misal Rp300.000 per paket tindakan', 'Sekitar 5 pasien baru saja sudah impas'],
-                        ['Restoran / Katering Acara', 'Paket Starter (Rp500.000)', 'Misal Rp15.000 per porsi (paket 30 pax = Rp450rb)', 'Sekitar 1-2 order acara katering/rombongan'],
-                        ['Jasa Kontraktor / Rental / Gym', 'Paket Medium (Rp1.500.000)', 'Misal Rp750.000 laba proyek atau 4 member tahunan', 'Sekitar 2 proyek kecil atau 4 member'],
+                        ['Klinik Gigi / Fisioterapi', 'Paket Medium (Rp 1.500.000)', 'Misal Rp 300.000 per paket tindakan', 'Sekitar 5 pasien baru saja sudah impas'],
+                        ['Restoran / Katering Acara', 'Paket Starter (Rp 500.000)', 'Misal Rp 15.000 per porsi (paket 30 pax = Rp 450rb)', 'Sekitar 1-2 order acara katering/rombongan'],
+                        ['Jasa Kontraktor / Rental / Gym', 'Paket Medium (Rp 1.500.000)', 'Misal Rp 750.000 laba proyek atau 4 member tahunan', 'Sekitar 2 proyek kecil atau 4 member'],
                     ],
                 ],
                 'case'  => [
@@ -384,7 +384,7 @@ return [
             ],
             [
                 'h'    => 'Memulai dari Anggaran Terukur agar Risiko Bisnis Minimal',
-                'p'    => 'Untuk menjaga pengembalian investasi tetap aman, pilih paket sesuai nilai transaksi rata-rata usaha Anda saat ini. Usaha kuliner rintisan dapat memulai lewat Paket Landing Rp100.000 atau Paket Starter Rp500.000, sementara klinik, gym, atau penyedia jasa aktif sangat efisien mengambil Paket Medium Rp1.500.000 berpanel admin.',
+                'p'    => 'Untuk menjaga pengembalian investasi tetap aman, pilih paket sesuai nilai transaksi rata-rata usaha Anda saat ini. Usaha kuliner rintisan dapat memulai lewat Paket Landing Rp 100.000 atau Paket Starter Rp 500.000, sementara klinik, gym, atau penyedia jasa aktif sangat efisien mengambil Paket Medium Rp 1.500.000 berpanel admin.',
                 'link' => [
                     'before' => 'Cek rincian biaya awal yang transparan beserta ketentuan perpanjangan tahun ke-2 lewat ',
                     'text'   => 'Daftar Paket & Layanan',
@@ -483,7 +483,7 @@ return [
                 'p'    => 'Salah satu kendala yang sering menunda pemilik usaha memulai order adalah merasa tidak pandai merangkai kata pemasaran. Di Dunia Website, Anda tidak dituntut menulis naskah sempurna layaknya penulis iklan. Cukup ceritakan kelebihan produk Anda, siapa target pembelinya, serta kendala apa yang diselesaikan layanan tersebut, lalu tim kami membantu merapikan headline, deskripsi jasa, dan pertanyaan FAQ agar mudah dipahami pembaca awam.',
                 'case' => [
                     'title' => 'Integrasi Persiapan Domain Khusus untuk Paket Starter ke Atas',
-                    'body'  => 'Jika Anda memesan Paket Starter (Rp500.000), Medium (Rp1.500.000), Premium (Rp3.500.000), maupun Pro (Rp5.000.000), siapkan pula 2-3 alternatif nama domain (.com/.id/.my.id) beserta nama pemilik resmi agar pendaftaran domain bisa langsung dikunci begitu desain mulai dikerjakan.',
+                    'body'  => 'Jika Anda memesan Paket Starter (Rp 500.000), Medium (Rp 1.500.000), Premium (Rp 3.500.000), maupun Pro (Rp 5.000.000), siapkan pula 2-3 alternatif nama domain (.com/.id/.my.id) beserta nama pemilik resmi agar pendaftaran domain bisa langsung dikunci begitu desain mulai dikerjakan.',
                 ],
             ],
             [

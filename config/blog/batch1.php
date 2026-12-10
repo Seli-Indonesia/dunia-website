@@ -16,7 +16,7 @@ return [
         'takeaways'    => [
             'Dalam 10 detik pertama di layar HP, calon pelanggan mencari tiga hal pasti: jenis layanan atau menu, lokasi lengkap dengan patokan rute, dan cara memesan tercepat.',
             'Sektor klinik, kuliner, dan jasa lokal punya pola konversi berbeda sehingga blok informasi utama wajib disesuaikan dengan alur transaksi masing-masing usaha.',
-            'Mulai dari Paket Starter Rp500.000 hingga Paket Medium Rp1.500.000 dengan panel admin, seluruh elemen penting tersebut sudah tersusun rapi tanpa menunggu pengunjung bertanya berulang kali di chat.',
+            'Mulai dari Paket Starter Rp 500.000 hingga Paket Medium Rp 1.500.000 dengan panel admin, seluruh elemen penting tersebut sudah tersusun rapi tanpa menunggu pengunjung bertanya berulang kali di chat.',
             'Menyatukan jam operasional, bukti hasil kerja nyata, dan tautan Google Maps mengurangi chat tanya jawab dasar dan mempercepat keputusan transaksi.',
         ],
         'lead'         => 'Sebagian besar pemilik klinik praktik, kedai kopi, restoran keluarga, hingga penyedia jasa renovasi sering mengira calon pelanggan ingin membaca sejarah panjang perusahaan sejak paragraf pembuka. Pada kenyataannya, pengunjung yang menemukan bisnis Anda dari pencarian Google atau tautan WhatsApp membuka website dengan kebutuhan mendesak lewat layar ponsel sambil beraktivitas. Jika informasi jadwal praktik dokter, menu unggulan, kisaran tarif, atau tombol arah lokasi tersembunyi di balik menu berlapis, pengunjung lebih memilih menutup tab lalu mencari kompetitor terdekat.',
@@ -83,7 +83,7 @@ return [
                 'list' => [
                     'Tampilkan galeri proyek selesai disertai lokasi kota dan tahun pengerjaan.',
                     'Cantumkan batas minimal pengerjaan atau estimasi waktu respon survei.',
-                    'Gunakan Paket Starter Rp500.000 jika informasi jarang berubah, atau Paket Medium Rp1.500.000 apabila Anda ingin rutin menambah foto proyek baru lewat panel admin.',
+                    'Gunakan Paket Starter Rp 500.000 jika informasi jarang berubah, atau Paket Medium Rp 1.500.000 apabila Anda ingin rutin menambah foto proyek baru lewat panel admin.',
                 ],
                 'link' => [
                     'before' => 'Bandingkan fasilitas setiap paket mulai dari Landing hingga Pro melalui ',
@@ -100,7 +100,7 @@ return [
             ],
             [
                 'q' => 'Paket mana yang paling pas untuk klinik atau kafe yang sering mengganti menu dan jadwal?',
-                'a' => 'Paket Medium (Rp1.500.000) paling cocok karena dilengkapi panel admin berbahasa Indonesia, domain serta hosting tahun pertama, sehingga tim internal Anda dapat memperbarui menu, promo, atau jadwal praktik kapan saja.',
+                'a' => 'Paket Medium (Rp 1.500.000) paling cocok karena dilengkapi panel admin berbahasa Indonesia, domain serta hosting tahun pertama, sehingga tim internal Anda dapat memperbarui menu, promo, atau jadwal praktik kapan saja.',
             ],
             [
                 'q' => 'Apakah tombol WhatsApp bisa dibuat berbeda sesuai layanan yang diklik?',
@@ -132,7 +132,7 @@ return [
         'takeaways'    => [
             'Website membutuhkan tiga komponen dasar agar dapat diakses online: nama domain sebagai alamat, hosting sebagai ruang penyimpan file, dan SSL untuk koneksi HTTPS yang aman.',
             'Ekstensi domain (.com, .id, .my.id) menentukan kesan merek serta biaya perpanjangan tahunan, sementara kepemilikan domain idealnya terdaftar langsung atas nama bisnis klien.',
-            'Di Dunia Website, Paket Starter Rp500.000 ke atas sudah termasuk biaya domain dan hosting tahun pertama tanpa biaya tersembunyi.',
+            'Di Dunia Website, Paket Starter Rp 500.000 ke atas sudah termasuk biaya domain dan hosting tahun pertama tanpa biaya tersembunyi.',
             'Biaya perpanjangan tahun ke-2 bersifat transparan mengikuti ekstensi domain dan kapasitas server sesuai skala website Anda.',
         ],
         'lead'         => 'Bagi banyak pemilik usaha yang baru pertama kali memesan website, istilah domain, server hosting, DNS, hingga sertifikat SSL sering terasa seperti bahasa teknis yang membingungkan. Akibat kurang informasi di awal, tidak sedikit pelaku UMKM yang kaget ketika setahun kemudian menerima tagihan perpanjangan berlipat ganda atau kesulitan memindahkan websitenya karena nama domain ternyata didaftarkan atas nama pihak lain. Memahami tiga fondasi ini membantu Anda mengambil keputusan yang aman bagi aset digital bisnis dalam jangka panjang.',
@@ -179,8 +179,8 @@ return [
                 'p'    => 'Hal krusial yang wajib ditanyakan sebelum membayar vendor mana pun adalah atas nama siapa domain didaftarkan dan bagaimana mekanisme perpanjangan tahun kedua. Domain merupakan aset merek jangka panjang, bukan sewa bulanan yang bisa diputus sepihak.',
                 'list' => [
                     'Di Dunia Website, domain didaftarkan atas nama atau identitas usaha klien sehingga hak aset berada di pihak Anda.',
-                    'Paket Landing (Rp100.000) cocok untuk halaman promo ringan tanpa kewajiban beli domain baru, atau dapat dipasangkan domain opsional.',
-                    'Paket Starter (Rp500.000), Medium (Rp1.500.000), Premium (Rp3.500.000), dan Pro (Rp5.000.000) sudah mencakup domain (.com/.id/.my.id) beserta hosting tahun pertama.',
+                    'Paket Landing (Rp 100.000) cocok untuk halaman promo ringan tanpa kewajiban beli domain baru, atau dapat dipasangkan domain opsional.',
+                    'Paket Starter (Rp 500.000), Medium (Rp 1.500.000), Premium (Rp 3.500.000), dan Pro (Rp 5.000.000) sudah mencakup domain (.com/.id/.my.id) beserta hosting tahun pertama.',
                     'Sebelum memasuki tahun ke-2, besaran tarif perpanjangan tahunan sesuai ekstensi domain dan paket hosting diinformasikan secara terbuka tanpa biaya kejutan.',
                 ],
                 'link' => [
@@ -203,8 +203,8 @@ return [
         ],
         'faq'          => [
             [
-                'q' => 'Apa bedanya Paket Landing Rp100.000 dengan Paket Starter Rp500.000 soal domain?',
-                'a' => 'Pada Paket Landing Rp100.000, biaya domain dan hosting belum termasuk (opsional apabila Anda belum membeli domain sendiri). Sedangkan Paket Starter Rp500.000 ke atas sudah menyertakan domain (.com, .id, atau .my.id) dan hosting untuk tahun pertama.',
+                'q' => 'Apa bedanya Paket Landing Rp 100.000 dengan Paket Starter Rp 500.000 soal domain?',
+                'a' => 'Pada Paket Landing Rp 100.000, biaya domain dan hosting belum termasuk (opsional apabila Anda belum membeli domain sendiri). Sedangkan Paket Starter Rp 500.000 ke atas sudah menyertakan domain (.com, .id, atau .my.id) dan hosting untuk tahun pertama.',
             ],
             [
                 'q' => 'Jika tahun ke-2 saya lupa memperpanjang domain tepat waktu, apakah website langsung hilang?',
@@ -241,7 +241,7 @@ return [
             'Payment gateway menghapus proses manual meminta screenshot bukti transfer dan mengecek mutasi rekening bank satu per satu.',
             'Pembeli di Indonesia paling nyaman bertransaksi memakai QRIS dinamis, Virtual Account (BCA, Mandiri, BNI, BRI), dan e-wallet (GoPay, OVO, DANA, ShopeePay).',
             'Midtrans, Xendit, Duitku, dan Tripay memiliki karakteristik pendaftaran, biaya transaksi, dan waktu pencairan yang bisa disesuaikan dengan legalitas UMKM maupun PT.',
-            'Integrasi payment gateway sudah termasuk dalam Paket Pro Rp5.000.000 di Dunia Website dan juga dapat ditambahkan sebagai add-on pada paket lainnya.',
+            'Integrasi payment gateway sudah termasuk dalam Paket Pro Rp 5.000.000 di Dunia Website dan juga dapat ditambahkan sebagai add-on pada paket lainnya.',
         ],
         'lead'         => 'Salah satu hambatan terbesar pemilik toko online yang berjualan secara mandiri adalah kebocoran pesanan di jam sibuk atau tengah malam. Calon pembeli sudah memilih produk, tetapi membatalkan niat membeli karena harus menunggu balasan nomor rekening admin atau takut salah mengetik angka unik transfer. Pada skala puluhan pesanan per minggu saja, memeriksa mutasi m-banking satu per satu sudah sangat menyita waktu dan rentan tertukar antara dua transaksi bernilai sama. Payment gateway hadir untuk mengotomatisasi tahap pembayaran tersebut dari awal hingga status pesanan berubah menjadi lunas dalam hitungan detik.',
         'sections'     => [
@@ -286,7 +286,7 @@ return [
             ],
             [
                 'h'    => 'Menentukan Kapan Pakai Paket Pro vs Tambah Fitur Add-on',
-                'p'    => 'Jika Anda merancang toko online dengan puluhan hingga ratusan produk sekaligus sistem ongkos kirim otomatis antar kota dan Live Chat pembeli, memilih Paket Pro (Rp5.000.000) jauh lebih hemat karena seluruh integrasi sudah masuk dalam satu paket beserta training operasional dan support prioritas 60 hari.',
+                'p'    => 'Jika Anda merancang toko online dengan puluhan hingga ratusan produk sekaligus sistem ongkos kirim otomatis antar kota dan Live Chat pembeli, memilih Paket Pro (Rp 5.000.000) jauh lebih hemat karena seluruh integrasi sudah masuk dalam satu paket beserta training operasional dan support prioritas 60 hari.',
                 'p2'   => 'Namun bagi bisnis jasa, klinik, atau penyelenggara kelas yang memakai Paket Landing, Starter, Medium, maupun Premium tetapi butuh pembayaran DP booking atau pelunasan otomatis via QRIS dan Virtual Account, fitur payment gateway tetap dapat ditambahkan sebagai add-on terpisah tanpa harus memesan toko online penuh.',
                 'link' => [
                     'before' => 'Pelajari rincian dukungan Midtrans, Xendit, Duitku, dan Tripay di bagian bawah halaman ',
@@ -312,7 +312,7 @@ return [
             ],
             [
                 'q' => 'Apakah Paket Medium atau Premium bisa ditambah payment gateway?',
-                'a' => 'Bisa. Integrasi payment gateway sudah termasuk otomatis di Paket Pro (Rp5.000.000), dan tersedia sebagai fitur tambahan (add-on) pada paket Landing, Starter, Medium, maupun Premium.',
+                'a' => 'Bisa. Integrasi payment gateway sudah termasuk otomatis di Paket Pro (Rp 5.000.000), dan tersedia sebagai fitur tambahan (add-on) pada paket Landing, Starter, Medium, maupun Premium.',
             ],
             [
                 'q' => 'Berapa lama dana pembayaran QRIS atau Virtual Account masuk ke rekening pemilik toko?',
@@ -454,7 +454,7 @@ return [
                     'caption' => 'Perbandingan penulisan konten promosi lama vs struktur konten siap SEO dan GEO',
                     'headers' => ['Aspek Konten', 'Penulisan Kabur (Lemah di GEO)', 'Penulisan Faktual (Kuat Dikutip AI)'],
                     'rows'    => [
-                        ['Informasi Harga', 'Menulis "Harga murah & fleksibel, hubungi admin"', 'Menyebutkan kisaran paket jelas misal Rp100.000 hingga Rp5.000.000'],
+                        ['Informasi Harga', 'Menulis "Harga murah & fleksibel, hubungi admin"', 'Menyebutkan kisaran paket jelas misal Rp 100.000 hingga Rp 5.000.000'],
                         ['Estimasi Kerja', 'Menulis "Proses cepat dan profesional"', 'Menulis "Pengerjaan 2-3 hari kerja untuk Starter, 4-6 hari Medium"'],
                         ['Lingkup Wilayah', 'Tidak menyebut alamat kota sama sekali', 'Menulis alamat kota lengkap serta jangkauan layanan pengiriman'],
                         ['Struktur Jawaban', 'Paragraf panjang tanpa subjudul terarah', 'Memakai ringkasan inti, tabel, dan blok FAQ tanya-jawab langsung'],

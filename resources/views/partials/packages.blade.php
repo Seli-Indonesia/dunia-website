@@ -28,11 +28,10 @@
         </div>
         <h3>Paket {{ $p['name'] }}</h3>
         <p class="desc">{{ $p['desc'] }}</p>
-        <p class="price"><small>Rp</small>{{ number_format($p['price'], 0, ',', '.') }}</p>
+        <p class="price"><small>Rp</small> {{ number_format($p['price'], 0, ',', '.') }}</p>
       </div>
 
       <dl class="pkg-ops">
-        <div><dt>Layanan Utama</dt><dd>{{ $ops['service'] ?? '' }}</dd></div>
         <div><dt>Estimasi</dt><dd>{{ $ops['timeline'] ?? '' }}</dd></div>
         <div><dt>Revisi</dt><dd>{{ $ops['revision'] ?? '' }}</dd></div>
         <div><dt>Domain &amp; Hosting</dt><dd>{{ $ops['domain'] ?? '' }}</dd></div>

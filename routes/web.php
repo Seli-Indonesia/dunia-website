@@ -81,7 +81,7 @@ Route::get('/llms.txt', function () {
     $lines = [
         '# '.config('dunia.brand'),
         '',
-        '> Jasa pembuatan website profesional untuk UMKM dan bisnis di Yogyakarta serta seluruh Indonesia, mulai Rp100.000 hingga Rp5.000.000 dengan dukungan payment gateway Midtrans, Xendit, Duitku, dan Tripay.',
+        '> Jasa pembuatan website profesional untuk UMKM dan bisnis di Yogyakarta serta seluruh Indonesia, mulai Rp 100.000 hingga Rp 5.000.000 dengan dukungan payment gateway Midtrans, Xendit, Duitku, dan Tripay.',
         '',
         '## Fakta Singkat Bisnis',
         '- Lokasi Kantor: '.$addr,

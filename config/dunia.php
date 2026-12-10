@@ -20,11 +20,11 @@ return [
             'desc'           => 'Setup web promo fokus konversi siap pakai untuk kampanye atau penawaran utama.',
             'ops'            => [
                 'service'  => 'Setup web promo fokus konversi siap pakai',
-                'timeline' => 'Pengerjaan 1-2 hari kerja',
-                'revision' => '1x revisi minor tampilan/teks',
-                'domain'   => 'Opsional (bisa pakai domain sendiri atau tambah terpisah)',
-                'handover' => 'Link web siap pakai + CTA WhatsApp terpasang',
-                'support'  => 'Garansi perbaikan bug 7 hari',
+                'timeline' => '1-2 hari kerja',
+                'revision' => '1x revisi minor',
+                'domain'   => 'Opsional (domain sendiri / tambah)',
+                'handover' => 'Link aktif + CTA WhatsApp',
+                'support'  => 'Garansi bug 7 hari',
             ],
             'features'       => [
                 'Alur baca fokus konversi untuk satu penawaran utama',
@@ -55,11 +55,11 @@ return [
             'desc'           => 'Pembuatan web profil bisnis profesional lengkap dengan aktivasi domain resmi tahun pertama.',
             'ops'            => [
                 'service'  => 'Pembuatan web profil bisnis + aktivasi domain resmi',
-                'timeline' => 'Pengerjaan 2-3 hari kerja',
+                'timeline' => '2-3 hari kerja',
                 'revision' => '2x revisi desain & konten',
-                'domain'   => 'Termasuk domain (.com/.id/.my.id) & hosting tahun pertama',
-                'handover' => 'Kepemilikan domain atas nama klien + panduan singkat',
-                'support'  => 'Garansi perbaikan bug 14 hari',
+                'domain'   => 'Domain (.com/.id/.my.id) + hosting 1 thn',
+                'handover' => 'Domain atas nama klien + panduan',
+                'support'  => 'Garansi bug 14 hari',
             ],
             'features'       => [
                 'Tampilan profil usaha profesional',
@@ -91,11 +91,11 @@ return [
             'desc'           => 'Pembuatan web bisnis dinamis dengan Panel Admin mandiri, domain resmi, hosting, dan SSL keamanan.',
             'ops'            => [
                 'service'  => 'Pembuatan web bisnis dinamis + instalasi Panel Admin mandiri',
-                'timeline' => 'Pengerjaan 4-6 hari kerja',
-                'revision' => '3x revisi desain & struktur konten',
-                'domain'   => 'Termasuk domain, hosting & SSL keamanan tahun pertama',
-                'handover' => 'Akses Panel Admin penuh + panduan edit mandiri',
-                'support'  => 'Garansi bug & support WhatsApp 30 hari',
+                'timeline' => '4-6 hari kerja',
+                'revision' => '3x revisi desain & struktur',
+                'domain'   => 'Domain + hosting + SSL 1 thn',
+                'handover' => 'Panel Admin CMS + panduan',
+                'support'  => 'Garansi bug & WA 30 hari',
             ],
             'features'       => [
                 'Semua kelengkapan Website Starter',
@@ -126,11 +126,11 @@ return [
             'desc'           => 'Pembangunan web Online Shop lengkap dengan setup katalog produk, keranjang, dan training dashboard toko.',
             'ops'            => [
                 'service'  => 'Pembangunan web Online Shop + setup katalog & alur pesanan',
-                'timeline' => 'Pengerjaan 7-10 hari kerja',
+                'timeline' => '7-10 hari kerja',
                 'revision' => '3x revisi desain & alur toko',
-                'domain'   => 'Termasuk domain, hosting & SSL keamanan tahun pertama',
-                'handover' => 'Dashboard toko + training kelola produk & pesanan',
-                'support'  => 'Garansi bug & support WhatsApp 30 hari',
+                'domain'   => 'Domain + hosting + SSL 1 thn',
+                'handover' => 'Dashboard toko + training admin',
+                'support'  => 'Garansi bug & WA 30 hari',
             ],
             'features'       => [
                 'Semua kelengkapan Website Usaha',
@@ -161,11 +161,11 @@ return [
             'desc'           => 'Pembangunan sistem e-commerce otomatis lengkap dengan integrasi payment gateway, ongkir, dan pendampingan prioritas.',
             'ops'            => [
                 'service'  => 'Pembangunan e-commerce otomatis + integrasi payment & kurir',
-                'timeline' => 'Pengerjaan 10-14 hari kerja',
-                'revision' => '4x revisi prioritas menyeluruh',
-                'domain'   => 'Termasuk domain, hosting & SSL keamanan tahun pertama',
-                'handover' => 'Setup payment gateway/ekspedisi + training operasional penuh',
-                'support'  => 'Support prioritas & garansi perbaikan bug 60 hari',
+                'timeline' => '10-14 hari kerja',
+                'revision' => '4x revisi prioritas',
+                'domain'   => 'Domain + hosting + SSL 1 thn',
+                'handover' => 'Setup payment & kurir + training',
+                'support'  => 'Support prioritas & bug 60 hari',
             ],
             'features'       => [
                 'Semua kelengkapan Online Shop',
@@ -219,8 +219,8 @@ return [
     'order_steps_7' => [
         [
             'num'     => '01',
-            'title'   => 'Konsultasi & Pilih Paket',
-            'short'   => 'Hubungi kami via WhatsApp untuk menyampaikan kebutuhan usaha dan memilih paket yang sesuai.',
+            'title'   => 'Konsultasi & Diskusi Kebutuhan',
+            'short'   => 'Hubungi kami via WhatsApp untuk menyampaikan kebutuhan usaha dan tujuan pembuatan website.',
             'desc'    => 'Hubungi kami melalui WhatsApp untuk menyampaikan kebutuhan website dan jenis usaha Anda.',
             'from'    => [
                 'Jenis usaha atau bisnis',
@@ -434,13 +434,13 @@ return [
 
     // Redaksi & bukti ulasan klien (fallback SSR sebelum sinkronisasi Supabase)
     'testimonials' => [
-        ['name' => 'Giga (Guntur Geni Gym)', 'role' => 'Fitness & Gym', 'proof_type' => 'tf', 'project_label' => 'Paket Pro - Web Gym + QR Check-in', 'project_url' => 'https://galora.web.id', 'review_date' => '2026', 'text' => 'Pembayaran fleksibel bisa dicicil, respon cepat, dan website Guntur Geni plus fitur absen QR & panel member langsung jalan.'],
-        ['name' => 'Raka (Kala Roastery)', 'role' => 'Kuliner & Roastery', 'proof_type' => 'wa', 'project_label' => 'Paket Landing - Promo & Order WA', 'project_url' => 'https://kala-roastery-cyan.vercel.app/', 'review_date' => 'Des 2026', 'text' => 'Pengerjaan cepat, daftar menu kopi di HP enak dibaca pelanggan, dan tombol pemesanan langsung masuk WhatsApp kami.'],
-        ['name' => 'Kencana Dining', 'role' => 'Restoran Fine Dining', 'proof_type' => 'web', 'project_label' => 'Paket Starter - Reservasi Meja', 'project_url' => 'https://kencana-dining.vercel.app/', 'review_date' => 'Des 2026', 'text' => 'Halaman reservasi dan menu langsung live sesuai arahan brand kami, membantu calon tamu cek detail sebelum datang.'],
-        ['name' => 'Nala Family Clinic', 'role' => 'Klinik Kesehatan', 'proof_type' => 'tf', 'project_label' => 'Paket Medium - Web Klinik', 'review_date' => 'Des 2026', 'text' => 'Pelunasan paket Medium langsung diproses, jadwal dokter dan layanan klinik tampil rapi di HP.'],
-        ['name' => 'Riyan', 'role' => 'Personal Trainer', 'proof_type' => 'review', 'project_label' => 'Paket Starter - Coach Dedi', 'project_url' => 'https://personal-trainer-ivory-two.vercel.app', 'review_date' => 'Klien Terverifikasi', 'text' => 'Websitenya rapi dan nyaman dibuka di HP. Proses revisinya jelas dan jadwal konsultasi klien jadi lebih tertata.'],
-        ['name' => 'Putra', 'role' => 'Kesehatan & Klinik', 'proof_type' => 'review', 'project_label' => 'Website Profil Klinik', 'review_date' => 'Klien Terverifikasi', 'text' => 'Tampilannya bersih dan jadwal layanan mudah dipahami pasien. Komunikasi selama pengerjaan cepat dan membantu.'],
-        ['name' => 'Alif', 'role' => 'Konstruksi & Kontraktor', 'proof_type' => 'review', 'project_label' => 'Website Kontraktor', 'review_date' => 'Klien Terverifikasi', 'text' => 'Website tampil meyakinkan saat kami kirimkan ke calon klien proyek bangunan. Komunikasinya enak dan responsif.'],
+        ['name' => 'Giga (Guntur Geni Gym)', 'role' => 'Fitness & Gym', 'proof_type' => 'tf', 'project_label' => 'Paket Pro - Web Gym + QR Check-in', 'project_url' => 'https://galora.web.id', 'review_date' => 'Klien Terverifikasi', 'text' => 'Pembayaran fleksibel bisa dicicil, respon cepat, dan website Guntur Geni plus fitur absen QR & panel member langsung jalan.'],
+        ['name' => 'Raka (Kala Roastery)', 'role' => 'Kuliner & Roastery', 'proof_type' => 'wa', 'project_label' => 'Paket Landing - Promo & Order WA', 'project_url' => 'https://kala-roastery-cyan.vercel.app/', 'review_date' => 'Klien Terverifikasi', 'text' => 'Pengerjaan cepat, daftar menu kopi di HP enak dibaca pelanggan, dan tombol pemesanan langsung masuk WhatsApp kami.'],
+        ['name' => 'Kencana Dining', 'role' => 'Restoran Fine Dining', 'proof_type' => 'web', 'project_label' => 'Paket Starter - Reservasi Meja', 'project_url' => 'https://kencana-dining.vercel.app/', 'review_date' => 'Klien Terverifikasi', 'text' => 'Halaman reservasi dan menu langsung live sesuai arahan brand kami, membantu calon tamu cek detail sebelum datang.'],
+        ['name' => 'Nala Family Clinic', 'role' => 'Klinik Kesehatan', 'proof_type' => 'review', 'project_label' => 'Paket Medium - Web Klinik', 'review_date' => 'Klien Terverifikasi', 'text' => 'Pelunasan paket Medium langsung diproses, jadwal dokter dan layanan klinik tampil rapi di HP.'],
+        ['name' => 'Riyan', 'role' => 'Personal Trainer', 'proof_type' => 'review', 'project_label' => 'Paket Starter - Web Personal Trainer', 'project_url' => 'https://personal-trainer-ivory-two.vercel.app', 'review_date' => 'Klien Terverifikasi', 'text' => 'Websitenya rapi dan nyaman dibuka di HP. Proses revisinya jelas dan jadwal konsultasi klien jadi lebih tertata.'],
+        ['name' => 'Putra', 'role' => 'Kesehatan & Klinik', 'proof_type' => 'review', 'project_label' => 'Paket Starter - Web Klinik', 'review_date' => 'Klien Terverifikasi', 'text' => 'Tampilannya bersih dan jadwal layanan mudah dipahami pasien. Komunikasi selama pengerjaan cepat dan membantu.'],
+        ['name' => 'Alif', 'role' => 'Konstruksi & Kontraktor', 'proof_type' => 'review', 'project_label' => 'Paket Starter - Web Kontraktor', 'review_date' => 'Klien Terverifikasi', 'text' => 'Website tampil meyakinkan saat kami kirimkan ke calon klien proyek bangunan. Komunikasinya enak dan responsif.'],
     ],
 
     'faq' => [

@@ -16,7 +16,7 @@ return [
         'takeaways'    => [
             'Menanyakan ongkos kirim secara manual di chat memutus momentum pembelian; perhitungan tarif otomatis di halaman checkout menjaga pembeli menyelesaikan transaksi saat itu juga.',
             'Akurasi berat produk dalam gram serta penetapan gudang asal per kota/kecamatan mencegah selisih ongkos kirim yang merugikan penjual.',
-            'Penggabungan cek ongkir otomatis, payment gateway, dan notifikasi pesanan otomatis sudah menjadi satu kesatuan di Paket Pro Rp5.000.000.',
+            'Penggabungan cek ongkir otomatis, payment gateway, dan notifikasi pesanan otomatis sudah menjadi satu kesatuan di Paket Pro Rp 5.000.000.',
             'Notifikasi status pesanan dari dibayar hingga nomor resi dikirim menurunkan beban chat "paket saya sudah sampai mana" kepada admin toko.',
         ],
         'lead'         => 'Banyak toko online UMKM di Instagram atau WhatsApp Business sebenarnya sudah memiliki produk menarik dan tingkat kunjungan harian yang tinggi, tetapi angka transaksi selesai tertahan di tahap terakhir: menghitung ongkos kirim. Setiap kali calon pembeli berasal dari luar kota, admin harus membuka aplikasi cek ongkir, mencari kecamatan tujuan, menanyakan perkiraan berat paket ke bagian gudang, lalu mengetik balasan manual. Jika balasan tertunda lima belas menit saja, antusiasme pembeli keburu dingin atau berpindah ke toko lain yang menampilkan total biaya secara instan.',
@@ -28,7 +28,7 @@ return [
             ],
             [
                 'h'     => 'Alur Checkout Terpadu dari Keranjang hingga Pengemasan Gudang',
-                'p'     => 'Pada implementasi toko online otomatis di Paket Pro (Rp5.000.000), modul pengiriman bekerja beriringan dengan keranjang belanja dan payment gateway.',
+                'p'     => 'Pada implementasi toko online otomatis di Paket Pro (Rp 5.000.000), modul pengiriman bekerja beriringan dengan keranjang belanja dan payment gateway.',
                 'table' => [
                     'caption' => 'Urutan proses otomatis pada toko online terintegrasi ongkir dan notifikasi',
                     'headers' => ['Tahap Transaksi', 'Aksi Pembeli / Sistem', 'Data yang Diproses Otomatis'],
@@ -91,7 +91,7 @@ return [
                 'a' => 'Bisa. Saat setup toko online berlangsung, Anda menentukan kurir mana saja yang memang mudah dijangkau atau sering digunakan oleh tim gudang Anda sehingga daftar pilihannya tidak membingungkan pembeli.',
             ],
             [
-                'q' => 'Apakah Paket Pro Rp5.000.000 sudah termasuk bimbingan cara kelola pesanan dan ongkir?',
+                'q' => 'Apakah Paket Pro Rp 5.000.000 sudah termasuk bimbingan cara kelola pesanan dan ongkir?',
                 'a' => 'Sudah termasuk. Paket Pro mencakup domain dan hosting tahun pertama, integrasi payment gateway lengkap, ongkir otomatis, Live Chat, training operasional admin, serta support prioritas 60 hari.',
             ],
         ],
@@ -121,7 +121,7 @@ return [
             'Media sosial adalah etalase pinjaman dengan aturan algoritma yang terus berubah, sedangkan website dengan domain resmi adalah rumah digital yang Anda kendalikan penuh.',
             'Pelanggan serius, calon mitra B2B, hingga pasien klinik mencari ulasan, daftar tarif, dan keaslian usaha lewat pencarian Google sebelum mempercayakan transaksi.',
             'Dengan website terstruktur, calon pembeli dari iklan atau bio Instagram langsung menemukan katalog, jam buka, dan tombol WhatsApp tanpa menggulir puluhan postingan lama.',
-            'Biaya memiliki website profesional kini sangat terjangkau bagi UMKM, mulai Paket Landing Rp100.000 hingga Starter Rp500.000 sudah termasuk domain dan hosting tahun pertama.',
+            'Biaya memiliki website profesional kini sangat terjangkau bagi UMKM, mulai Paket Landing Rp 100.000 hingga Starter Rp 500.000 sudah termasuk domain dan hosting tahun pertama.',
         ],
         'lead'         => 'Pertanyaan yang paling sering diucapkan pelaku UMKM ketika diajak membangun website adalah, "Usaha saya sudah ramai di Instagram dan TikTok, apakah masih perlu website sendiri?" Pertanyaan tersebut wajar karena media sosial memang cepat mendatangkan interaksi awal tanpa biaya awal. Namun menyandarkan seluruh aktivitas jualan, katalog harga, dan arsip kepercayaan bisnis pada satu akun media sosial menyimpan risiko besar yang kerap baru disadari ketika akun mengalami pembatasan jangkauan, diretas, atau saat calon pembeli besar meminta profil resmi perusahaan.',
         'sections'     => [
@@ -160,8 +160,8 @@ return [
             ],
             [
                 'h'    => 'Menjawab Keraguan Klasik: Mahal dan Susah Diurus',
-                'p'    => 'Stigma bahwa membuat website harus menyiapkan dana belasan juta rupiah serta memiliki karyawan IT khusus sudah lama tidak relevan. Untuk tahap awal, UMKM dapat memilih Paket Landing (Rp100.000) khusus satu penawaran promo atau Paket Starter (Rp500.000) yang sudah mencakup domain (.com, .id, atau .my.id) dan hosting tahun pertama.',
-                'p2'   => 'Jika usaha Anda rutin mengubah katalog dan promo, Paket Medium (Rp1.500.000) sudah dilengkapi panel admin berbahasa Indonesia agar pemilik atau staf non-teknis dapat menyunting teks maupun foto sendiri kapan saja.',
+                'p'    => 'Stigma bahwa membuat website harus menyiapkan dana belasan juta rupiah serta memiliki karyawan IT khusus sudah lama tidak relevan. Untuk tahap awal, UMKM dapat memilih Paket Landing (Rp 100.000) khusus satu penawaran promo atau Paket Starter (Rp 500.000) yang sudah mencakup domain (.com, .id, atau .my.id) dan hosting tahun pertama.',
+                'p2'   => 'Jika usaha Anda rutin mengubah katalog dan promo, Paket Medium (Rp 1.500.000) sudah dilengkapi panel admin berbahasa Indonesia agar pemilik atau staf non-teknis dapat menyunting teks maupun foto sendiri kapan saja.',
                 'link' => [
                     'before' => 'Tinjau seluruh pilihan paket dan contoh proyek lintas industri melalui ',
                     'text'   => 'Halaman Layanan & Paket',
@@ -192,7 +192,7 @@ return [
             ],
             [
                 'q' => 'Berapa modal awal paling hemat untuk UMKM yang ingin punya website sendiri?',
-                'a' => 'Anda bisa mulai dari Paket Landing Rp100.000 untuk penawaran spesifik, atau Paket Starter Rp500.000 yang sudah menyertakan nama domain resmi (.com/.id/.my.id) dan hosting tahun pertama.',
+                'a' => 'Anda bisa mulai dari Paket Landing Rp 100.000 untuk penawaran spesifik, atau Paket Starter Rp 500.000 yang sudah menyertakan nama domain resmi (.com/.id/.my.id) dan hosting tahun pertama.',
             ],
             [
                 'q' => 'Bagaimana kalau nanti usaha saya berkembang dan butuh fitur jualan otomatis?',
@@ -201,7 +201,7 @@ return [
         ],
         'cta'          => [
             'title'          => 'Saatnya usaha Anda punya rumah digital resmi di Google',
-            'body'           => 'Mulai dari Paket Landing Rp100rb hingga Website Starter Rp500rb berdomain resmi. Konsultasikan kebutuhan usaha Anda sekarang.',
+            'body'           => 'Mulai dari Paket Landing Rp 100rb hingga Website Starter Rp 500rb berdomain resmi. Konsultasikan kebutuhan usaha Anda sekarang.',
             'primary_text'   => 'Konsultasi Website UMKM via WA',
             'primary_wa'     => 'Halo Dunia Website, saya pelaku UMKM dan ingin membuat website resmi usaha saya.',
             'secondary_text' => 'Lihat Daftar Paket Harga',
@@ -222,12 +222,12 @@ return [
         'alt'          => 'Pengguna mengetik dan memperbarui konten halaman website lewat panel admin di layar laptop',
         'text'         => 'Tanpa menyentuh kode pemrograman, pelajari cara pemilik usaha atau admin toko mengedit layanan, tarif promo, foto produk, hingga artikel blog lewat panel admin.',
         'takeaways'    => [
-            'Panel admin pada Paket Medium (Rp1.500.000) dirancang memakai antarmuka berbahasa Indonesia yang akrab seperti mengisi formulir dokumen biasa.',
+            'Panel admin pada Paket Medium (Rp 1.500.000) dirancang memakai antarmuka berbahasa Indonesia yang akrab seperti mengisi formulir dokumen biasa.',
             'Staf non-teknis dapat mengganti harga, menonaktifkan promo lama, menambah foto proyek terbaru, dan menerbitkan artikel blog secara mandiri kapan saja.',
             'Setiap serah terima Paket Medium sudah disertai panduan pemakaian terstruktur dan garansi dukungan teknis selama 30 hari pasca-tayang.',
             'Kebiasaan menjaga ukuran foto ringan (< 200 KB) sebelum unggah menjaga kecepatan akses website tetap kencang dari waktu ke waktu.',
         ],
-        'lead'         => 'Ketakutan terbesar banyak pemilik usaha setelah website selesai dibuat adalah merasa terkunci dan terus bergantung pada jasa developer setiap kali hanya ingin mengganti satu angka harga atau mengunggah foto produk musiman. Akibatnya, promo lebaran yang sudah berakhir dua bulan lalu masih terpampang di halaman depan, atau tarif paket terbaru belum sempat diperbarui. Paket Medium Rp1.500.000 di Dunia Website memang hadir untuk menjawab kebutuhan kemandirian pengelolaan tersebut melalui panel admin yang praktis bagi pengguna non-IT.',
+        'lead'         => 'Ketakutan terbesar banyak pemilik usaha setelah website selesai dibuat adalah merasa terkunci dan terus bergantung pada jasa developer setiap kali hanya ingin mengganti satu angka harga atau mengunggah foto produk musiman. Akibatnya, promo lebaran yang sudah berakhir dua bulan lalu masih terpampang di halaman depan, atau tarif paket terbaru belum sempat diperbarui. Paket Medium Rp 1.500.000 di Dunia Website memang hadir untuk menjawab kebutuhan kemandirian pengelolaan tersebut melalui panel admin yang praktis bagi pengguna non-IT.',
         'sections'     => [
             [
                 'h'    => 'Mengenal Struktur Panel Admin yang Ramah Pengguna Awam',
@@ -252,9 +252,9 @@ return [
                     'caption' => 'Panduan memilih kebutuhan pengelolaan mandiri antara Starter, Medium, dan Premium',
                     'headers' => ['Karakter Usaha', 'Frekuensi Perubahan Isi', 'Paket yang Disarankan'],
                     'rows'    => [
-                        ['Satu penawaran promo iklan singkat', 'Hanya sesekali bila kampanye berganti', 'Paket Landing (Rp100.000)'],
-                        ['Profil bisnis tetap (kontraktor/jasa inti)', 'Perubahan jarang (setiap beberapa bulan)', 'Paket Starter (Rp500.000)'],
-                        ['Rutin update proyek, jadwal, promo atau artikel', 'Mingguan atau bulanan oleh staf internal', 'Paket Medium (Rp1.500.000) + Panel Admin'],
+                        ['Satu penawaran promo iklan singkat', 'Hanya sesekali bila kampanye berganti', 'Paket Landing (Rp 100.000)'],
+                        ['Profil bisnis tetap (kontraktor/jasa inti)', 'Perubahan jarang (setiap beberapa bulan)', 'Paket Starter (Rp 500.000)'],
+                        ['Rutin update proyek, jadwal, promo atau artikel', 'Mingguan atau bulanan oleh staf internal', 'Paket Medium (Rp 1.500.000) + Panel Admin'],
                         ['Menjual banyak SKU & terima pesanan rutin', 'Stok & status pesanan berubah setiap hari', 'Paket Premium / Pro + Training Admin'],
                     ],
                 ],
@@ -299,8 +299,8 @@ return [
                 'a' => 'Panel admin bisa diakses lewat browser laptop maupun ponsel, namun untuk mengunggah beberapa foto atau merapikan teks panjang sangat disarankan menggunakan layar laptop agar lebih nyaman.',
             ],
             [
-                'q' => 'Apakah Paket Starter Rp500.000 sudah memiliki panel admin seperti Paket Medium?',
-                'a' => 'Paket Starter Rp500.000 dirancang untuk profil bisnis inti dengan domain dan hosting tahun pertama (2x revisi saat pembuatan), sedangkan fitur panel admin ubah isi sendiri tersedia mulai dari Paket Medium Rp1.500.000.',
+                'q' => 'Apakah Paket Starter Rp 500.000 sudah memiliki panel admin seperti Paket Medium?',
+                'a' => 'Paket Starter Rp 500.000 dirancang untuk profil bisnis inti dengan domain dan hosting tahun pertama (2x revisi saat pembuatan), sedangkan fitur panel admin ubah isi sendiri tersedia mulai dari Paket Medium Rp 1.500.000.',
             ],
             [
                 'q' => 'Bagaimana jika nanti staf saya tidak sengaja menghapus suatu konten?',
@@ -309,9 +309,9 @@ return [
         ],
         'cta'          => [
             'title'          => 'Mau website usaha yang bebas diperbarui sendiri kapan saja?',
-            'body'           => 'Paket Medium (Rp1.500.000) hadir dengan panel admin, domain, hosting, SSL tahun pertama, 3x revisi, dan garansi support 30 hari.',
+            'body'           => 'Paket Medium (Rp 1.500.000) hadir dengan panel admin, domain, hosting, SSL tahun pertama, 3x revisi, dan garansi support 30 hari.',
             'primary_text'   => 'Pesan Paket Medium via WA',
-            'primary_wa'     => 'Halo Dunia Website, saya tertarik memesan Paket Medium Rp1.500.000 yang ada panel adminnya.',
+            'primary_wa'     => 'Halo Dunia Website, saya tertarik memesan Paket Medium Rp 1.500.000 yang ada panel adminnya.',
             'secondary_text' => 'Lihat Detail Paket Medium',
             'secondary_path' => '/layanan-paket',
         ],
@@ -328,10 +328,10 @@ return [
         'img'          => 'images/blog/perbedaan-landing-page-dan-company-profile-untuk-bisnis-baru.webp',
         'photo_credit' => 'Foto dokumentasi stok bebas royalti Pexels',
         'alt'          => 'Meja kerja modern dengan laptop, ponsel, dan kamera sebagai simbol materi profil perusahaan dan halaman promo',
-        'text'         => 'Pahami perbedaan tujuan, struktur konten, dan efisiensi biaya antara Landing Page fokus kampanye Rp100.000 vs website Company Profile Starter Rp500.000.',
+        'text'         => 'Pahami perbedaan tujuan, struktur konten, dan efisiensi biaya antara Landing Page fokus kampanye Rp 100.000 vs website Company Profile Starter Rp 500.000.',
         'takeaways'    => [
             'Landing Page berfokus pada satu penawaran atau satu kampanye spesifik agar pengunjung langsung menekan tombol CTA tanpa terdistraksi menu lain.',
-            'Website Company Profile (seperti Paket Starter Rp500.000) mempresentasikan identitas perusahaan secara menyeluruh: profil bisnis, seluruh lini layanan, portofolio, lokasi, dan kontak resmi.',
+            'Website Company Profile (seperti Paket Starter Rp 500.000) mempresentasikan identitas perusahaan secara menyeluruh: profil bisnis, seluruh lini layanan, portofolio, lokasi, dan kontak resmi.',
             'Gunakan Landing Page saat mengetes iklan promo produk baru; pilih Company Profile atau Website Starter saat membangun kredibilitas jangka panjang di Google dan mitra B2B.',
             'Keduanya tetap dapat bertumbuh menuju Paket Medium, Premium, atau Pro sesuai penambahan kebutuhan bisnis Anda.',
         ],
@@ -340,11 +340,11 @@ return [
             [
                 'h'    => 'Memahami Fungsi Inti Landing Page untuk Konversi Terfokus',
                 'p'    => 'Landing Page adalah halaman web tunggal yang didesain khusus untuk melayani satu tujuan spesifik. Semua susunan judul, penjelasan manfaat, bukti ulasan, hingga tombol kontak diarahkan ke satu tindakan tunggal, misalnya daftar kelas trial, klaim promo servis bulan ini, atau pesan produk unggulan lewat WhatsApp.',
-                'p2'   => 'Oleh karena fokus tersebut, Landing Page biasanya meminimalkan tautan keluar ke halaman-halaman lain yang dapat mengalihkan perhatian pengunjung iklan. Pada Paket Landing Rp100.000 di Dunia Website, proses pengerjaan berlangsung cepat hanya 1-2 hari kerja dengan 1x revisi minor dan garansi bug 7 hari.',
+                'p2'   => 'Oleh karena fokus tersebut, Landing Page biasanya meminimalkan tautan keluar ke halaman-halaman lain yang dapat mengalihkan perhatian pengunjung iklan. Pada Paket Landing Rp 100.000 di Dunia Website, proses pengerjaan berlangsung cepat hanya 1-2 hari kerja dengan 1x revisi minor dan garansi bug 7 hari.',
             ],
             [
                 'h'    => 'Memahami Fungsi Website Company Profile bagi Identitas Perusahaan',
-                'p'    => 'Website Company Profile (tersedia mulai dari Paket Starter Rp500.000 atau Paket Medium Rp1.500.000 dengan panel admin) bertindak sebagai kantor pusat digital perusahaan di internet. Tujuannya bukan hanya mengejar klik iklan hari ini, melainkan meyakinkan calon klien jangka panjang bahwa usaha Anda resmi, kompeten, dan berpengalaman.',
+                'p'    => 'Website Company Profile (tersedia mulai dari Paket Starter Rp 500.000 atau Paket Medium Rp 1.500.000 dengan panel admin) bertindak sebagai kantor pusat digital perusahaan di internet. Tujuannya bukan hanya mengejar klik iklan hari ini, melainkan meyakinkan calon klien jangka panjang bahwa usaha Anda resmi, kompeten, dan berpengalaman.',
                 'p2'   => 'Di dalamnya tertata struktur profil usaha, seluruh daftar layanan atau katalog utama, galeri hasil karya atau portofolio, halaman Kontak beralamat lengkap beserta Google Maps, serta identitas domain resmi (.com, .id, atau .my.id) tahun pertama.',
             ],
             [
@@ -352,7 +352,7 @@ return [
                 'p'     => 'Gunakan perbandingan konkret di bawah ini sebelum menentukan jenis website pertama untuk bisnis Anda.',
                 'table' => [
                     'caption' => 'Perbandingan karakteristik Landing Page (Paket Landing) dan Company Profile (Paket Starter)',
-                    'headers' => ['Parameter', 'Landing Page (Paket Landing Rp100rb)', 'Company Profile (Paket Starter Rp500rb)'],
+                    'headers' => ['Parameter', 'Landing Page (Paket Landing Rp 100rb)', 'Company Profile (Paket Starter Rp 500rb)'],
                     'rows'    => [
                         ['Tujuan Utama', 'Satu kampanye promo, uji produk, atau penawaran jasa tunggal', 'Profil bisnis menyeluruh untuk klien, pasien & mitra'],
                         ['Struktur Navigasi', 'Ringkas fokus menuju satu CTA WhatsApp / formulir', 'Struktur profil lengkap dengan alur layanan, bukti & kontak'],
@@ -366,7 +366,7 @@ return [
                 'p'    => 'Keputusan menjadi jauh lebih mudah ketika kita melihat situasi nyata jenis usaha yang dijalankan.',
                 'sub'  => [
                     [
-                        'h3' => 'Kapan memilih Paket Landing Rp100.000?',
+                        'h3' => 'Kapan memilih Paket Landing Rp 100.000?',
                         'p'  => 'Pilih Landing Page apabila Anda sedang menjalankan kondisi berikut ini.',
                         'list' => [
                             'Meluncurkan produk baru atau kelas pelatihan singkat yang dipromosikan lewat iklan Instagram/TikTok.',
@@ -375,7 +375,7 @@ return [
                         ],
                     ],
                     [
-                        'h3' => 'Kapan langsung mengambil Paket Starter Rp500.000 atau Medium Rp1.500.000?',
+                        'h3' => 'Kapan langsung mengambil Paket Starter Rp 500.000 atau Medium Rp 1.500.000?',
                         'p'  => 'Pilih profil bisnis berdomain resmi sejak hari pertama untuk situasi berikut.',
                         'list' => [
                             'Bisnis Anda berbentuk klinik kesehatan, restoran, bengkel, studio desain, sekolah, atau kontraktor dengan beberapa jenis layanan.',
@@ -404,23 +404,23 @@ return [
         ],
         'faq'          => [
             [
-                'q' => 'Apakah Landing Page Rp100.000 tampilannya tetap rapi di layar ponsel?',
+                'q' => 'Apakah Landing Page Rp 100.000 tampilannya tetap rapi di layar ponsel?',
                 'a' => 'Tetap rapi dan responsif penuh di ponsel, tablet, maupun desktop. Ukuran tombol WhatsApp, keterbacaan huruf, serta tata letak antar blok dibuat khusus tanpa terpotong di layar HP.',
             ],
             [
-                'q' => 'Jika sudah mengambil Paket Starter Rp500.000, perlukah membeli domain sendiri lagi?',
-                'a' => 'Tidak perlu. Biaya registrasi domain (.com, .id, atau .my.id) dan hosting untuk tahun pertama sudah termasuk di dalam harga Paket Starter Rp500.000.',
+                'q' => 'Jika sudah mengambil Paket Starter Rp 500.000, perlukah membeli domain sendiri lagi?',
+                'a' => 'Tidak perlu. Biaya registrasi domain (.com, .id, atau .my.id) dan hosting untuk tahun pertama sudah termasuk di dalam harga Paket Starter Rp 500.000.',
             ],
             [
                 'q' => 'Bagaimana kalau di tengah jalan saya ternyata butuh fitur edit isi sendiri?',
-                'a' => 'Anda dapat berkonsultasi untuk meningkatkan paket ke Paket Medium Rp1.500.000 yang sudah menyediakan panel admin berbahasa Indonesia dan garansi support 30 hari.',
+                'a' => 'Anda dapat berkonsultasi untuk meningkatkan paket ke Paket Medium Rp 1.500.000 yang sudah menyediakan panel admin berbahasa Indonesia dan garansi support 30 hari.',
             ],
         ],
         'cta'          => [
             'title'          => 'Masih menimbang antara Paket Landing atau Starter untuk bisnis baru Anda?',
             'body'           => 'Ceritakan model usaha dan tujuan website Anda lewat WhatsApp; tim kami bantu pilihkan opsi yang paling hemat dan tepat guna.',
             'primary_text'   => 'Tanya Rekomendasi Paket via WA',
-            'primary_wa'     => 'Halo Dunia Website, saya ingin tanya kecocokan antara Paket Landing Rp100rb dan Paket Starter Rp500rb untuk usaha baru saya.',
+            'primary_wa'     => 'Halo Dunia Website, saya ingin tanya kecocokan antara Paket Landing Rp 100rb dan Paket Starter Rp 500rb untuk usaha baru saya.',
             'secondary_text' => 'Buka Galeri Portofolio',
             'secondary_path' => '/portofolio',
         ],
@@ -441,7 +441,7 @@ return [
         'takeaways'    => [
             'Kesalahan umum pemilik bisnis rintisan adalah langsung memesan sistem toko online kompleks saat produk dan alur pasarnya belum tervalidasi.',
             'Strategi bertahap menjaga arus kas usaha tetap sehat sambil memastikan setiap fase pertumbuhan didukung fasilitas website yang pas.',
-            'Jalur 5 paket Dunia Website (Landing Rp100rb, Starter Rp500rb, Medium Rp1,5jt, Premium Rp3,5jt, dan Pro Rp5jt) dirancang saling terhubung untuk skema naik kelas.',
+            'Jalur 5 paket Dunia Website (Landing Rp 100rb, Starter Rp 500rb, Medium Rp 1,5jt, Premium Rp 3,5jt, dan Pro Rp 5jt) dirancang saling terhubung untuk skema naik kelas.',
             'Setiap upgrade melanjutkan fondasi brand, domain, dan aset konten yang sudah ada tanpa membongkar ulang dari awal.',
         ],
         'lead'         => 'Banyak calon wirausaha berhenti melangkah membuat website karena merasa modal idealnya harus langsung jutaan rupiah demi meniru toko online besar. Padahal dalam praktik bisnis UMKM, membangun infrastruktur digital paling aman adalah menyesuaikannya dengan volume transaksi saat ini. Mengeluarkan dana besar sebelum produk benar-benar diuji di pasar hanya membuat anggaran promosi menipis, sementara menunda hadir secara online sampai produk sempurna justru membuang peluang pelanggan potensial setiap hari.',
@@ -458,11 +458,11 @@ return [
                     'caption' => 'Tahapan pemilihan paket website Dunia Website berdasarkan fase pertumbuhan bisnis',
                     'headers' => ['Fase Bisnis', 'Paket & Biaya', 'Fokus Operasional Utama'],
                     'rows'    => [
-                        ['1. Uji Promo / Validasi Penawaran', 'Paket Landing (Rp100.000)', 'Satu penawaran fokus, 1-2 hari kerja, arahkan klik ke chat WhatsApp'],
-                        ['2. Bangun Identitas Resmi Pertama', 'Paket Starter (Rp500.000)', 'Domain resmi (.com/.id/.my.id) + hosting tahun ke-1, profil lengkap'],
-                        ['3. Aktif Update Konten & Artikel', 'Paket Medium (Rp1.500.000)', 'Panel admin edit mandiri + garansi support 30 hari, paling dipilih UMKM'],
-                        ['4. Katalog & Keranjang Banyak SKU', 'Paket Premium (Rp3.500.000)', 'Katalog terstruktur + keranjang belanja + manajemen pesanan + training admin'],
-                        ['5. Otomasi Penuh Seluruh Indonesia', 'Paket Pro (Rp5.000.000)', 'Payment gateway + cek ongkir otomatis + Live Chat + support prioritas 60 hari'],
+                        ['1. Uji Promo / Validasi Penawaran', 'Paket Landing (Rp 100.000)', 'Satu penawaran fokus, 1-2 hari kerja, arahkan klik ke chat WhatsApp'],
+                        ['2. Bangun Identitas Resmi Pertama', 'Paket Starter (Rp 500.000)', 'Domain resmi (.com/.id/.my.id) + hosting tahun ke-1, profil lengkap'],
+                        ['3. Aktif Update Konten & Artikel', 'Paket Medium (Rp 1.500.000)', 'Panel admin edit mandiri + garansi support 30 hari, paling dipilih UMKM'],
+                        ['4. Katalog & Keranjang Banyak SKU', 'Paket Premium (Rp 3.500.000)', 'Katalog terstruktur + keranjang belanja + manajemen pesanan + training admin'],
+                        ['5. Otomasi Penuh Seluruh Indonesia', 'Paket Pro (Rp 5.000.000)', 'Payment gateway + cek ongkir otomatis + Live Chat + support prioritas 60 hari'],
                     ],
                 ],
                 'link' => [
@@ -480,9 +480,9 @@ return [
                         'h3' => 'Indikator konkret naik ke Medium, Premium, atau Pro',
                         'p'  => 'Perhatikan beberapa tanda operasional berikut di bisnis Anda.',
                         'list' => [
-                            'Saat Anda mulai sering mengirim pesan ke developer sekadar untuk mengubah harga paket, menambah portofolio proyek, atau jadwal klinik: saatnya pindah ke Paket Medium (Rp1.500.000) agar bisa mengedit mandiri via panel admin.',
-                            'Saat variasi produk melewati belasan hingga puluhan SKU dan pembeli sering kesulitan merekap pesanan varian di chat: saatnya beralih ke Paket Premium (Rp3.500.000) berfitur katalog dan keranjang.',
-                            'Saat admin kewalahan membalas chat tanya ongkos kirim luar kota dan mencocokkan bukti transfer satu per satu di luar jam kerja: saatnya mengaktifkan Paket Pro (Rp5.000.000) atau add-on payment gateway.',
+                            'Saat Anda mulai sering mengirim pesan ke developer sekadar untuk mengubah harga paket, menambah portofolio proyek, atau jadwal klinik: saatnya pindah ke Paket Medium (Rp 1.500.000) agar bisa mengedit mandiri via panel admin.',
+                            'Saat variasi produk melewati belasan hingga puluhan SKU dan pembeli sering kesulitan merekap pesanan varian di chat: saatnya beralih ke Paket Premium (Rp 3.500.000) berfitur katalog dan keranjang.',
+                            'Saat admin kewalahan membalas chat tanya ongkos kirim luar kota dan mencocokkan bukti transfer satu per satu di luar jam kerja: saatnya mengaktifkan Paket Pro (Rp 5.000.000) atau add-on payment gateway.',
                         ],
                     ],
                 ],
@@ -492,7 +492,7 @@ return [
                 'p'    => 'Salah satu pertimbangan penting ketika naik paket adalah memastikan pengunjung lama dan indeks pencarian Google yang sudah terbentuk tidak terputus. Karena website di Dunia Website dibangun menggunakan kode terstruktur di domain atas nama Anda sendiri, struktur alamat URL utama, foto produk, teks profil usaha, hingga catatan kontak tetap dipertahankan dan dilanjutkan ke sistem baru.',
                 'case' => [
                     'title' => 'Menambahkan Payment Gateway Tanpa Langsung Mengambil Paket Pro',
-                    'body'  => 'Misalnya sebuah studio kelas kebugaran atau klinik memakai Paket Medium Rp1.500.000, lalu ingin mulai menerima pembayaran DP reservasi via QRIS atau Virtual Account secara otomatis. Di Dunia Website, integrasi Payment Gateway (Midtrans, Xendit, Duitku, Tripay) bisa ditambahkan sebagai add-on ke paket berjalan tanpa memaksa Anda membangun ulang toko online ritel penuh.',
+                    'body'  => 'Misalnya sebuah studio kelas kebugaran atau klinik memakai Paket Medium Rp 1.500.000, lalu ingin mulai menerima pembayaran DP reservasi via QRIS atau Virtual Account secara otomatis. Di Dunia Website, integrasi Payment Gateway (Midtrans, Xendit, Duitku, Tripay) bisa ditambahkan sebagai add-on ke paket berjalan tanpa memaksa Anda membangun ulang toko online ritel penuh.',
                 ],
             ],
             [
@@ -508,11 +508,11 @@ return [
         ],
         'faq'          => [
             [
-                'q' => 'Apakah jika saya mulai dari Paket Landing Rp100.000 lalu naik ke Starter Rp500.000 prosesnya sulit?',
+                'q' => 'Apakah jika saya mulai dari Paket Landing Rp 100.000 lalu naik ke Starter Rp 500.000 prosesnya sulit?',
                 'a' => 'Tidak sulit. Materi promo, foto, dan teks yang sudah disusun pada tahap Landing bisa langsung dikembangkan ke dalam struktur Website Starter dengan pendaftaran domain resmi atas nama usaha Anda.',
             ],
             [
-                'q' => 'Jika sudah memakai Paket Medium Rp1.500.000, apakah nanti bisa ditambah keranjang atau payment gateway?',
+                'q' => 'Jika sudah memakai Paket Medium Rp 1.500.000, apakah nanti bisa ditambah keranjang atau payment gateway?',
                 'a' => 'Bisa kapan saja. Pengembangan katalog maupun add-on payment gateway dapat ditambahkan pada sistem yang sudah berjalan sesuai kesepakatan ruang lingkup fitur.',
             ],
             [

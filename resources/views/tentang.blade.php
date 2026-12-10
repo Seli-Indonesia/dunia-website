@@ -19,33 +19,36 @@
 
 <section class="pull" id="tentang">
   <div class="wrap">
-    <div class="two">
-      <article class="card">
-        <h2>Siapa kami</h2>
-        <p>Dunia Website adalah agensi pembuatan website berbasis di Mantrijeron, Kota Yogyakarta. Kami mengerjakan website mulai dari landing page fokus promo hingga toko online dengan pembayaran otomatis untuk pemilik usaha di seluruh Indonesia.</p>
-      </article>
-      <article class="card">
-        <h2>Standar pengerjaan kami</h2>
-        <p>Setiap website dibangun menggunakan kode yang ringan dan terstruktur (bukan template berat), nyaman diakses lewat jaringan seluler, dan dilengkapi struktur heading, metadata, serta schema JSON-LD agar siap untuk SEO dan AI Search (GEO).</p>
-      </article>
-    </div>
-
-    <div class="ops-grid">
-      <article class="ops-card">
-        <i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>
-        <h3>Transparansi Aset &amp; Biaya</h3>
-        <p>Domain didaftarkan atas nama klien agar aset usaha menjadi milik Anda sepenuhnya. Mulai Paket Starter ke atas sudah termasuk domain dan hosting tahun pertama, dan biaya perpanjangan tahun ke-2 dijelaskan sejak awal tanpa biaya tersembunyi.</p>
-      </article>
-      <article class="ops-card">
-        <i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></i>
-        <h3>Jam Operasional &amp; Support</h3>
-        <p>Tim kami aktif melayani konsultasi, revisi, dan kendala teknis pada hari <strong>{{ $ct['hours'] }}</strong>. Setelah website tayang, Anda didampingi panduan penggunaan panel admin serta garansi perbaikan bug 7 hingga 60 hari sesuai kelas paket.</p>
-      </article>
-      <article class="ops-card">
-        <i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i>
-        <h3>Siap Berkembang Bertahap</h3>
-        <p>Usaha boleh mulai dari Paket Landing Rp100.000 atau Paket Starter Rp500.000, lalu naik ke panel admin atau toko online payment gateway kapan pun dibutuhkan tanpa membuang fondasi yang sudah jadi.</p>
-      </article>
+    <div class="about-grid">
+      <div class="about-copy">
+        <h2>Partner web UMKM dengan kode bersih dan biaya transparan</h2>
+        <p class="about-lead">Berbasis di Mantrijeron, Kota Yogyakarta, Dunia Website merancang website cepat di HP, rapi secara teknis, dan siap bersaing di Google maupun AI Search untuk pelaku usaha di seluruh Indonesia.</p>
+        <ul class="about-points">
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+            <span><strong>Aset domain atas nama klien:</strong> Tanpa biaya tersembunyi, termasuk rincian perpanjangan tahun berikutnya sejak awal.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+            <span><strong>Fleksibel naik kelas:</strong> Bisa mulai dari Paket Landing Rp 100.000 lalu berkembang ke Panel Admin atau Payment Gateway otomatis kapan saja.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+            <span><strong>Konsultasi &amp; support langsung:</strong> Tim aktif {{ $ct['hours'] }} lengkap dengan panduan pakai dan garansi perbaikan bug.</span>
+          </li>
+        </ul>
+        <div class="about-act">
+          <a class="btn" href="{{ route('portofolio') }}">Lihat Hasil Proyek</a>
+          <a class="btn line" href="{{ route('kontak') }}">Hubungi Tim Kami</a>
+        </div>
+      </div>
+      <figure class="about-media">
+        <img src="{{ asset('images/tentang-tim.webp') }}" alt="Tim Dunia Website berdiskusi meninjau antarmuka website klien di ruang kerja Mantrijeron Yogyakarta" width="1200" height="800" loading="eager" decoding="async">
+        <figcaption class="about-cap">
+          <strong>Studio Dunia Website</strong>
+          <span>{{ $ct['street'] }}, {{ $ct['city'] }}</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>

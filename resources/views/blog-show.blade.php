@@ -333,7 +333,7 @@
         <div class="art-side-cta">
           <span class="eyebrow">Konsultasi Gratis</span>
           <p class="art-side-title">Butuh bantuan memilih paket website?</p>
-          <p class="art-side-desc">Kami bantu rekomendasikan paket mulai Landing Rp100rb hingga Pro Rp5jt sesuai kondisi usaha Anda.</p>
+          <p class="art-side-desc">Kami bantu rekomendasikan paket mulai Landing Rp 100rb hingga Pro Rp 5jt sesuai kondisi usaha Anda.</p>
           <p class="art-side-hours">{{ config('dunia.contact.hours_short') }}</p>
           <a class="btn sm" href="{{ $waLink }}" target="_blank" rel="noopener">Chat via WhatsApp</a>
         </div>

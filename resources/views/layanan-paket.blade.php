@@ -1,6 +1,6 @@
 @extends('layouts.app', [
-  'title' => 'Layanan & Paket Pembuatan Website UMKM Jogja mulai Rp100.000 - Dunia Website',
-  'desc'  => 'Daftar lengkap 5 layanan & harga jasa pembuatan website di Yogyakarta: Landing Rp100rb, Starter Rp500rb, Medium Rp1,5jt, Premium Rp3,5jt, Pro Rp5jt dengan payment gateway Midtrans & QRIS.',
+  'title' => 'Layanan & Paket Pembuatan Website UMKM Jogja mulai Rp 100.000 - Dunia Website',
+  'desc'  => 'Daftar lengkap 5 layanan & harga jasa pembuatan website di Yogyakarta: Landing Rp 100rb, Starter Rp 500rb, Medium Rp 1,5jt, Premium Rp 3,5jt, Pro Rp 5jt dengan payment gateway Midtrans & QRIS.',
   'faq'   => true,
   'breadcrumbs' => [
     ['name' => 'Beranda', 'url' => url('/')],
@@ -12,7 +12,7 @@
   <div class="wrap">
     <div class="crumb"><a href="{{ route('home') }}">Beranda</a><span>/</span>Layanan &amp; Paket</div>
     <h1>Layanan &amp; Paket <span class="gt">Pembuatan Website</span></h1>
-    <p class="lead">Pilih paket sesuai tahap usaha Anda: mulai Rp100.000 hingga toko online otomatis, lengkap dengan info pengerjaan, revisi, domain, dan garansi.</p>
+    <p class="lead">Pilih paket sesuai tahap usaha Anda: mulai Rp 100.000 hingga toko online otomatis, lengkap dengan info pengerjaan, revisi, domain, dan garansi.</p>
   </div>
   <div class="wave"></div>
 </div>
