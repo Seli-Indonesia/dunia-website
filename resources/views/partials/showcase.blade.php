@@ -24,7 +24,7 @@ $icons = [
   <div class="panels">
     @foreach($pk as $i => $p)
     @php($pv = $p['preview'] ?? [])
-    @php($pvHost = !empty($pv['url']) ? (parse_url($pv['url'], PHP_URL_HOST) ?: 'xar.biz.id') : 'xar.biz.id')
+    @php($pvHost = $pv['display_host'] ?? (!empty($pv['url']) ? (parse_url($pv['url'], PHP_URL_HOST) ?: 'xar.biz.id') : 'xar.biz.id'))
     @php($waMsg = rawurlencode('Halo Dunia Website, saya ingin konsultasi Paket '.$p['name'].' ('.$p['service_label'].').'))
     <article id="panel-{{ $i }}" class="panel {{ $i === 0 ? 'on' : '' }}" role="tabpanel" aria-labelledby="tab-{{ $i }}" @if($i !== 0) hidden @endif data-i="{{ $i }}">
       <div class="pl">
