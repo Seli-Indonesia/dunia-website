@@ -15,21 +15,20 @@
       </div>
       <ul class="chips"><li>Domain milik klien</li><li>Panel admin mudah</li><li>Siap SEO &amp; AI Search (GEO)</li></ul>
     </div>
-    @php($__w = $allPorts->filter(fn($w) => !empty($w['img']) && !str_contains($w['url'] ?? '', 'neza.biz.id'))->groupBy('cat'))
-    @php($hs = $__w->map->first()->values()->merge($__w->map(fn($g) => $g->get(1))->filter()->values())->values())
-    <div class="herovis">
+    @php($heroPairs = config('dunia.hero_pairs'))
+    <div class="herovis" data-hero-showcase>
       <span class="glow" aria-hidden="true"></span>
       <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
       <div class="laptop">
         <div class="lscreen">
-          <div class="bar"><i></i><i></i><i></i><em data-hs-url>{{ parse_url($hs[0]['url'] ?? 'https://xar.biz.id', PHP_URL_HOST) ?: 'xar.biz.id' }}</em></div>
-          <div class="hs" data-hs data-step="0" data-label>
-            @foreach($hs as $k => $w)
-            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" data-name="{{ $w['title'] }}" data-pkg="Paket {{ config('dunia.portfolio_categories.'.$w['cat']) }}" data-host="{{ parse_url($w['url'], PHP_URL_HOST) }}">
-              <img src="{{ asset($w['img']) }}" alt="Contoh website proyek klien {{ $w['title'] }} - Paket {{ config('dunia.portfolio_categories.'.$w['cat']) }}" width="1200" height="750" decoding="async" @if($k > 0) loading="lazy" @else loading="eager" fetchpriority="high" @endif>
+          <div class="bar"><i></i><i></i><i></i><em data-hs-url>{{ parse_url($heroPairs[0]['url'] ?? 'https://xar.biz.id', PHP_URL_HOST) ?: 'xar.biz.id' }}</em></div>
+          <div class="hs" data-hs="desktop" data-label>
+            @foreach($heroPairs as $k => $pair)
+            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}" data-name="{{ $pair['brand'] }}" data-pkg="Paket {{ $pair['pkg'] }}" data-host="{{ parse_url($pair['url'], PHP_URL_HOST) ?: 'xar.biz.id' }}">
+              <img src="{{ asset($pair['desktop_img']) }}" alt="{{ $pair['alt_desktop'] }}" width="1200" height="750" decoding="{{ $k === 0 ? 'sync' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" @else loading="lazy" @endif>
             </div>
             @endforeach
-            <div class="hs-cap"><b data-cap-name>{{ $hs[0]['title'] }}</b><small data-cap-pkg>Paket {{ config('dunia.portfolio_categories.'.$hs[0]['cat']) }}</small></div>
+            <div class="hs-cap"><b data-cap-name>{{ $heroPairs[0]['brand'] }}</b><small data-cap-pkg>Paket {{ $heroPairs[0]['pkg'] }}</small></div>
           </div>
         </div>
         <div class="lbase" aria-hidden="true"></div>
@@ -37,13 +36,11 @@
       <div class="phone">
         <div class="notch" aria-hidden="true"></div>
         <div class="pscr">
-          <div class="hs phs" data-hs data-step="0">
-            @foreach(config('dunia.phone_shots') as $k => $shot)
-            @php($pImg = is_array($shot) ? $shot['img'] : $shot)
-            @php($pAlt = is_array($shot) ? $shot['alt'] : ('Tampilan mobile responsif website UMKM buatan Dunia Website ' . ($k + 1)))
-            @php($pW = is_array($shot) ? ($shot['w'] ?? 680) : 680)
-            @php($pH = is_array($shot) ? ($shot['h'] ?? 1280) : 1280)
-            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}"><img src="{{ asset($pImg) }}" alt="{{ $pAlt }}" width="{{ $pW }}" height="{{ $pH }}" decoding="async" @if($k > 0) loading="lazy" @else loading="eager" fetchpriority="high" @endif></div>
+          <div class="hs phs" data-hs="mobile">
+            @foreach($heroPairs as $k => $pair)
+            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}">
+              <img src="{{ asset($pair['mobile_img']) }}" alt="{{ $pair['alt_mobile'] }}" width="{{ $pair['mobile_w'] ?? 680 }}" height="{{ $pair['mobile_h'] ?? 1280 }}" decoding="{{ $k === 0 ? 'sync' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" @else loading="lazy" @endif>
+            </div>
             @endforeach
           </div>
         </div>
