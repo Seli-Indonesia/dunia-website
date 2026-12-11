@@ -532,6 +532,7 @@ return [
         ['title' => 'EVCharge', 'cat' => 'pro', 'bcat' => 'otomotif', 'desc' => 'Platform ekosistem kendaraan listrik dan lokasi charging hub interaktif di berbagai kota.', 'url' => 'https://kategori-otomotif-3-8pdvk1pt3-porto101.vercel.app', 'img' => 'images/portofolio/evcharge.webp'],
         ['title' => 'AutoRent', 'cat' => 'medium', 'bcat' => 'rental', 'desc' => 'Website rental dan sewa kendaraan terpercaya dengan daftar armada, tarif harian, dan booking cepat.', 'url' => 'https://kategori-otomotif-4-rfrijadja-porto101.vercel.app', 'img' => 'images/portofolio/autorent.webp'],
         ['title' => 'APEX Garage', 'cat' => 'starter', 'bcat' => 'otomotif', 'desc' => 'Profil bengkel modifikasi dan tuning otomotif lengkap dengan galeri garapan dan konsultasi servis.', 'url' => 'https://kategori-otomotif-5-1oz6x7d39-porto101.vercel.app', 'img' => 'images/portofolio/apex-garage.webp'],
+        ['title' => 'VOXSTREAM', 'cat' => 'pro', 'bcat' => 'hiburan', 'desc' => 'Dashboard streaming film & series berbasis cloud dengan katalog tayangan, pemutar video, dan fitur langganan.', 'url' => 'https://vovstream.vercel.app/', 'img' => 'images/portofolio/vovstream.webp'],
     ],
 
     'blog_categories' => [
