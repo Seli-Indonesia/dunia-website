@@ -534,6 +534,7 @@ return [
         ['title' => 'AutoRent', 'cat' => 'medium', 'bcat' => 'rental', 'desc' => 'Website rental dan sewa kendaraan terpercaya dengan daftar armada, tarif harian, dan booking cepat.', 'url' => 'https://kategori-otomotif-4-rfrijadja-porto101.vercel.app', 'img' => 'images/portofolio/autorent.webp'],
         ['title' => 'APEX Garage', 'cat' => 'starter', 'bcat' => 'otomotif', 'desc' => 'Profil bengkel modifikasi dan tuning otomotif lengkap dengan galeri garapan dan konsultasi servis.', 'url' => 'https://kategori-otomotif-5-1oz6x7d39-porto101.vercel.app', 'img' => 'images/portofolio/apex-garage.webp'],
         ['title' => 'VOXSTREAM', 'cat' => 'pro', 'bcat' => 'hiburan', 'desc' => 'Dashboard streaming film & series berbasis cloud dengan katalog tayangan, pemutar video, dan fitur langganan.', 'url' => 'https://vovstream.vercel.app/', 'img' => 'images/portofolio/vovstream.webp'],
+        ['title' => 'Loka Rasa', 'cat' => 'premium', 'bcat' => 'kuliner', 'desc' => 'Online shop kue artisan, hampers & katering Nusantara lengkap dengan katalog varian, keranjang belanja, formulir prospek/penawaran, dan Panel Admin CMS.', 'url' => 'https://loka-rasa.vercel.app', 'img' => 'images/portofolio/loka-rasa.webp'],
     ],
 
     'blog_categories' => [
