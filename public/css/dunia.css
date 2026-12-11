@@ -670,7 +670,8 @@ footer>.wrap{position:relative;z-index:1}
 .fhours{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);color:var(--mint);font-weight:600;font-size:13.5px}
 .fhours svg{flex:none;color:var(--mint)}
 
-.copy{padding:18px 0 24px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;color:#D4E0FA}
+.copy-band{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.14)}
+.copy{padding:18px 0 24px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;color:#D4E0FA}
 .copy-links{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding-right:96px}
 .copy-links a{text-decoration:none;color:#E2EBFF;min-height:44px;display:inline-flex;align-items:center;font-weight:600;white-space:nowrap}
 .copy-links a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}

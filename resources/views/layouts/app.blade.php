@@ -209,12 +209,17 @@
       </div>
     </div>
 
-    <div class="copy">
-      <span>© {{ date('Y') }} {{ config('dunia.brand') }}. Seluruh hak dilindungi.</span>
-      <nav class="copy-links" aria-label="Tautan hukum">
-        <a href="{{ route('kebijakan-privasi') }}">Kebijakan Privasi</a>
-        <a href="{{ route('syarat-ketentuan') }}">Syarat &amp; Ketentuan</a>
-      </nav>
+  </div>
+
+  <div class="copy-band">
+    <div class="wrap">
+      <div class="copy">
+        <span>© {{ date('Y') }} {{ config('dunia.brand') }}. Seluruh hak dilindungi.</span>
+        <nav class="copy-links" aria-label="Tautan hukum">
+          <a href="{{ route('kebijakan-privasi') }}">Kebijakan Privasi</a>
+          <a href="{{ route('syarat-ketentuan') }}">Syarat &amp; Ketentuan</a>
+        </nav>
+      </div>
     </div>
   </div>
 </footer>
