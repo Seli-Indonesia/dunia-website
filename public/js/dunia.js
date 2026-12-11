@@ -389,25 +389,52 @@
     window.scrollTo({top:Math.max(0,top),behavior:rm?'auto':'smooth'});
   }
 
-  // Portofolio Dual Filter (Business Category + Secondary Paket Select)
-  var pBiz=document.querySelector('[data-pbiz]');
-  if(pBiz){
-    var pPkg=document.querySelector('[data-ppkg]');
+  // Portofolio Unified Toolbar Filter (Paket Pill Tabs + Bidang Usaha Select + Search)
+  var pPkgTabs=document.querySelector('[data-ppkg-tabs]');
+  if(pPkgTabs){
+    var pBizSel=document.querySelector('[data-pbiz-select]');
+    var pSearch=document.querySelector('[data-psearch]');
     var items=[].slice.call(document.querySelectorAll('[data-port] .pcard'));
+    var itemIndex=items.map(function(k){
+      return {
+        el:k,
+        pkg:k.dataset.cat||'',
+        biz:k.dataset.bcat||'',
+        hay:(k.textContent||'').toLowerCase()
+      };
+    });
     var nav=document.querySelector('[data-ppag]');
     var countEl=document.querySelector('[data-pcount]');
     var emptyEl=document.querySelector('[data-port-empty]');
     var noteEl=document.querySelector('[data-pnote]');
     var resetBtn=document.querySelector('[data-preset]');
     var perPage=Math.max(1,parseInt(nav&&nav.dataset.perPage||'9',10)||9);
-    var curBiz='all',curPkg='all',curPage=1;
+    var curPkg='all',curBiz='all',curQ='',curPage=1;
+
+    function updatePkgCounts(baseMatched){
+      var counts={all:baseMatched.length};
+      baseMatched.forEach(function(it){
+        counts[it.pkg]=(counts[it.pkg]||0)+1;
+      });
+      pPkgTabs.querySelectorAll('[data-pkg-cnt]').forEach(function(el){
+        var k=el.getAttribute('data-pkg-cnt')||'all';
+        el.textContent=String(counts[k]||0);
+      });
+    }
 
     function renderPort(doScroll){
-      var matched=items.filter(function(k){
-        var okB=curBiz==='all'||k.dataset.bcat===curBiz;
-        var okP=curPkg==='all'||k.dataset.cat===curPkg;
-        return okB&&okP;
+      var q=curQ.trim().toLowerCase();
+      var baseMatched=itemIndex.filter(function(it){
+        var okB=curBiz==='all'||it.biz===curBiz;
+        var okQ=!q||it.hay.indexOf(q)!==-1;
+        return okB&&okQ;
       });
+      updatePkgCounts(baseMatched);
+
+      var matched=baseMatched.filter(function(it){
+        return curPkg==='all'||it.pkg===curPkg;
+      }).map(function(it){return it.el;});
+
       var total=matched.length;
       var activePerPage=curBiz==='all'?perPage:6;
       var totalPages=Math.max(1,Math.ceil(total/activePerPage));
@@ -427,7 +454,7 @@
       });
 
       if(countEl){
-        countEl.textContent=total===0?'0 proyek cocok dengan filter saat ini':'Menampilkan '+(start+1)+'-'+Math.min(end,total)+' dari '+total+' proyek klien';
+        countEl.textContent=total===0?'0 proyek cocok dengan filter saat ini':'Menampilkan '+(start+1)+'\u2013'+Math.min(end,total)+' dari '+total+' proyek klien';
       }
       if(emptyEl)emptyEl.hidden=total>0;
       if(noteEl)noteEl.hidden=total===0;
@@ -436,26 +463,32 @@
       if(doScroll)scrollTarget(document.getElementById('portofolio'));
     }
 
-    pBiz.querySelectorAll('button').forEach(function(b){
+    pPkgTabs.querySelectorAll('button').forEach(function(b){
       b.addEventListener('click',function(){
-        pBiz.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+        pPkgTabs.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
         b.classList.add('on');b.setAttribute('aria-pressed','true');
-        curBiz=b.dataset.bcat||'all';curPage=1;renderPort(false);
+        curPkg=b.dataset.pkg||'all';curPage=1;renderPort(false);
       });
     });
-    if(pPkg){
-      pPkg.addEventListener('change',function(){
-        curPkg=pPkg.value||'all';curPage=1;renderPort(false);
+    if(pBizSel){
+      pBizSel.addEventListener('change',function(){
+        curBiz=pBizSel.value||'all';curPage=1;renderPort(false);
+      });
+    }
+    if(pSearch){
+      pSearch.addEventListener('input',function(){
+        curQ=pSearch.value||'';curPage=1;renderPort(false);
       });
     }
     if(resetBtn){
       resetBtn.addEventListener('click',function(){
-        curBiz='all';curPkg='all';curPage=1;
-        pBiz.querySelectorAll('button').forEach(function(x){
-          var isAll=x.dataset.bcat==='all';
+        curPkg='all';curBiz='all';curQ='';curPage=1;
+        pPkgTabs.querySelectorAll('button').forEach(function(x){
+          var isAll=x.dataset.pkg==='all';
           x.classList.toggle('on',isAll);x.setAttribute('aria-pressed',isAll?'true':'false');
         });
-        if(pPkg)pPkg.value='all';
+        if(pBizSel)pBizSel.value='all';
+        if(pSearch)pSearch.value='';
         renderPort(false);
       });
     }

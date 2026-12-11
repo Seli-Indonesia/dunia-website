@@ -20,29 +20,37 @@
   <div class="wave"></div>
 </div>
 
-<section class="pull" id="portofolio">
+<section class="port-sec" id="portofolio">
   <div class="wrap">
-    <h2 class="sr-only">Filter proyek berdasarkan kategori bisnis dan kelas paket</h2>
-    <div class="pcontrols">
-      <div class="tfilter" data-pbiz role="group" aria-label="Filter kategori bisnis">
-        <button type="button" class="on" data-bcat="all" aria-pressed="true">Semua</button>
-        @foreach($bizCats as $bSlug => $bLabel)
-        <button type="button" data-bcat="{{ $bSlug }}" aria-pressed="false">{{ $bLabel }}</button>
+    <h2 class="sr-only">Filter proyek berdasarkan kelas paket dan bidang usaha</h2>
+    <div class="ptoolbar">
+      <div class="ptabs" data-ppkg-tabs role="group" aria-label="Filter kelas paket">
+        <button type="button" class="on" data-pkg="all" aria-pressed="true">Semua <span class="ptab-cnt" data-pkg-cnt="all">{{ $all->count() }}</span></button>
+        @foreach($pkgCats as $pSlug => $pLabel)
+        @php($cnt = $all->where('cat', $pSlug)->count())
+        <button type="button" data-pkg="{{ $pSlug }}" aria-pressed="false">{{ $pLabel }} <span class="ptab-cnt" data-pkg-cnt="{{ $pSlug }}">{{ $cnt }}</span></button>
         @endforeach
       </div>
 
-      <div class="ppkg-filter">
-        <label for="ppkg-select">Kelas Paket:</label>
-        <select id="ppkg-select" data-ppkg>
-          <option value="all">Semua Paket</option>
-          @foreach($pkgCats as $pSlug => $pLabel)
-          <option value="{{ $pSlug }}">Paket {{ $pLabel }}</option>
-          @endforeach
-        </select>
+      <div class="ptools">
+        <div class="pfield psearch-wrap">
+          <label class="sr-only" for="psearch-input">Cari proyek portofolio</label>
+          <svg class="psearch-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="psearch-input" class="psearch" type="search" data-psearch placeholder="Cari proyek..." autocomplete="off">
+        </div>
+        <div class="pfield pbiz-wrap">
+          <label for="pbiz-select">Bidang Usaha</label>
+          <select id="pbiz-select" data-pbiz-select>
+            <option value="all">Semua Bidang</option>
+            @foreach($bizCats as $bSlug => $bLabel)
+            <option value="{{ $bSlug }}">{{ $bLabel }}</option>
+            @endforeach
+          </select>
+        </div>
       </div>
     </div>
 
-    <p class="pcount" data-pcount aria-live="polite">Menampilkan {{ $all->count() }} proyek klien</p>
+    <p class="pcount" data-pcount aria-live="polite">Menampilkan 1–{{ min(9, $all->count()) }} dari {{ $all->count() }} proyek klien</p>
 
     <div class="port" data-port>
       @foreach($all as $i => $w)
