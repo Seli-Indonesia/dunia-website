@@ -540,6 +540,7 @@ return [
         ['title' => 'Sari Jamu', 'cat' => 'premium', 'bcat' => 'kuliner', 'desc' => 'Minuman herbal cold-pressed modern & paket detox 7 hari dengan pengadaan wellness kantor dan Panel Admin CMS.', 'url' => 'https://sari-jamu.vercel.app', 'img' => 'images/portofolio/sari-jamu.webp'],
         ['title' => 'Pawon Nusantara', 'cat' => 'premium', 'bcat' => 'kuliner', 'desc' => 'Lauk vakum siap saji & sambal artisan tahan lama lengkap dengan program pendaftaran reseller daerah dan Panel Admin CMS.', 'url' => 'https://pawon-nusantara-xi.vercel.app', 'img' => 'images/portofolio/pawon-nusantara.webp'],
         ['title' => 'Teras Matcha', 'cat' => 'premium', 'bcat' => 'kuliner', 'desc' => 'Ceremonial Uji matcha, hojicha & dessert bar dengan paket seduh rumahan, penawaran pop-up tea bar kafe, dan Panel Admin CMS.', 'url' => 'https://teras-matcha.vercel.app', 'img' => 'images/portofolio/teras-matcha.webp'],
+        ['title' => 'Karsa Moto Gear', 'cat' => 'pro', 'bcat' => 'otomotif', 'desc' => 'Toko online perlengkapan riding dengan cek ongkir otomatis, checkout Midtrans Snap (QRIS, VA, E-Wallet), pelacakan resi, dan panel admin.', 'url' => 'https://kyyoa.github.io/karsa-moto-gear/', 'img' => 'images/portofolio/karsa-moto-gear.webp'],
     ],
 
     'blog_categories' => [
