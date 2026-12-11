@@ -237,7 +237,7 @@
     <div class="dw-pv-frame">
       <div class="shot-bar"><i></i><i></i><i></i><em id="dw-pv-url">xar.biz.id</em></div>
       <div class="shot-view">
-        <img id="dw-pv-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pratinjau website proyek klien Dunia Website">
+        <img id="dw-pv-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pratinjau website proyek klien Dunia Website" width="1200" height="750" decoding="async">
       </div>
     </div>
     <p id="dw-pv-desc" class="dw-pv-desc"></p>

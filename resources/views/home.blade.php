@@ -45,7 +45,7 @@
           <div class="hs phs" data-hs="mobile">
             @foreach($heroPairs as $k => $pair)
             <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" @if($k === 0) style="opacity:1;visibility:visible;transform:none;z-index:1" @else hidden @endif data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}">
-              <img src="{{ asset($pair['mobile_img']) }}" alt="{{ $pair['alt_mobile'] }}" width="{{ $pair['mobile_w'] ?? 260 }}" height="{{ $pair['mobile_h'] ?? 490 }}" decoding="{{ $k === 0 ? 'auto' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" style="opacity:1;visibility:visible" @else loading="lazy" @endif>
+              <img src="{{ asset($pair['mobile_img']) }}" alt="{{ $pair['alt_mobile'] }}" width="{{ $pair['mobile_w'] ?? 260 }}" height="{{ $pair['mobile_h'] ?? 490 }}" decoding="async" @if($k === 0) loading="eager" style="opacity:1;visibility:visible" @else loading="lazy" @endif>
             </div>
             @endforeach
           </div>

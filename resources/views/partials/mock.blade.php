@@ -9,6 +9,7 @@ $img680Url = ($img680Rel !== '' && file_exists(public_path($img680Rel))) ? asset
 $descLine = $w['desc'] ?? ('Website '.$bLabel.' dibangun dengan Paket '.$catLabel.'.');
 $waUrl = 'https://wa.me/'.config('dunia.wa').'?text='.rawurlencode('Halo Dunia Website, saya tertarik website seperti '.$w['title'].' (Paket '.$catLabel.').');
 $isEager = !empty($eager) && $i < 3;
+$isLcp = !empty($eager) && $i === 0;
 $cardClass = !empty($no_rv) ? 'pcard' : 'pcard rv';
 @endphp
 <article class="{{ $cardClass }}" data-cat="{{ $w['cat'] }}" data-bcat="{{ $bSlug }}" @if(empty($no_rv))style="--d:{{ ($i % 3) * .06 }}s"@endif>
@@ -18,8 +19,8 @@ $cardClass = !empty($no_rv) ? 'pcard' : 'pcard rv';
       <img
         class="snap"
         loading="{{ $isEager ? 'eager' : 'lazy' }}"
-        @if($isEager) fetchpriority="high" @endif
-        decoding="async"
+        @if($isLcp) fetchpriority="high" @endif
+        decoding="{{ $isLcp ? 'auto' : 'async' }}"
         width="1200"
         height="750"
         src="{{ $imgUrl }}"

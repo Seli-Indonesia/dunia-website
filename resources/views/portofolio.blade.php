@@ -10,6 +10,15 @@
 @php($pkgCats = config('dunia.portfolio_categories'))
 @php($bizCats = config('dunia.business_categories'))
 @php($all = collect(config('dunia.portfolio'))->values())
+@php($firstImg = $all[0]['img'] ?? '')
+@php($first680 = $firstImg ? preg_replace('/\.webp$/', '-680w.webp', $firstImg) : '')
+@section('preload')
+@if($firstImg && $first680 && file_exists(public_path($first680)))
+<link rel="preload" as="image" href="{{ asset($first680) }}" imagesrcset="{{ asset($first680) }} 680w, {{ asset($firstImg) }} 1200w" imagesizes="(max-width: 680px) 92vw, (max-width: 1080px) 46vw, 376px" fetchpriority="high">
+@elseif($firstImg)
+<link rel="preload" as="image" href="{{ asset($firstImg) }}" fetchpriority="high">
+@endif
+@endsection
 @section('content')
 <div class="phero">
   <div class="wrap">
@@ -50,7 +59,7 @@
       </div>
     </div>
 
-    <p class="pcount" data-pcount aria-live="polite">Menampilkan 1–{{ min(9, $all->count()) }} dari {{ $all->count() }} proyek klien</p>
+    <p class="pcount sr-only" data-pcount aria-live="polite">Menampilkan 1–{{ min(9, $all->count()) }} dari {{ $all->count() }} proyek klien</p>
 
     <div class="port" data-port>
       @foreach($all as $i => $w)

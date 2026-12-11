@@ -43,8 +43,8 @@
               width="1200"
               height="750"
               loading="{{ $i < 3 ? 'eager' : 'lazy' }}"
-              @if($i < 3) fetchpriority="high" @endif
-              decoding="async"
+              @if($i === 0) fetchpriority="high" @endif
+              decoding="{{ $i === 0 ? 'auto' : 'async' }}"
             >
           </div>
           <div class="bd">
