@@ -26,7 +26,7 @@ $icons = [
     @php($pv = $p['preview'] ?? [])
     @php($pvHost = $pv['display_host'] ?? (!empty($pv['url']) ? (parse_url($pv['url'], PHP_URL_HOST) ?: 'xar.biz.id') : 'xar.biz.id'))
     @php($waMsg = rawurlencode('Halo Dunia Website, saya ingin konsultasi Paket '.$p['name'].' ('.$p['service_label'].').'))
-    <article id="panel-{{ $i }}" class="panel {{ $i === 0 ? 'on' : '' }}" role="tabpanel" aria-labelledby="tab-{{ $i }}" @if($i !== 0) hidden @endif data-i="{{ $i }}">
+    <div id="panel-{{ $i }}" class="panel {{ $i === 0 ? 'on' : '' }}" role="tabpanel" aria-labelledby="tab-{{ $i }}" @if($i !== 0) hidden @endif data-i="{{ $i }}">
       <div class="pl">
         <div class="pl-head">
           <span class="pill">Paket {{ $p['name'] }}</span>
@@ -60,14 +60,17 @@ $icons = [
         <div class="vm">
           <div class="shot-bar"><i></i><i></i><i></i><em>{{ $pvHost }}</em></div>
           <div class="shot-view">
+            @php($pvImgRel = $pv['img'] ?? 'images/portofolio/kala-roastery.webp')
+            @php($pvImg680 = preg_replace('/\.webp$/', '-680w.webp', $pvImgRel))
             <img
               class="snap"
-              src="{{ asset($pv['img'] ?? 'images/portofolio/kala-roastery.webp') }}"
+              src="{{ asset($pvImgRel) }}"
+              srcset="{{ asset($pvImg680) }} 680w, {{ asset($pvImgRel) }} 1200w"
+              sizes="(max-width: 680px) 90vw, (max-width: 1080px) 46vw, 560px"
               alt="Preview website {{ $pv['title'] ?? $p['service_label'] }} untuk {{ $p['service_label'] }} Paket {{ $p['name'] }}"
               width="1200"
               height="750"
-              loading="eager"
-              @if($i === 0) fetchpriority="high" @endif
+              loading="lazy"
               decoding="async"
             >
           </div>
@@ -80,7 +83,7 @@ $icons = [
           </div>
         </div>
       </div>
-    </article>
+    </div>
     @endforeach
   </div>
 </div>

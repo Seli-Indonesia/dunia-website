@@ -4,6 +4,7 @@ $bSlug = $w['bcat'] ?? 'company-profile';
 $bLabel = config('dunia.business_categories.'.$bSlug, 'Company Profile');
 $host = parse_url($w['url'], PHP_URL_HOST) ?: 'xar.biz.id';
 $imgUrl = !empty($w['img']) ? asset($w['img']) : 'https://s0.wp.com/mshots/v1/'.rawurlencode($w['url']).'?w=1200&h=750';
+$img680Url = !empty($w['img']) ? asset(preg_replace('/\.webp$/', '-680w.webp', $w['img'])) : '';
 $descLine = $w['desc'] ?? ('Website '.$bLabel.' dibangun dengan Paket '.$catLabel.'.');
 $waUrl = 'https://wa.me/'.config('dunia.wa').'?text='.rawurlencode('Halo Dunia Website, saya tertarik website seperti '.$w['title'].' (Paket '.$catLabel.').');
 $isEager = !empty($eager) && $i < 3;
@@ -21,6 +22,7 @@ $cardClass = !empty($no_rv) ? 'pcard' : 'pcard rv';
         width="1200"
         height="750"
         src="{{ $imgUrl }}"
+        @if($img680Url) srcset="{{ $img680Url }} 680w, {{ $imgUrl }} 1200w" sizes="(max-width: 680px) 92vw, (max-width: 1080px) 46vw, 376px" @endif
         alt="Preview website {{ $w['title'] }} kategori {{ $bLabel }} Paket {{ $catLabel }}"
       >
     </div>

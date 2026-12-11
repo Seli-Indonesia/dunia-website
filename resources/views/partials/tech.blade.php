@@ -7,11 +7,11 @@
       <p class="lead" style="margin-bottom:0">Dibangun di atas teknologi modern yang stabil, ringan di ponsel, dan mudah dikembangkan bertahap.</p>
     </div>
   </div>
-  <div class="tmarq" aria-label="Teknologi: {{ $tech->pluck('name')->implode(', ') }}">
-    <div class="ttrack" aria-hidden="true">
+  <div class="tmarq">
+    <div class="ttrack">
       @for($k = 0; $k < 4; $k++)
         @foreach($tech as $t)
-        <span><img src="{{ asset('images/tech/'.$t['logo']) }}" alt="Logo {{ $t['name'] }} ({{ $t['note'] }}) yang digunakan Dunia Website" width="34" height="34" decoding="async">{{ $t['name'] }}</span>
+        <span @if($k > 0)aria-hidden="true"@endif><img src="{{ asset('images/tech/'.$t['logo']) }}" alt="Logo {{ $t['name'] }} ({{ $t['note'] }}) yang digunakan Dunia Website" width="34" height="34" loading="lazy" decoding="async">{{ $t['name'] }}</span>
         @endforeach
       @endfor
     </div>

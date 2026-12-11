@@ -1,4 +1,4 @@
-<div class="co7-grid" aria-label="Ringkasan Cara Order 7 langkah">
+<div class="co7-grid">
   @foreach(config('dunia.order_steps_7') as $s)
   <article class="co7-card rv">
     <span class="co7-num" aria-hidden="true">{{ $s['num'] }}</span>

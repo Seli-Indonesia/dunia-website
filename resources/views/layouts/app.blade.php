@@ -129,9 +129,13 @@
 @if($seo['pixel_id'])
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{{ $seo['pixel_id'] }}');fbq('track','PageView');</script>
 @endif
+@hasSection('preload')
+@yield('preload')
+@endif
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="{{ asset('css/dunia.css') }}?v={{ filemtime(public_path('css/dunia.css')) }}">
 <script>document.documentElement.className='js'</script>
 </head>
@@ -142,7 +146,7 @@
   <div class="wrap">
     <nav aria-label="Menu utama">
       <a class="logo" href="{{ route('home') }}">
-        <img src="{{ asset('images/logo-icon.png') }}" alt="Logo Dunia Website" width="36" height="40">
+        <img src="{{ asset('images/logo-icon.webp') }}" alt="Logo Dunia Website" width="36" height="40">
         <span class="lt"><b>Dunia</b><b class="w">Website</b></span>
       </a>
       <button class="burger" type="button" aria-label="Buka menu navigasi" aria-expanded="false"><span></span></button>
@@ -167,9 +171,9 @@
   <div class="wrap">
     <div class="fgrid">
       <div class="fcol fcol-brand">
-        <a class="logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-icon.png') }}" alt="Logo Dunia Website" width="36" height="40"><span class="lt"><b>Dunia</b><b class="w">Website</b></span></a>
+        <a class="logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-icon.webp') }}" alt="Logo Dunia Website" width="36" height="40" loading="lazy" decoding="async"><span class="lt"><b>Dunia</b><b class="w">Website</b></span></a>
         <p class="fdesc">Jasa pembuatan website profesional untuk UMKM dan bisnis berkembang di Yogyakarta serta seluruh Indonesia. Dari landing page fokus promo hingga toko online pembayaran otomatis.</p>
-        <div class="fsocial" aria-label="Saluran kontak Dunia Website">
+        <div class="fsocial" role="group" aria-label="Saluran kontak Dunia Website">
           <a class="fsoc" href="{{ $waHi }}" target="_blank" rel="noopener" data-tooltip="Chat WhatsApp" aria-label="Chat WhatsApp Dunia Website (+62 878-1065-6600)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
           </a>
@@ -194,9 +198,9 @@
       </div>
       <div class="fcol fcol-contact">
         <h3>Lokasi &amp; Jam Kerja</h3>
-        <a class="faddr-link" href="{{ $mapsUrl }}" target="_blank" rel="noopener" aria-label="Buka alamat kantor Dunia Website di Google Maps">
+        <a class="faddr-link" href="{{ $mapsUrl }}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <span>{{ $fullAddr }}</span>
+          <span>{{ $fullAddr }}<span class="sr-only"> (buka di Google Maps)</span></span>
         </a>
         <p class="fhours">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>

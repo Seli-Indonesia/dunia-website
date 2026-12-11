@@ -2,6 +2,12 @@
 @php($wa = 'https://wa.me/'.config('dunia.wa').'?text=')
 @php($allPorts = collect(config('dunia.portfolio')))
 @php($bCats = config('dunia.business_categories'))
+@php($heroPairs = config('dunia.hero_pairs'))
+@php($hero0D = $heroPairs[0]['desktop_img'])
+@php($hero0D680 = preg_replace('/\.webp$/', '-680w.webp', $hero0D))
+@section('preload')
+<link rel="preload" as="image" href="{{ asset($hero0D680) }}" imagesrcset="{{ asset($hero0D680) }} 680w, {{ asset($hero0D) }} 1200w" imagesizes="(max-width: 680px) 86vw, (max-width: 1080px) 48vw, 544px" fetchpriority="high">
+@endsection
 @section('content')
 <div class="hero">
   <div class="wrap">
@@ -15,7 +21,6 @@
       </div>
       <ul class="chips"><li>Domain milik klien</li><li>Panel admin mudah</li><li>Siap SEO &amp; AI Search (GEO)</li></ul>
     </div>
-    @php($heroPairs = config('dunia.hero_pairs'))
     <div class="herovis" data-hero-showcase>
       <span class="glow" aria-hidden="true"></span>
       <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
@@ -24,8 +29,9 @@
           <div class="bar"><i></i><i></i><i></i><em data-hs-url>{{ parse_url($heroPairs[0]['url'] ?? 'https://xar.biz.id', PHP_URL_HOST) ?: 'xar.biz.id' }}</em></div>
           <div class="hs" data-hs="desktop" data-label>
             @foreach($heroPairs as $k => $pair)
-            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}" data-name="{{ $pair['brand'] }}" data-pkg="Paket {{ $pair['pkg'] }}" data-host="{{ parse_url($pair['url'], PHP_URL_HOST) ?: 'xar.biz.id' }}">
-              <img src="{{ asset($pair['desktop_img']) }}" alt="{{ $pair['alt_desktop'] }}" width="1200" height="750" decoding="{{ $k === 0 ? 'sync' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" @else loading="lazy" @endif>
+            @php($d680 = preg_replace('/\.webp$/', '-680w.webp', $pair['desktop_img']))
+            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" @if($k > 0) hidden @endif data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}" data-name="{{ $pair['brand'] }}" data-pkg="Paket {{ $pair['pkg'] }}" data-host="{{ parse_url($pair['url'], PHP_URL_HOST) ?: 'xar.biz.id' }}">
+              <img src="{{ asset($k === 0 ? $d680 : $pair['desktop_img']) }}" srcset="{{ asset($d680) }} 680w, {{ asset($pair['desktop_img']) }} 1200w" sizes="(max-width: 680px) 86vw, (max-width: 1080px) 48vw, 544px" alt="{{ $pair['alt_desktop'] }}" width="1200" height="750" decoding="{{ $k === 0 ? 'sync' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" @else loading="lazy" @endif>
             </div>
             @endforeach
             <div class="hs-cap"><b data-cap-name>{{ $heroPairs[0]['brand'] }}</b><small data-cap-pkg>Paket {{ $heroPairs[0]['pkg'] }}</small></div>
@@ -38,8 +44,8 @@
         <div class="pscr">
           <div class="hs phs" data-hs="mobile">
             @foreach($heroPairs as $k => $pair)
-            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}">
-              <img src="{{ asset($pair['mobile_img']) }}" alt="{{ $pair['alt_mobile'] }}" width="{{ $pair['mobile_w'] ?? 680 }}" height="{{ $pair['mobile_h'] ?? 1280 }}" decoding="{{ $k === 0 ? 'sync' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" @else loading="lazy" @endif>
+            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" @if($k > 0) hidden @endif data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}">
+              <img src="{{ asset($pair['mobile_img']) }}" alt="{{ $pair['alt_mobile'] }}" width="{{ $pair['mobile_w'] ?? 260 }}" height="{{ $pair['mobile_h'] ?? 490 }}" decoding="{{ $k === 0 ? 'sync' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" @else loading="lazy" @endif>
             </div>
             @endforeach
           </div>
@@ -109,7 +115,7 @@
         </button>
       </div>
     </div>
-    <div class="car" data-car tabindex="0" aria-label="Hasil proyek klien Dunia Website">
+    <div class="car" role="region" data-car tabindex="0" aria-label="Hasil proyek klien Dunia Website">
       @foreach($allPorts->unique('cat')->values() as $i => $w)
         @include('partials.mock', ['i' => $i, 'w' => $w, 'no_rv' => true])
       @endforeach
@@ -129,7 +135,7 @@
       <div class="rscore">
         <strong class="rscore-num" data-rv-avg>5.0</strong>
         <div class="rscore-meta">
-          <span class="rstars" aria-label="Rating 5 dari 5 bintang" data-rv-stars>★★★★★</span>
+          <span class="rstars" role="img" aria-label="Rating 5 dari 5 bintang" data-rv-stars>★★★★★</span>
           <small data-rv-count>{{ $tlist->count() }} ulasan terverifikasi</small>
         </div>
       </div>
@@ -156,7 +162,7 @@
         </div>
       </div>
 
-      <div class="rtrack" data-sb-testimonials tabindex="0" aria-label="Daftar testimoni klien Dunia Website">
+      <div class="rtrack" role="region" data-sb-testimonials tabindex="0" aria-label="Daftar testimoni klien Dunia Website">
         @foreach($tlist as $i => $t)
         @php($pt = $t['proof_type'] ?? 'review')
         @php($bmap = ['tf' => ['Bukti TF', 'rbadge-tf'], 'wa' => ['Chat WA', 'rbadge-wa'], 'web' => ['Web Jadi', 'rbadge-web'], 'review' => ['Ulasan', 'rbadge-review']])
@@ -171,7 +177,7 @@
             <span class="rbadge {{ $binfo[1] }}">{{ $binfo[0] }}</span>
           </header>
           <div class="rrating-row">
-            <span class="rstars" aria-label="Rating 5 dari 5 bintang">★★★★★</span>
+            <span class="rstars" role="img" aria-label="Rating 5 dari 5 bintang">★★★★★</span>
             <span class="rdate">{{ $t['review_date'] ?? 'Klien Terverifikasi' }}</span>
           </div>
           <blockquote class="rquote">{{ $t['text'] }}</blockquote>

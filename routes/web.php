@@ -68,7 +68,6 @@ Route::get('/robots.txt', fn () => response(
         'Allow: /',
         '',
         'Sitemap: '.url('/sitemap.xml'),
-        'LLMs-Txt: '.url('/llms.txt'),
         '',
     ]),
     200,
@@ -78,42 +77,37 @@ Route::get('/robots.txt', fn () => response(
 Route::get('/llms.txt', function () {
     $ct = config('dunia.contact');
     $addr = $ct['street'].', '.$ct['city'].', '.$ct['region'].' '.$ct['postal'];
+    $pg = config('dunia.payment_gateways');
     $lines = [
         '# '.config('dunia.brand'),
         '',
         '> Jasa pembuatan website profesional untuk UMKM dan bisnis di Yogyakarta serta seluruh Indonesia, mulai Rp 100.000 hingga Rp 5.000.000 dengan dukungan payment gateway Midtrans, Xendit, Duitku, dan Tripay.',
         '',
-        '## Fakta Singkat Bisnis',
-        '- Lokasi Kantor: '.$addr,
-        '- Jam Operasional: '.$ct['hours'],
-        '- WhatsApp Resmi: +'.config('dunia.wa'),
-        '- Email: '.$ct['email'],
-        '- Website: '.url('/'),
+        'Kantor resmi berlokasi di '.$addr.' ('.$ct['hours'].'). WhatsApp +'.config('dunia.wa').', email '.$ct['email'].'.',
         '',
-        '## Paket Layanan Resmi',
+        '## Halaman Utama',
+        '- [Beranda Dunia Website]('.url('/').'): Ringkasan layanan jasa pembuatan website UMKM, perbandingan 5 paket, dan portofolio live.',
+        '- [Layanan & Paket Harga]('.url('/layanan-paket').'): Detail spesifikasi, estimasi pengerjaan, revisi, dan garansi untuk 5 paket (Rp 100.000 - Rp 5.000.000).',
+        '- [Portofolio Klien]('.url('/portofolio').'): Etalase '.count(config('dunia.portfolio')).' proyek website aktif berbagai kategori usaha dan kelas paket.',
+        '- [Cara Order (7 Langkah)]('.url('/cara-order').'): Alur pemesanan transparan mulai dari konsultasi kebutuhan hingga serah terima dan garansi.',
+        '- [Tentang Kami]('.url('/tentang-kami').'): Profil Dunia Website, standar kualitas kode, transparansi kepemilikan domain, dan jam dukungan.',
+        '- [Blog & Panduan Website]('.url('/blog').'): '.count(config('dunia.blog')).' artikel edukasi seputar Website UMKM, SEO, GEO, dan Toko Online.',
+        '- [Kontak & Lokasi]('.url('/kontak').'): Formulir konsultasi, alamat kantor Yogyakarta, dan kanal WhatsApp resmi.',
+        '',
+        '## Paket Layanan & Integrasi Pembayaran',
     ];
     foreach (config('dunia.packages') as $p) {
         $ops = $p['ops'] ?? [];
-        $lines[] = '- Paket '.$p['name'].' ('.$p['service_label'].'): Rp '.number_format($p['price'], 0, ',', '.')
-            .' | '.$ops['service'].' | '.$ops['timeline'].' | '.$ops['revision'].' | '.$ops['domain'].' | '.$ops['handover'].' | '.$ops['support'];
+        $lines[] = '- [Paket '.$p['name'].' - '.$p['service_label'].' (Rp '.number_format($p['price'], 0, ',', '.').')]('.url('/layanan-paket#paket-'.$p['slug']).'): '
+            .$ops['service'].' | '.$ops['timeline'].' | '.$ops['revision'].' | '.$ops['domain'].' | '.$ops['handover'].' | '.$ops['support'].'.';
     }
-    $pg = config('dunia.payment_gateways');
+    $lines[] = '- [Integrasi Payment Gateway ('.implode(', ', $pg['providers']).')]('.url('/layanan-paket#paket-pro').'): '.$pg['note'].' Mendukung '.implode(', ', $pg['methods']).'.';
     $lines[] = '';
-    $lines[] = '## Payment Gateway & Metode Pembayaran';
-    $lines[] = '- Provider: '.implode(', ', $pg['providers']);
-    $lines[] = '- Metode: '.implode(', ', $pg['methods']);
-    $lines[] = '- Ketentuan: '.$pg['note'];
-    $lines[] = '';
-    $lines[] = '## Halaman Utama';
-    $lines[] = '- Beranda: '.url('/');
-    $lines[] = '- Layanan & Paket: '.url('/layanan-paket');
-    $lines[] = '- Portofolio Klien ('.count(config('dunia.portfolio')).' proyek): '.url('/portofolio');
-    $lines[] = '- Cara Order (7 Langkah): '.url('/cara-order');
-    $lines[] = '- Tentang Kami: '.url('/tentang-kami');
-    $lines[] = '- Blog Edukasi ('.count(config('dunia.blog')).' artikel): '.url('/blog');
-    $lines[] = '- Kontak: '.url('/kontak');
-    $lines[] = '- Syarat & Ketentuan: '.url('/syarat-ketentuan');
-    $lines[] = '- Kebijakan Privasi: '.url('/kebijakan-privasi');
+    $lines[] = '## Referensi Terstruktur & Dokumentasi';
+    $lines[] = '- [Ringkasan Harga Markdown (pricing.md)]('.url('/pricing.md').'): Tabel harga terstruktur ramah LLM untuk ke-5 paket layanan.';
+    $lines[] = '- [Peta Situs XML (sitemap.xml)]('.url('/sitemap.xml').'): Daftar URL halaman layanan dan seluruh artikel blog.';
+    $lines[] = '- [Syarat & Ketentuan]('.url('/syarat-ketentuan').'): Ketentuan pengerjaan, revisi, domain, hosting, dan garansi layanan.';
+    $lines[] = '- [Kebijakan Privasi]('.url('/kebijakan-privasi').'): Kebijakan pengelolaan data formulir konsultasi dan materi proyek klien.';
 
     return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
 });

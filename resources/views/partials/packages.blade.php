@@ -14,7 +14,7 @@
     </div>
   </div>
 
-  <div class="pkgs" data-pkg-track tabindex="0" aria-label="Daftar 5 paket pembuatan website">
+  <div class="pkgs" role="region" data-pkg-track tabindex="0" aria-label="Daftar 5 paket pembuatan website">
     @foreach($packages as $idx => $p)
     @php($pop = $p['popular'] ?? false)
     @php($pv = $p['preview'] ?? [])
@@ -64,7 +64,7 @@
     </div>
   </div>
 
-  <ul class="pkg-trust" aria-label="Jaminan layanan Dunia Website">
+  <ul class="pkg-trust">
     <li>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
       <span>Domain terdaftar atas nama klien</span>
@@ -94,7 +94,7 @@
       <div class="pg-tiles pg-grid-2x2">
         @foreach($pg['provider_logos'] as $logo)
         <span class="pg-tile" title="{{ $logo['title'] }}">
-          <img src="{{ asset($logo['img']) }}" alt="{{ $logo['alt'] }}" title="{{ $logo['title'] }}" width="{{ $logo['w'] }}" height="{{ $logo['h'] }}" decoding="async">
+          <img src="{{ asset($logo['img']) }}" alt="{{ $logo['alt'] }}" title="{{ $logo['title'] }}" width="{{ $logo['w'] }}" height="{{ $logo['h'] }}" loading="lazy" decoding="async">
         </span>
         @endforeach
       </div>
@@ -111,7 +111,7 @@
       <div class="pg-tiles pg-grid-4x3">
         @foreach($pg['method_logos'] as $logo)
         <span class="pg-tile" title="{{ $logo['title'] }}">
-          <img src="{{ asset($logo['img']) }}" alt="{{ $logo['alt'] }}" title="{{ $logo['title'] }}" width="{{ $logo['w'] }}" height="{{ $logo['h'] }}" decoding="async">
+          <img src="{{ asset($logo['img']) }}" alt="{{ $logo['alt'] }}" title="{{ $logo['title'] }}" width="{{ $logo['w'] }}" height="{{ $logo['h'] }}" loading="lazy" decoding="async">
         </span>
         @endforeach
       </div>

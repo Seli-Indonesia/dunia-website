@@ -37,6 +37,8 @@
           <div class="post-cov">
             <img
               src="{{ asset($b['img']) }}"
+              srcset="{{ asset(preg_replace('/\.webp$/', '-680w.webp', $b['img'])) }} 680w, {{ asset($b['img']) }} 1200w"
+              sizes="(max-width: 680px) 92vw, (max-width: 1080px) 46vw, 376px"
               alt="{{ $b['alt'] }}"
               width="1200"
               height="750"
