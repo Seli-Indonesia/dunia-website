@@ -121,8 +121,9 @@
       });
     });
 
-    track.addEventListener('pointerdown',function(){pkgActive=true;},{passive:true,once:true});
-    track.addEventListener('touchstart',function(){pkgActive=true;},{passive:true,once:true});
+    function enablePkgSnap(){pkgActive=true;track.classList.add('is-snap');}
+    track.addEventListener('pointerdown',enablePkgSnap,{passive:true,once:true});
+    track.addEventListener('touchstart',enablePkgSnap,{passive:true,once:true});
     track.addEventListener('wheel',function(){pkgActive=true;},{passive:true,once:true});
     track.addEventListener('scroll',function(){if(pkgActive)scheduleProgress();},{passive:true});
     window.addEventListener('resize',function(){if(pkgActive)scheduleProgress();},{passive:true});
@@ -151,6 +152,12 @@
     }
   }
 
+  var pCar=d.querySelector('[data-car]');
+  if(pCar){
+    function enableCarSnap(){pCar.classList.add('is-snap');}
+    pCar.addEventListener('pointerdown',enableCarSnap,{passive:true,once:true});
+    pCar.addEventListener('touchstart',enableCarSnap,{passive:true,once:true});
+  }
   d.querySelectorAll('[data-dir]').forEach(function(b){
     b.addEventListener('click',function(){
       var c=d.querySelector('[data-car]');
@@ -677,8 +684,9 @@
           setTimeout(scheduleProgress,340);
         });
       });
-      track.addEventListener('pointerdown',function(){rvActive=true;},{passive:true,once:true});
-      track.addEventListener('touchstart',function(){rvActive=true;},{passive:true,once:true});
+      function enableRvSnap(){rvActive=true;track.classList.add('is-snap');}
+      track.addEventListener('pointerdown',enableRvSnap,{passive:true,once:true});
+      track.addEventListener('touchstart',enableRvSnap,{passive:true,once:true});
       track.addEventListener('wheel',function(){rvActive=true;},{passive:true,once:true});
       track.addEventListener('scroll',function(){if(rvActive)scheduleProgress();},{passive:true});
       window.addEventListener('resize',function(){if(rvActive)scheduleProgress();},{passive:true});
