@@ -235,13 +235,28 @@
     showcase.addEventListener('focusin',function(){paused=true;});
     showcase.addEventListener('focusout',function(){paused=false;});
     if(!reduceMotion&&total>1){
-      setTimeout(function(){
-        if(!d.hidden&&!paused)showPair(idx+1);
-        setInterval(function(){
-          if(d.hidden||paused)return;
-          showPair(idx+1);
-        },4500);
-      },7000);
+      var rotStarted=false,rotTimer=0,rotInt=0;
+      function startRotation(delayMs){
+        if(rotStarted)return;
+        rotStarted=true;
+        clearTimeout(rotTimer);
+        window.removeEventListener('scroll',onUserScroll);
+        window.removeEventListener('pointerdown',onUserInteract);
+        window.removeEventListener('touchstart',onUserInteract);
+        rotTimer=setTimeout(function(){
+          if(!d.hidden&&!paused)showPair(idx+1);
+          rotInt=setInterval(function(){
+            if(d.hidden||paused)return;
+            showPair(idx+1);
+          },4500);
+        },delayMs);
+      }
+      function onUserInteract(){startRotation(4500);}
+      function onUserScroll(){if((window.scrollY||0)>40)startRotation(4500);}
+      window.addEventListener('scroll',onUserScroll,{passive:true});
+      window.addEventListener('pointerdown',onUserInteract,{passive:true,once:true});
+      window.addEventListener('touchstart',onUserInteract,{passive:true,once:true});
+      rotTimer=setTimeout(function(){startRotation(0);},15000);
     }
   }
 })();

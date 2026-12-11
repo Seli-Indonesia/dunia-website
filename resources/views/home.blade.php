@@ -31,7 +31,7 @@
             @foreach($heroPairs as $k => $pair)
             @php($d680 = preg_replace('/\.webp$/', '-680w.webp', $pair['desktop_img']))
             <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" @if($k === 0) style="opacity:1;visibility:visible;transform:none;z-index:1" @else hidden @endif data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}" data-name="{{ $pair['brand'] }}" data-pkg="Paket {{ $pair['pkg'] }}" data-host="{{ parse_url($pair['url'], PHP_URL_HOST) ?: 'xar.biz.id' }}">
-              <img src="{{ asset($k === 0 ? $d680 : $pair['desktop_img']) }}" srcset="{{ asset($d680) }} 680w, {{ asset($pair['desktop_img']) }} 1200w" sizes="(max-width: 680px) 86vw, (max-width: 1080px) 48vw, 544px" alt="{{ $pair['alt_desktop'] }}" width="1200" height="750" decoding="{{ $k === 0 ? 'sync' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" style="opacity:1;visibility:visible" @else loading="lazy" @endif>
+              <img src="{{ asset($k === 0 ? $d680 : $pair['desktop_img']) }}" srcset="{{ asset($d680) }} 680w, {{ asset($pair['desktop_img']) }} 1200w" sizes="(max-width: 680px) 86vw, (max-width: 1080px) 48vw, 544px" alt="{{ $pair['alt_desktop'] }}" width="1200" height="750" decoding="{{ $k === 0 ? 'auto' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" style="opacity:1;visibility:visible" @else loading="lazy" @endif>
             </div>
             @endforeach
             <div class="hs-cap"><b data-cap-name>{{ $heroPairs[0]['brand'] }}</b><small data-cap-pkg>Paket {{ $heroPairs[0]['pkg'] }}</small></div>
@@ -45,7 +45,7 @@
           <div class="hs phs" data-hs="mobile">
             @foreach($heroPairs as $k => $pair)
             <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" @if($k === 0) style="opacity:1;visibility:visible;transform:none;z-index:1" @else hidden @endif data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}">
-              <img src="{{ asset($pair['mobile_img']) }}" alt="{{ $pair['alt_mobile'] }}" width="{{ $pair['mobile_w'] ?? 260 }}" height="{{ $pair['mobile_h'] ?? 490 }}" decoding="{{ $k === 0 ? 'sync' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" style="opacity:1;visibility:visible" @else loading="lazy" @endif>
+              <img src="{{ asset($pair['mobile_img']) }}" alt="{{ $pair['alt_mobile'] }}" width="{{ $pair['mobile_w'] ?? 260 }}" height="{{ $pair['mobile_h'] ?? 490 }}" decoding="{{ $k === 0 ? 'auto' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" style="opacity:1;visibility:visible" @else loading="lazy" @endif>
             </div>
             @endforeach
           </div>
