@@ -181,6 +181,17 @@
           </a>
         </div>
       </div>
+      <div class="fcol fcol-menu">
+        <h3>Menu</h3>
+        <ul class="flist">
+          <li><a href="{{ route('tentang') }}">Tentang Kami</a></li>
+          <li><a href="{{ route('layanan-paket') }}">Layanan &amp; Paket</a></li>
+          <li><a href="{{ route('portofolio') }}">Portofolio</a></li>
+          <li><a href="{{ route('cara-order') }}">Cara Order</a></li>
+          <li><a href="{{ route('blog') }}">Blog</a></li>
+          <li><a href="{{ route('kontak') }}">Kontak</a></li>
+        </ul>
+      </div>
       <div class="fcol fcol-contact">
         <h3>Lokasi &amp; Jam Kerja</h3>
         <a class="faddr-link" href="{{ $mapsUrl }}" target="_blank" rel="noopener" aria-label="Buka alamat kantor Dunia Website di Google Maps">
