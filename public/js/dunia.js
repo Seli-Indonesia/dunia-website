@@ -409,10 +409,11 @@
         return okB&&okP;
       });
       var total=matched.length;
-      var totalPages=Math.max(1,Math.ceil(total/perPage));
+      var activePerPage=curBiz==='all'?perPage:6;
+      var totalPages=Math.max(1,Math.ceil(total/activePerPage));
       if(curPage>totalPages)curPage=totalPages;
       if(curPage<1)curPage=1;
-      var start=(curPage-1)*perPage,end=start+perPage;
+      var start=(curPage-1)*activePerPage,end=start+activePerPage;
       var visible=matched.slice(start,end);
 
       items.forEach(function(k){
@@ -431,7 +432,7 @@
       if(emptyEl)emptyEl.hidden=total>0;
       if(noteEl)noteEl.hidden=total===0;
 
-      renderPagination(nav,curPage,total,perPage,function(p){curPage=p;renderPort(true);});
+      renderPagination(nav,curPage,total,activePerPage,function(p){curPage=p;renderPort(true);});
       if(doScroll)scrollTarget(document.getElementById('portofolio'));
     }
 
