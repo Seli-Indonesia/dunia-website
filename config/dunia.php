@@ -199,9 +199,9 @@ return [
         ],
         'provider_logos'  => [
             ['name' => 'Midtrans', 'img' => 'images/payments/midtrans.svg', 'w' => 185, 'h' => 30, 'alt' => 'Logo payment gateway Midtrans', 'title' => 'Midtrans Payment Gateway'],
-            ['name' => 'Xendit', 'img' => 'images/payments/xendit.png', 'w' => 170, 'h' => 50, 'alt' => 'Logo payment gateway Xendit', 'title' => 'Xendit Payment Gateway'],
+            ['name' => 'Xendit', 'img' => 'images/payments/xendit.webp', 'w' => 136, 'h' => 40, 'alt' => 'Logo payment gateway Xendit', 'title' => 'Xendit Payment Gateway'],
             ['name' => 'Duitku', 'img' => 'images/payments/duitku.svg', 'w' => 130, 'h' => 32, 'alt' => 'Logo payment gateway Duitku', 'title' => 'Duitku Payment Gateway'],
-            ['name' => 'Tripay', 'img' => 'images/payments/tripay.png', 'w' => 196, 'h' => 47, 'alt' => 'Logo payment gateway Tripay', 'title' => 'Tripay Payment Gateway'],
+            ['name' => 'Tripay', 'img' => 'images/payments/tripay.webp', 'w' => 136, 'h' => 33, 'alt' => 'Logo payment gateway Tripay', 'title' => 'Tripay Payment Gateway'],
         ],
         'method_logos'    => [
             ['name' => 'QRIS', 'img' => 'images/payments/qris.svg', 'w' => 410, 'h' => 66, 'alt' => 'Logo pembayaran QRIS', 'title' => 'Pembayaran QRIS Instan'],

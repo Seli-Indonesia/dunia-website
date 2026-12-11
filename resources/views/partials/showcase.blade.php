@@ -61,12 +61,13 @@ $icons = [
           <div class="shot-bar"><i></i><i></i><i></i><em>{{ $pvHost }}</em></div>
           <div class="shot-view">
             @php($pvImgRel = $pv['img'] ?? 'images/portofolio/kala-roastery.webp')
+            @php($pvImg400 = preg_replace('/\.webp$/', '-400w.webp', $pvImgRel))
             @php($pvImg680 = preg_replace('/\.webp$/', '-680w.webp', $pvImgRel))
             <img
               class="snap"
               src="{{ asset($pvImgRel) }}"
-              srcset="{{ asset($pvImg680) }} 680w, {{ asset($pvImgRel) }} 1200w"
-              sizes="(max-width: 680px) 90vw, (max-width: 1080px) 46vw, 560px"
+              srcset="{{ asset($pvImg400) }} 400w, {{ asset($pvImg680) }} 680w, {{ asset($pvImgRel) }} 1200w"
+              sizes="(max-width: 680px) 90vw, (max-width: 1080px) 46vw, 370px"
               alt="Preview website {{ $pv['title'] ?? $p['service_label'] }} untuk {{ $p['service_label'] }} Paket {{ $p['name'] }}"
               width="1200"
               height="750"

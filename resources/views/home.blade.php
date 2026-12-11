@@ -208,7 +208,15 @@
     </div>
   </div>
 </section>
+@endif
 
+<section id="faq" class="alt">
+  @include('partials.faq', ['prefix' => 'home'])
+</section>
+@endsection
+
+@section('modals')
+@if($tlist->count())
 <div id="dw-lightbox" class="dw-lb" role="dialog" aria-modal="true" aria-labelledby="dw-lb-title" hidden>
   <div class="dw-lb-top">
     <div class="dw-lb-meta">
@@ -225,8 +233,4 @@
   <p id="dw-lb-cap" class="dw-lb-cap"></p>
 </div>
 @endif
-
-<section id="faq" class="alt">
-  @include('partials.faq', ['prefix' => 'home'])
-</section>
 @endsection

@@ -134,6 +134,7 @@ nav ul li:last-child{margin-left:8px}
 /* sections (compact py-12 md:py-16 scale) */
 section{position:relative;padding:64px 0}
 main>section:not(.hero):not(.stats),footer{content-visibility:auto;contain-intrinsic-size:1px 650px}
+
 .dark{background:linear-gradient(135deg,#0B1B5E 0%,#12318F 58%,var(--dark-end) 100%);color:#fff;overflow:hidden;isolation:isolate;padding-top:76px;padding-bottom:76px}
 .dark h2,.dark h3,.dark h4{color:#fff}
 .dark::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 50% at 95% 0%,rgba(56,189,248,.18),transparent 70%),radial-gradient(40% 45% at 0% 100%,rgba(124,243,222,.14),transparent 70%)}
@@ -385,7 +386,7 @@ main>section:not(.hero):not(.stats),footer{content-visibility:auto;contain-intri
 .faq-wm{
   margin-top:6px;padding-top:10px;border-top:1px dashed #CBD8F6;
   font-family:var(--head);font-size:clamp(16px,1.8vw,20px);font-weight:800;letter-spacing:.08em;
-  color:rgba(11,27,94,.20);user-select:none;line-height:1.2;
+  color:rgba(11,27,94,.62);user-select:none;line-height:1.2;
 }
 
 .dw-faq-stack{display:grid;gap:12px}
@@ -759,6 +760,7 @@ footer>.wrap{position:relative;z-index:1}
   .wafab{right:14px;bottom:14px;width:48px;height:48px}
   footer{padding-bottom:76px}
   .copy-links{padding-right:0}
+  .js .rv{opacity:1;transform:none;transition:none}
 }
 @media(max-width:560px){
   .co7-grid{grid-template-columns:1fr}
