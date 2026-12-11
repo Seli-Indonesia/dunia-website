@@ -541,7 +541,7 @@ return [
         ['title' => 'Sari Jamu', 'cat' => 'medium', 'bcat' => 'kuliner', 'desc' => 'Minuman herbal cold-pressed modern & paket detox 7 hari dengan pengadaan wellness kantor dan Panel Admin CMS.', 'url' => 'https://sari-jamu.vercel.app', 'img' => 'images/portofolio/sari-jamu.webp'],
         ['title' => 'Pawon Nusantara', 'cat' => 'medium', 'bcat' => 'kuliner', 'desc' => 'Lauk vakum siap saji & sambal artisan tahan lama lengkap dengan program pendaftaran reseller daerah dan Panel Admin CMS.', 'url' => 'https://pawon-nusantara-xi.vercel.app', 'img' => 'images/portofolio/pawon-nusantara.webp'],
         ['title' => 'Teras Matcha', 'cat' => 'medium', 'bcat' => 'kuliner', 'desc' => 'Ceremonial Uji matcha, hojicha & dessert bar dengan paket seduh rumahan, penawaran pop-up tea bar kafe, dan Panel Admin CMS.', 'url' => 'https://teras-matcha.vercel.app', 'img' => 'images/portofolio/teras-matcha.webp'],
-        ['title' => 'JogjaVista', 'cat' => 'premium', 'bcat' => 'wisata', 'desc' => 'Portal wisata & paket tur Yogyakarta dengan katalog destinasi, keranjang belanja, cek ongkir, Live Chat, serta checkout Payment Gateway otomatis (QRIS, VA Bank, E-Wallet).', 'url' => 'https://paket-5-pro.vercel.app/', 'img' => 'images/portofolio/jogjavista.webp'],
+        ['title' => 'JogjaVista', 'cat' => 'pro', 'bcat' => 'wisata', 'desc' => 'Portal wisata & paket tur Yogyakarta dengan katalog destinasi, keranjang belanja, cek ongkir, Live Chat, serta checkout Payment Gateway otomatis (QRIS, VA Bank, E-Wallet).', 'url' => 'https://paket-5-pro.vercel.app/', 'img' => 'images/portofolio/jogjavista.webp'],
     ],
 
     'blog_categories' => [
