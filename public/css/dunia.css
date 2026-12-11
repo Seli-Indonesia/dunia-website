@@ -652,6 +652,7 @@ footer>.wrap{position:relative;z-index:1}
 .fcol-brand{grid-column:span 5}
 .fcol-menu{grid-column:span 3}
 .fcol-contact{grid-column:span 4}
+.fcol-menu,.fcol-contact{padding-top:9px}
 .fdesc{max-width:40ch;margin-top:12px;font-size:14px;color:#D4E0FA;line-height:1.65}
 .fgrid h3{font-family:var(--head);color:#fff;font-size:15.5px;line-height:1.3;margin:0 0 12px}
 .flist{list-style:none;display:grid;gap:0}
@@ -697,7 +698,7 @@ footer>.wrap{position:relative;z-index:1}
   .steps,.co7-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
   .fcol-brand{grid-column:1 / -1}
-  .fcol-menu,.fcol-contact{grid-column:span 1}
+  .fcol-menu,.fcol-contact{grid-column:span 1;padding-top:0}
 }
 @media(max-width:980px){
   .art-shell{grid-template-columns:1fr;gap:24px}
