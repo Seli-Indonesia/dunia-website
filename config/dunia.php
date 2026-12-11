@@ -479,7 +479,7 @@ return [
 
     // 63 proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
     'portfolio' => [
-        ['title' => 'Kala Roastery', 'cat' => 'landing', 'bcat' => 'kuliner', 'desc' => 'Landing page berbahasa Indonesia untuk promosi kopi spesialti Nusantara dengan tombol menu seduh dan pendaftaran cepat.', 'url' => 'https://kala-roastery-cyan.vercel.app', 'img' => 'images/portofolio/kala-roastery.webp'],
+        ['title' => 'Kala Roastery', 'cat' => 'pro', 'bcat' => 'kuliner', 'desc' => 'Website Roastery & Slow Bar full-scroll lengkap dengan katalog produk, keranjang, ongkir otomatis, payment gateway, notifikasi transaksi, live chat admin, dan panel admin.', 'url' => 'https://kala-roastery-cyan.vercel.app', 'img' => 'images/portofolio/kala-roastery.webp'],
         ['title' => 'Arta Dental Studio', 'cat' => 'starter', 'bcat' => 'kesehatan', 'desc' => 'Website Starter profil klinik gigi modern menampilkan layanan perawatan dan alur reservasi pasien.', 'url' => 'https://klinikgigi-nine.vercel.app', 'img' => 'images/portofolio/arta-dental-studio.webp'],
         ['title' => 'Verdant Kitchen', 'cat' => 'starter', 'bcat' => 'kuliner', 'desc' => 'Website layanan katering sehat dan paket macro meal prep terstruktur dengan kalkulator harian.', 'url' => 'https://verdant-kitchen-two.vercel.app', 'img' => 'images/portofolio/verdant-kitchen.webp'],
         ['title' => 'Crumb & Co', 'cat' => 'starter', 'bcat' => 'kuliner', 'desc' => 'Online shop roti sourdough dan pastry dengan katalog harga serta keranjang belanja.', 'url' => 'https://crumb-and-co-sable.vercel.app', 'img' => 'images/portofolio/crumb-and-co.webp'],
