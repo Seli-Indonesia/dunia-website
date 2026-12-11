@@ -163,7 +163,7 @@
     var mSlides=mBox?[].slice.call(mBox.querySelectorAll('.hs-slide')):[];
     var urlEl=showcase.querySelector('[data-hs-url]'),capN=showcase.querySelector('[data-cap-name]'),capP=showcase.querySelector('[data-cap-pkg]'),cap=showcase.querySelector('.hs-cap');
     var total=Math.min(dSlides.length,mSlides.length);
-    var idx=0,paused=false,swapT=0,transitioning=false;
+    var idx=0,paused=false,swapT=0,prevT=0,transitioning=false;
     function wakeSlide(slide,onReady){
       if(!slide){if(onReady)onReady();return;}
       if(slide.hidden)slide.hidden=false;
@@ -181,18 +181,36 @@
       else{img.addEventListener('load',finish,{once:true});img.addEventListener('error',finish,{once:true});}
       setTimeout(finish,1200);
     }
+    function applySlideLayer(slides,oldIdx){
+      slides.forEach(function(el,k){
+        el.classList.remove('was');
+        if(idx!==0&&k===oldIdx&&oldIdx!==0){
+          el.classList.add('was');
+        }
+        el.classList.toggle('on',k===idx);
+      });
+    }
     function showPair(nextIdx){
       if(!total||transitioning)return;
       var target=((nextIdx%total)+total)%total;
+      if(target===idx)return;
       transitioning=true;
       wakeSlide(dSlides[target],function(){
         wakeSlide(mSlides[target],function(){
           transitioning=false;
+          var oldIdx=idx;
           idx=target;
+          clearTimeout(prevT);
           if(dBox&&!dBox.classList.contains('is-live'))dBox.classList.add('is-live');
           if(mBox&&!mBox.classList.contains('is-live'))mBox.classList.add('is-live');
-          dSlides.forEach(function(el,k){el.classList.toggle('on',k===idx);});
-          mSlides.forEach(function(el,k){el.classList.toggle('on',k===idx);});
+          applySlideLayer(dSlides,oldIdx);
+          applySlideLayer(mSlides,oldIdx);
+          if(idx!==0&&oldIdx!==0){
+            prevT=setTimeout(function(){
+              if(dSlides[oldIdx])dSlides[oldIdx].classList.remove('was');
+              if(mSlides[oldIdx])mSlides[oldIdx].classList.remove('was');
+            },620);
+          }
           var cur=dSlides[idx];
           if(cur){
             if(urlEl&&cur.dataset.host)urlEl.textContent=cur.dataset.host;
@@ -217,10 +235,13 @@
     showcase.addEventListener('focusin',function(){paused=true;});
     showcase.addEventListener('focusout',function(){paused=false;});
     if(!reduceMotion&&total>1){
-      setInterval(function(){
-        if(d.hidden||paused)return;
-        showPair(idx+1);
-      },4500);
+      setTimeout(function(){
+        if(!d.hidden&&!paused)showPair(idx+1);
+        setInterval(function(){
+          if(d.hidden||paused)return;
+          showPair(idx+1);
+        },4500);
+      },7000);
     }
   }
 })();
