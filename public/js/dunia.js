@@ -432,17 +432,6 @@
     var perPage=Math.max(1,parseInt(nav&&nav.dataset.perPage||'9',10)||9);
     var curPkg='all',curBiz='all',curQ='',curPage=1;
 
-    function updatePkgCounts(baseMatched){
-      var counts={all:baseMatched.length};
-      baseMatched.forEach(function(it){
-        counts[it.pkg]=(counts[it.pkg]||0)+1;
-      });
-      pPkgTabs.querySelectorAll('[data-pkg-cnt]').forEach(function(el){
-        var k=el.getAttribute('data-pkg-cnt')||'all';
-        el.textContent=String(counts[k]||0);
-      });
-    }
-
     function renderPort(doScroll){
       var q=curQ.trim().toLowerCase();
       var baseMatched=itemIndex.filter(function(it){
@@ -450,7 +439,6 @@
         var okQ=!q||it.hay.indexOf(q)!==-1;
         return okB&&okQ;
       });
-      updatePkgCounts(baseMatched);
 
       var matched=baseMatched.filter(function(it){
         return curPkg==='all'||it.pkg===curPkg;

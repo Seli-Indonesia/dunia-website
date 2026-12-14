@@ -34,10 +34,9 @@
     <h2 class="sr-only">Filter proyek berdasarkan kelas paket dan bidang usaha</h2>
     <div class="ptoolbar">
       <div class="ptabs" data-ppkg-tabs role="group" aria-label="Filter kelas paket">
-        <button type="button" class="on" data-pkg="all" aria-pressed="true">Semua <span class="ptab-cnt" data-pkg-cnt="all">{{ $all->count() }}</span></button>
+        <button type="button" class="on" data-pkg="all" aria-pressed="true">Semua</button>
         @foreach($pkgCats as $pSlug => $pLabel)
-        @php($cnt = $all->where('cat', $pSlug)->count())
-        <button type="button" data-pkg="{{ $pSlug }}" aria-pressed="false">{{ $pLabel }} <span class="ptab-cnt" data-pkg-cnt="{{ $pSlug }}">{{ $cnt }}</span></button>
+        <button type="button" data-pkg="{{ $pSlug }}" aria-pressed="false">{{ $pLabel }}</button>
         @endforeach
       </div>
 
