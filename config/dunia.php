@@ -479,6 +479,8 @@ return [
 
     // Proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
     'portfolio' => [
+        ['title' => 'AutoCare Pro', 'cat' => 'landing', 'bcat' => 'otomotif', 'desc' => 'Landing page promo servis berkala mobil & motor dengan paket harga transparan, garansi resmi, dan booking via WhatsApp.', 'url' => 'https://autocarepro-oknvn4x8j-myhobi.vercel.app/', 'img' => 'images/portofolio/autocare-pro.webp'],
+        ['title' => 'AutoCare Garage', 'cat' => 'landing', 'bcat' => 'otomotif', 'desc' => 'Landing page promo servis berkala mobil dengan inspeksi 30 titik, oli premium, dan booking cepat via WhatsApp.', 'url' => 'https://autocare-garage-g7e79bikw-myhobi.vercel.app/', 'img' => 'images/portofolio/autocare-garage.webp'],
         ['title' => 'Klinik Tenang', 'cat' => 'landing', 'bcat' => 'kesehatan', 'desc' => 'Landing page klinik kesehatan jiwa untuk konsultasi psikolog dan psikiater dengan layanan terapi individu, pasangan, dan anak.', 'url' => 'https://klinik-tenang.vercel.app', 'img' => 'images/portofolio/klinik-tenang.webp'],
         ['title' => 'Klinik Sehat Nusantara', 'cat' => 'landing', 'bcat' => 'kesehatan', 'desc' => 'Landing page klinik terpadu 24 jam menampilkan layanan IGD, rawat inap, laboratorium, dan farmasi.', 'url' => 'https://sehat-nusantara.vercel.app', 'img' => 'images/portofolio/sehat-nusantara.webp'],
         ['title' => 'Klinik Gigi Senyum Ceria', 'cat' => 'landing', 'bcat' => 'kesehatan', 'desc' => 'Landing page klinik gigi modern dengan daftar perawatan scaling, tambal, behel, veneer, dan implan.', 'url' => 'https://senyum-ceria.vercel.app', 'img' => 'images/portofolio/senyum-ceria.webp'],
