@@ -479,6 +479,7 @@ return [
 
     // Daftar proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
     'portfolio' => [
+        ['title' => 'Dapur Nusa', 'cat' => 'starter', 'bcat' => 'kuliner', 'desc' => 'Website rumah makan kuliner Nusantara dengan menu pilihan, cerita dapur warisan tiga generasi, dan reservasi meja.', 'url' => 'https://dapur-nusa.vercel.app', 'img' => 'images/portofolio/dapur-nusa.webp'],
         ['title' => 'CendekiaPro Academy', 'cat' => 'pro', 'bcat' => 'pendidikan', 'desc' => 'Platform pendidikan dan e-learning 10 halaman dengan katalog kursus, portal siswa, sistem pendaftaran, dan panel admin.', 'url' => 'https://pendidikan-rho.vercel.app', 'img' => 'images/portofolio/cendekiapro-academy.webp'],
         ['title' => 'Kala Roastery', 'cat' => 'pro', 'bcat' => 'kuliner', 'desc' => 'Website Roastery & Slow Bar full-scroll lengkap dengan katalog produk, keranjang, ongkir otomatis, payment gateway, notifikasi transaksi, live chat admin, dan panel admin.', 'url' => 'https://kalaroastery.rvp.my.id', 'img' => 'images/portofolio/kala-roastery.webp'],
         ['title' => 'Arta Dental Studio', 'cat' => 'starter', 'bcat' => 'kesehatan', 'desc' => 'Website Starter profil klinik gigi modern menampilkan layanan perawatan dan alur reservasi pasien.', 'url' => 'https://klinikgigi-nine.vercel.app', 'img' => 'images/portofolio/arta-dental-studio.webp'],
