@@ -444,7 +444,7 @@ return [
         [
             'brand'       => 'Karsa Moto Gear',
             'pkg'         => 'Pro',
-            'url'         => 'https://kyyoa.github.io/karsa-moto-gear/',
+            'url'         => 'https://kizu.biz.id/',
             'desktop_img' => 'images/portofolio/karsa-moto-gear.webp',
             'mobile_img'  => 'images/portofolio/m-karsa-moto-gear.webp',
             'alt_desktop' => 'Tampilan desktop toko online perlengkapan riding Karsa Moto Gear buatan Dunia Website',
@@ -485,7 +485,7 @@ return [
         ['title' => 'Arta Dental Studio', 'cat' => 'starter', 'bcat' => 'kesehatan', 'desc' => 'Profil klinik gigi modern dengan layanan perawatan dan reservasi pasien.', 'url' => 'https://klinikgigi-nine.vercel.app', 'img' => 'images/portofolio/arta-dental-studio.webp'],
         ['title' => 'Verdant Kitchen', 'cat' => 'starter', 'bcat' => 'kuliner', 'desc' => 'Web katering sehat & meal prep terstruktur lengkap kalkulator kalori.', 'url' => 'https://verdant-kitchen-two.vercel.app', 'img' => 'images/portofolio/verdant-kitchen.webp'],
         ['title' => 'Crumb & Co', 'cat' => 'starter', 'bcat' => 'kuliner', 'desc' => 'Online shop roti sourdough & pastry dengan katalog dan keranjang order.', 'url' => 'https://crumb-and-co.rvp.my.id', 'img' => 'images/portofolio/crumb-and-co.webp'],
-        ['title' => 'Karsa Moto Gear', 'cat' => 'pro', 'bcat' => 'otomotif', 'desc' => 'Toko riding gear cek ongkir otomatis, checkout Midtrans, dan lacak resi.', 'url' => 'https://kyyoa.github.io/karsa-moto-gear/', 'img' => 'images/portofolio/karsa-moto-gear.webp'],
+        ['title' => 'Karsa Moto Gear', 'cat' => 'pro', 'bcat' => 'otomotif', 'desc' => 'Toko riding gear cek ongkir otomatis, checkout Midtrans, dan lacak resi.', 'url' => 'https://kizu.biz.id/', 'img' => 'images/portofolio/karsa-moto-gear.webp'],
         ['title' => 'Vaygor Futsal', 'cat' => 'pro', 'bcat' => 'rental', 'desc' => 'Web sewa lapangan futsal dengan jadwal slot, checkout QRIS, dan admin.', 'url' => 'https://vaygor.page.gd', 'img' => 'images/portofolio/vaygor.webp'],
         ['title' => 'Guntur Geni (Kyyoa Gym)', 'cat' => 'pro', 'bcat' => 'fitness', 'desc' => 'Sistem membership Kyyoa Gym dengan absen QR member, admin, dan checkout.', 'url' => 'https://galora.web.id', 'img' => 'images/portofolio/guntur-geni.webp'],
         ['title' => 'PULSE Fitness Club', 'cat' => 'starter', 'bcat' => 'fitness', 'desc' => 'Profil klub kebugaran modern dengan jadwal kelas grup dan info membership.', 'url' => 'https://fitness-club-green.vercel.app', 'img' => 'images/portofolio/pulse-fitness-club.webp'],
