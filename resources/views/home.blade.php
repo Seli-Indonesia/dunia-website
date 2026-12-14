@@ -13,7 +13,7 @@
   <div class="wrap">
     <div>
       <div class="badge">Jasa Pembuatan Website UMKM &amp; Bisnis</div>
-      <h1>Bisnis Anda layak <span class="gt">dikenal dan dipercaya online.</span></h1>
+      <h1>Bisnis Anda layak <span class="gt">dikenal dan dipercaya online<span class="h1-dot">.</span></span></h1>
       <p class="sub">Jasa pembuatan website di Yogyakarta untuk UMKM hingga perusahaan seluruh Indonesia. Dari landing page Rp 100.000 sampai toko online payment gateway otomatis.</p>
       <div class="cta">
         <a class="btn" href="#paket">Lihat 5 paket &amp; harga</a>
@@ -26,11 +26,11 @@
       <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
       <div class="laptop">
         <div class="lscreen">
-          <div class="bar"><i></i><i></i><i></i><em data-hs-url>{{ parse_url($heroPairs[0]['url'] ?? 'https://xar.biz.id', PHP_URL_HOST) ?: 'xar.biz.id' }}</em></div>
+          <div class="bar"><i></i><i></i><i></i><em data-hs-url>{{ \App\Support\DisplayHost::for($heroPairs[0]['url'] ?? 'https://xar.biz.id', $heroPairs[0]['brand'] ?? '') }}</em></div>
           <div class="hs" data-hs="desktop" data-label>
             @foreach($heroPairs as $k => $pair)
             @php($d680 = preg_replace('/\.webp$/', '-680w.webp', $pair['desktop_img']))
-            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" @if($k === 0) style="opacity:1;visibility:visible;transform:none;z-index:1" @else hidden @endif data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}" data-name="{{ $pair['brand'] }}" data-pkg="Paket {{ $pair['pkg'] }}" data-host="{{ parse_url($pair['url'], PHP_URL_HOST) ?: 'xar.biz.id' }}">
+            <div class="hs-slide{{ $k === 0 ? ' on' : '' }}" @if($k === 0) style="opacity:1;visibility:visible;transform:none;z-index:1" @else hidden @endif data-pair-idx="{{ $k }}" data-brand="{{ $pair['brand'] }}" data-name="{{ $pair['brand'] }}" data-pkg="Paket {{ $pair['pkg'] }}" data-host="{{ \App\Support\DisplayHost::for($pair['url'], $pair['brand']) }}">
               <img src="{{ asset($k === 0 ? $d680 : $pair['desktop_img']) }}" srcset="{{ asset($d680) }} 680w, {{ asset($pair['desktop_img']) }} 1200w" sizes="(max-width: 680px) 86vw, (max-width: 1080px) 48vw, 544px" alt="{{ $pair['alt_desktop'] }}" width="1200" height="750" decoding="{{ $k === 0 ? 'sync' : 'async' }}" @if($k === 0) loading="eager" fetchpriority="high" style="opacity:1;visibility:visible;transform:none" @else loading="lazy" @endif>
             </div>
             @endforeach

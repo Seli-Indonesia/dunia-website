@@ -1,10 +1,26 @@
+@php($activePorts = config('dunia.portfolio'))
 @extends('layouts.app', [
   'title' => 'Portofolio Website UMKM & Bisnis Indonesia - Dunia Website',
-  'desc'  => 'Jelajahi '.count(config('dunia.portfolio')).' proyek website klien Dunia Website di kategori Kuliner, Klinik, Fitness, Konstruksi, SaaS, dan Company Profile dari Paket Landing hingga Pro.',
+  'desc'  => 'Jelajahi '.count($activePorts).' proyek website klien Dunia Website di kategori Kuliner, Klinik, Fitness, Konstruksi, SaaS, dan Company Profile dari Paket Landing hingga Pro.',
   'breadcrumbs' => [
     ['name' => 'Beranda', 'url' => url('/')],
     ['name' => 'Portofolio', 'url' => url('/portofolio')],
   ],
+  'extraSchemas' => [[
+    '@type' => 'CollectionPage',
+    'name' => 'Portofolio Website Klien Dunia Website',
+    'url' => url('/portofolio'),
+    'mainEntity' => [
+      '@type' => 'ItemList',
+      'numberOfItems' => count($activePorts),
+      'itemListElement' => collect($activePorts)->values()->map(fn ($w, $idx) => [
+        '@type' => 'ListItem',
+        'position' => $idx + 1,
+        'name' => $w['title'],
+        'url' => $w['url'],
+      ])->all(),
+    ],
+  ]],
 ])
 @php($wa = 'https://wa.me/'.config('dunia.wa').'?text=')
 @php($pkgCats = config('dunia.portfolio_categories'))

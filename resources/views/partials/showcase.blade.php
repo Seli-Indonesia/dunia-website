@@ -24,7 +24,7 @@ $icons = [
   <div class="panels">
     @foreach($pk as $i => $p)
     @php($pv = $p['preview'] ?? [])
-    @php($pvHost = $pv['display_host'] ?? (!empty($pv['url']) ? (parse_url($pv['url'], PHP_URL_HOST) ?: 'xar.biz.id') : 'xar.biz.id'))
+    @php($pvHost = \App\Support\DisplayHost::for($pv['url'] ?? 'https://xar.biz.id', $pv['title'] ?? $p['service_label'], $pv['display_host'] ?? null))
     @php($waMsg = rawurlencode('Halo Dunia Website, saya ingin konsultasi Paket '.$p['name'].' ('.$p['service_label'].').'))
     <div id="panel-{{ $i }}" class="panel {{ $i === 0 ? 'on' : '' }}" role="tabpanel" aria-labelledby="tab-{{ $i }}" @if($i !== 0) hidden @endif data-i="{{ $i }}">
       <div class="pl">
@@ -49,6 +49,7 @@ $icons = [
             data-pv-pkg="Paket {{ $p['name'] }}"
             data-pv-cat="{{ $pv['cat'] ?? $p['service_label'] }}"
             data-pv-url="{{ $pv['url'] ?? url('/portofolio') }}"
+            data-pv-display="{{ $pvHost }}"
             data-pv-img="{{ asset($pv['img'] ?? 'images/portofolio/kala-roastery.webp') }}"
             data-pv-desc="{{ $pv['desc'] ?? $p['service_desc'] }}"
             data-pv-wa="{{ $wa.$waMsg }}"

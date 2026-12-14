@@ -48,6 +48,7 @@
           data-pv-pkg="Paket {{ $p['name'] }}"
           data-pv-cat="{{ $pv['cat'] ?? $p['service_label'] }}"
           data-pv-url="{{ $pv['url'] ?? url('/portofolio') }}"
+          data-pv-display="{{ \App\Support\DisplayHost::for($pv['url'] ?? url('/portofolio'), $pv['title'] ?? $p['name'], $pv['display_host'] ?? null) }}"
           data-pv-img="{{ asset($pv['img'] ?? 'images/portofolio/kala-roastery.webp') }}"
           data-pv-desc="{{ $pv['desc'] ?? $p['desc'] }}"
           data-pv-wa="{{ $wa.$waMsg }}"

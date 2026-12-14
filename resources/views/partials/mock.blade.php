@@ -2,7 +2,7 @@
 $catLabel = config('dunia.portfolio_categories.'.$w['cat'], $w['cat']);
 $bSlug = $w['bcat'] ?? 'company-profile';
 $bLabel = config('dunia.business_categories.'.$bSlug, 'Company Profile');
-$host = parse_url($w['url'], PHP_URL_HOST) ?: 'xar.biz.id';
+$host = \App\Support\DisplayHost::for($w['url'], $w['title'], $w['display_host'] ?? null);
 $imgUrl = !empty($w['img']) ? asset($w['img']) : 'https://s0.wp.com/mshots/v1/'.rawurlencode($w['url']).'?w=1200&h=750';
 $img680Rel = !empty($w['img']) ? preg_replace('/\.webp$/', '-680w.webp', $w['img']) : '';
 $img680Url = ($img680Rel !== '' && file_exists(public_path($img680Rel))) ? asset($img680Rel) : '';
@@ -45,10 +45,11 @@ $cardClass = !empty($no_rv) ? 'pcard' : 'pcard rv';
         data-pv-pkg="Paket {{ $catLabel }}"
         data-pv-cat="{{ $bLabel }}"
         data-pv-url="{{ $w['url'] }}"
+        data-pv-display="{{ $host }}"
         data-pv-img="{{ $imgUrl }}"
         data-pv-desc="{{ $descLine }}"
         data-pv-wa="{{ $waUrl }}"
-      >Lihat Live Preview</button>
+      ><span>Lihat Live Preview</span><svg class="ico-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></button>
     </div>
   </div>
 </article>

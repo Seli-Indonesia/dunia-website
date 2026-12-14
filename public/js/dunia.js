@@ -318,6 +318,7 @@
     var pkg=btn.getAttribute('data-pv-pkg')||'Paket Website';
     var cat=btn.getAttribute('data-pv-cat')||'Website Bisnis';
     var url=btn.getAttribute('data-pv-url')||'https://xar.biz.id';
+    var displayHost=btn.getAttribute('data-pv-display')||'';
     var img=btn.getAttribute('data-pv-img')||'';
     var desc=btn.getAttribute('data-pv-desc')||'';
     var wa=btn.getAttribute('data-pv-wa')||'#';
@@ -327,7 +328,7 @@
     pvTitle.textContent=title;
     pvBadge.textContent=pkg;
     pvCat.textContent=cat;
-    pvUrl.textContent=host;
+    pvUrl.textContent=displayHost||host;
     pvDesc.textContent=desc;
     pvImg.src=img;
     pvImg.alt='Pratinjau website '+title+' ('+cat+', '+pkg+')';
@@ -405,9 +406,13 @@
 
   function scrollTarget(el){
     if(!el)return;
-    var top=el.getBoundingClientRect().top+window.pageYOffset-84;
     var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({top:Math.max(0,top),behavior:rm?'auto':'smooth'});
+    if(typeof el.scrollIntoView==='function'){
+      el.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
+    }else{
+      var top=el.getBoundingClientRect().top+window.pageYOffset-84;
+      window.scrollTo({top:Math.max(0,top),behavior:rm?'auto':'smooth'});
+    }
   }
 
   // Portofolio Unified Toolbar Filter (Paket Pill Tabs + Bidang Usaha Select + Search)
@@ -453,10 +458,19 @@
       var visible=matched.slice(start,end);
 
       items.forEach(function(k){
-        var show=visible.indexOf(k)!==-1;
+        var idx=visible.indexOf(k);
+        var show=idx!==-1;
         k.hidden=!show;
         k.classList.remove('pop');
         k.classList.add('in');
+        if(show&&idx<3){
+          var im=k.querySelector('img');
+          if(im){
+            im.loading='eager';
+            im.decoding='sync';
+            if(typeof im.decode==='function')im.decode().catch(function(){});
+          }
+        }
       });
       requestAnimationFrame(function(){
         visible.forEach(function(k){k.classList.add('pop');});
@@ -469,7 +483,7 @@
       if(noteEl)noteEl.hidden=total===0;
 
       renderPagination(nav,curPage,total,activePerPage,function(p){curPage=p;renderPort(true);});
-      if(doScroll)scrollTarget(document.getElementById('portofolio'));
+      if(doScroll)scrollTarget(document.querySelector('.ptoolbar')||document.getElementById('portofolio'));
     }
 
     pPkgTabs.querySelectorAll('button').forEach(function(b){
@@ -521,17 +535,26 @@
       var start=(curBPage-1)*bPer,visible=matched.slice(start,start+bPer);
 
       bPosts.forEach(function(k){
-        var show=visible.indexOf(k)!==-1;
+        var idx=visible.indexOf(k);
+        var show=idx!==-1;
         k.hidden=!show;
         k.classList.remove('pop');
         k.classList.add('in');
+        if(show&&idx<3){
+          var im=k.querySelector('img');
+          if(im){
+            im.loading='eager';
+            im.decoding='sync';
+            if(typeof im.decode==='function')im.decode().catch(function(){});
+          }
+        }
       });
       requestAnimationFrame(function(){
         visible.forEach(function(k){k.classList.add('pop');});
       });
 
       renderPagination(bNav,curBPage,total,bPer,function(p){curBPage=p;renderBlog(true);});
-      if(doScroll)scrollTarget(document.getElementById('blog-list'));
+      if(doScroll)scrollTarget(document.querySelector('#blog-list .pfwrap')||document.getElementById('blog-list'));
     }
 
     bFilter.querySelectorAll('button').forEach(function(b){
