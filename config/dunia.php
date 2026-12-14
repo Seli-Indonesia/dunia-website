@@ -543,7 +543,7 @@ return [
         ['title' => 'Segar Laut', 'cat' => 'medium', 'bcat' => 'kuliner', 'desc' => 'Distributor hasil laut segar Horeca dengan form suplai dan Panel Admin.', 'url' => 'https://segar-laut.vercel.app', 'img' => 'images/portofolio/segar-laut.webp'],
         ['title' => 'Sari Jamu', 'cat' => 'medium', 'bcat' => 'kuliner', 'desc' => 'Toko minuman herbal cold-pressed & paket detox lengkap dengan Panel Admin.', 'url' => 'https://sari-jamu.vercel.app', 'img' => 'images/portofolio/sari-jamu.webp'],
         ['title' => 'Pawon Nusantara', 'cat' => 'medium', 'bcat' => 'kuliner', 'desc' => 'Toko lauk vakum & sambal artisan lengkap info reseller dan Panel Admin.', 'url' => 'https://pawon-nusantara-xi.vercel.app', 'img' => 'images/portofolio/pawon-nusantara.webp'],
-        ['title' => 'Teras Matcha', 'cat' => 'medium', 'bcat' => 'kuliner', 'desc' => 'Kedai Uji matcha & dessert bar dengan paket seduh dan Panel Admin CMS.', 'url' => 'https://teras-matcha.vercel.app', 'img' => 'images/portofolio/teras-matcha.webp'],
+        ['title' => 'Teras Matcha', 'cat' => 'starter', 'bcat' => 'kuliner', 'desc' => 'Kedai Uji matcha & dessert bar dengan katalog produk, paket seduh, dan form suplai kafe.', 'url' => 'https://teras-matcha.vercel.app', 'img' => 'images/portofolio/teras-matcha.webp'],
         ['title' => 'JogjaVista', 'cat' => 'pro', 'bcat' => 'wisata', 'desc' => 'Portal tur Yogyakarta dengan katalog wisata, ongkir, & checkout otomatis.', 'url' => 'https://paket-5-pro.vercel.app/', 'img' => 'images/portofolio/jogjavista.webp'],
     ],
 
