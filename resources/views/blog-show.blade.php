@@ -1,70 +1,19 @@
 @php
+  use App\Support\BlogRepository;
   use Illuminate\Support\Str;
 
-  $slug = Str::slug($post['title']);
+  $slug = $post['slug'] ?? Str::slug($post['title']);
   $canonical = url('/blog/'.$slug);
 
-  $chunks = [$post['title'], $post['lead'] ?? ''];
-  foreach ($post['takeaways'] ?? [] as $t) {
-    $chunks[] = $t;
-  }
-  foreach ($post['sections'] ?? [] as $s) {
-    $chunks[] = $s['h'] ?? '';
-    $chunks[] = $s['p'] ?? '';
-    $chunks[] = $s['p2'] ?? '';
-    foreach ($s['sub'] ?? [] as $sb) {
-      $chunks[] = $sb['h3'] ?? '';
-      $chunks[] = $sb['p'] ?? '';
-      foreach ($sb['list'] ?? [] as $li) {
-        $chunks[] = $li;
-      }
-    }
-    foreach ($s['list'] ?? [] as $li) {
-      $chunks[] = $li;
-    }
-    if (!empty($s['table'])) {
-      $chunks[] = $s['table']['caption'] ?? '';
-      foreach ($s['table']['headers'] ?? [] as $th) {
-        $chunks[] = $th;
-      }
-      foreach ($s['table']['rows'] ?? [] as $rw) {
-        foreach ($rw as $td) {
-          $chunks[] = $td;
-        }
-      }
-    }
-    if (!empty($s['case'])) {
-      $chunks[] = $s['case']['title'] ?? '';
-      $chunks[] = $s['case']['body'] ?? '';
-    }
-    if (!empty($s['link'])) {
-      $chunks[] = ($s['link']['before'] ?? '').($s['link']['text'] ?? '').($s['link']['after'] ?? '');
-    }
-  }
-  foreach ($post['faq'] ?? [] as $fq) {
-    $chunks[] = $fq['q'] ?? '';
-    $chunks[] = $fq['a'] ?? '';
-  }
-  $plainText = trim(preg_replace('/\s+/u', ' ', implode(' ', $chunks)));
-  $wordCount = $plainText === '' ? 0 : count(preg_split('/\s+/u', $plainText));
+  $contentHtml = $post['content_html'] ?? BlogRepository::sectionsToHtml($post);
+  $wordCount = BlogRepository::wordCount($post);
+  $tocItems = $post['toc'] ?? BlogRepository::extractToc($contentHtml, !empty($post['faq']));
+  $heroCov = BlogRepository::resolveCoverMedia($post['img'] ?? '');
+  $updatedAt = $post['updated_at'] ?? ($post['date'] ?? date('Y-m-d'));
 
-  $tocItems = [];
-  foreach ($post['sections'] ?? [] as $idx => $s) {
-    $tocItems[] = [
-      'id' => 'bab-'.($idx + 1).'-'.Str::slug($s['h']),
-      'label' => $s['h'],
-    ];
-  }
-  if (!empty($post['faq'])) {
-    $tocItems[] = [
-      'id' => 'faq-artikel',
-      'label' => 'Pertanyaan yang Sering Diajukan',
-    ];
-  }
-
-  $allPosts = collect(config('dunia.blog'));
-  $sameCat = $allPosts->filter(fn ($b) => Str::slug($b['title']) !== $slug && $b['cat'] === $post['cat']);
-  $otherCat = $allPosts->filter(fn ($b) => Str::slug($b['title']) !== $slug && $b['cat'] !== $post['cat']);
+  $allPosts = collect(BlogRepository::allPublished());
+  $sameCat = $allPosts->filter(fn ($b) => ($b['slug'] ?? Str::slug($b['title'])) !== $slug && $b['cat'] === $post['cat']);
+  $otherCat = $allPosts->filter(fn ($b) => ($b['slug'] ?? Str::slug($b['title'])) !== $slug && $b['cat'] !== $post['cat']);
   $relatedPosts = $sameCat->merge($otherCat)->take(3)->values();
 
   $articleSchema = [
@@ -74,12 +23,12 @@
     'description' => $post['text'],
     'image' => [
       '@type' => 'ImageObject',
-      'url' => asset($post['img']),
+      'url' => $heroCov['src'],
       'width' => 1200,
       'height' => 750,
     ],
     'datePublished' => $post['date'] ?? date('Y-m-d'),
-    'dateModified' => $post['date'] ?? date('Y-m-d'),
+    'dateModified' => $updatedAt,
     'wordCount' => $wordCount,
     'articleSection' => $post['cat'],
     'inLanguage' => 'id-ID',
@@ -119,7 +68,7 @@
   'title' => $post['title'].' - Blog Dunia Website',
   'desc'  => $post['text'],
   'canonical' => $canonical,
-  'ogImage' => asset($post['img']),
+  'ogImage' => $heroCov['src'],
   'breadcrumbs' => [
     ['name' => 'Beranda', 'url' => url('/')],
     ['name' => 'Blog', 'url' => url('/blog')],
@@ -157,7 +106,7 @@
     <figure class="art-hero-fig">
       <div class="art-hero">
         <img
-          src="{{ asset($post['img']) }}"
+          src="{{ $heroCov['src'] }}"
           alt="{{ $post['alt'] }}"
           width="1200"
           height="750"
@@ -189,81 +138,7 @@
         </section>
         @endif
 
-        <p class="art-lead">{{ $post['lead'] }}</p>
-
-        @foreach($post['sections'] ?? [] as $idx => $s)
-          @php($secId = 'bab-'.($idx + 1).'-'.Str::slug($s['h']))
-          <section class="art-sec" id="{{ $secId }}">
-            <h2>{{ $s['h'] }}</h2>
-            <p>{{ $s['p'] }}</p>
-            @if(!empty($s['p2']))
-              <p>{{ $s['p2'] }}</p>
-            @endif
-
-            @foreach($s['sub'] ?? [] as $sb)
-              <div class="art-sub">
-                <h3>{{ $sb['h3'] }}</h3>
-                <p>{{ $sb['p'] }}</p>
-                @if(!empty($sb['list']))
-                  <ul class="art-list">
-                    @foreach($sb['list'] as $li)
-                      <li>{{ $li }}</li>
-                    @endforeach
-                  </ul>
-                @endif
-              </div>
-            @endforeach
-
-            @if(!empty($s['table']))
-              <div class="art-table-wrap" role="region" aria-label="{{ $s['table']['caption'] ?? $s['h'] }}" tabindex="0">
-                <table class="art-table">
-                  @if(!empty($s['table']['caption']))
-                    <caption>{{ $s['table']['caption'] }}</caption>
-                  @endif
-                  <thead>
-                    <tr>
-                      @foreach($s['table']['headers'] as $th)
-                        <th scope="col">{{ $th }}</th>
-                      @endforeach
-                    </tr>
-                  </thead>
-                  <tbody>
-                    @foreach($s['table']['rows'] as $row)
-                      <tr>
-                        @foreach($row as $cIdx => $cell)
-                          @if($cIdx === 0)
-                            <th scope="row">{{ $cell }}</th>
-                          @else
-                            <td>{{ $cell }}</td>
-                          @endif
-                        @endforeach
-                      </tr>
-                    @endforeach
-                  </tbody>
-                </table>
-              </div>
-            @endif
-
-            @if(!empty($s['list']))
-              <ul class="art-list">
-                @foreach($s['list'] as $li)
-                  <li>{{ $li }}</li>
-                @endforeach
-              </ul>
-            @endif
-
-            @if(!empty($s['case']))
-              <aside class="art-case" aria-label="{{ $s['case']['title'] }}">
-                <h3>{{ $s['case']['title'] }}</h3>
-                <p>{{ $s['case']['body'] }}</p>
-              </aside>
-            @endif
-
-            @if(!empty($s['link']))
-              <p class="art-inline-link">{{ $s['link']['before'] }}<a href="{{ url($s['link']['path']) }}">{{ $s['link']['text'] }}</a>{{ $s['link']['after'] }}</p>
-            @endif
-          </section>
-        @endforeach
+        {!! $contentHtml !!}
 
         @if(!empty($post['faq']))
         <section class="art-faq" id="faq-artikel">
@@ -351,11 +226,12 @@
       </div>
       <div class="posts">
         @foreach($relatedPosts as $rel)
+        @php($relCov = BlogRepository::resolveCoverMedia($rel['img'] ?? ''))
         <article class="post">
-          <a class="post-link" href="{{ route('blog.show', Str::slug($rel['title'])) }}">
+          <a class="post-link" href="{{ route('blog.show', $rel['slug'] ?? Str::slug($rel['title'])) }}">
             <div class="post-cov">
               <img
-                src="{{ asset($rel['img']) }}"
+                src="{{ $relCov['src'] }}"
                 alt="{{ $rel['alt'] }}"
                 width="1200"
                 height="750"

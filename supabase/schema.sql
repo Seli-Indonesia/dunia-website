@@ -174,3 +174,103 @@ create policy "dw_media_admin_update" on storage.objects
 drop policy if exists "dw_media_admin_delete" on storage.objects;
 create policy "dw_media_admin_delete" on storage.objects
   for delete using (bucket_id = 'dw-media' and public.dw_role() = 'admin');
+
+-- Blog Posts CMS & Storage Bucket (`blog-covers`)
+create table if not exists public.dw_blog_posts (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique not null,
+  title text not null,
+  category text not null check (category in ('Website UMKM', 'SEO & GEO', 'Toko Online', 'Strategi Bisnis', 'Panduan Teknis')),
+  excerpt text not null default '',
+  cover_url text not null default '',
+  cover_alt text not null default '',
+  reading_time text not null default '5 menit baca',
+  key_takeaways jsonb not null default '[]'::jsonb,
+  content_html text not null default '',
+  faqs jsonb not null default '[]'::jsonb,
+  status text not null default 'draft' check (status in ('published', 'draft')),
+  published_at date not null default current_date,
+  updated_at timestamptz not null default now(),
+  author text not null default 'Tim Dunia Website',
+  photo_credit text not null default '',
+  cta jsonb
+);
+
+create index if not exists dw_blog_posts_status_pub_idx
+  on public.dw_blog_posts (status, published_at desc, updated_at desc);
+
+create or replace function public.dw_touch_updated_at()
+returns trigger
+language plpgsql
+set search_path = public
+as $FN3$
+begin
+  new.updated_at := now();
+  return new;
+end;
+$FN3$;
+
+drop trigger if exists dw_blog_posts_set_updated_at on public.dw_blog_posts;
+create trigger dw_blog_posts_set_updated_at
+  before update on public.dw_blog_posts
+  for each row execute function public.dw_touch_updated_at();
+
+alter table public.dw_blog_posts enable row level security;
+
+grant usage on schema public to anon, authenticated;
+grant select on public.dw_blog_posts to anon;
+grant select, insert, update, delete on public.dw_blog_posts to authenticated;
+
+drop policy if exists "dw_blog_posts_anon_read" on public.dw_blog_posts;
+create policy "dw_blog_posts_anon_read" on public.dw_blog_posts
+  for select to anon
+  using (status = 'published');
+
+drop policy if exists "dw_blog_posts_auth_select" on public.dw_blog_posts;
+create policy "dw_blog_posts_auth_select" on public.dw_blog_posts
+  for select to authenticated
+  using (status = 'published' or ((select auth.uid()) is not null and coalesce(public.dw_role(), 'staff') in ('admin', 'staff')));
+
+drop policy if exists "dw_blog_posts_auth_insert" on public.dw_blog_posts;
+create policy "dw_blog_posts_auth_insert" on public.dw_blog_posts
+  for insert to authenticated
+  with check ((select auth.uid()) is not null and coalesce(public.dw_role(), 'staff') in ('admin', 'staff'));
+
+drop policy if exists "dw_blog_posts_auth_update" on public.dw_blog_posts;
+create policy "dw_blog_posts_auth_update" on public.dw_blog_posts
+  for update to authenticated
+  using ((select auth.uid()) is not null and coalesce(public.dw_role(), 'staff') in ('admin', 'staff'))
+  with check ((select auth.uid()) is not null and coalesce(public.dw_role(), 'staff') in ('admin', 'staff'));
+
+drop policy if exists "dw_blog_posts_auth_delete" on public.dw_blog_posts;
+create policy "dw_blog_posts_auth_delete" on public.dw_blog_posts
+  for delete to authenticated
+  using ((select auth.uid()) is not null and coalesce(public.dw_role(), 'staff') in ('admin', 'staff'));
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('blog-covers', 'blog-covers', true, 5242880, array['image/webp', 'image/jpeg', 'image/png'])
+on conflict (id) do update
+  set public = true,
+      file_size_limit = 5242880,
+      allowed_mime_types = array['image/webp', 'image/jpeg', 'image/png'];
+
+drop policy if exists "blog_covers_public_read" on storage.objects;
+create policy "blog_covers_public_read" on storage.objects
+  for select to anon, authenticated
+  using (bucket_id = 'blog-covers');
+
+drop policy if exists "blog_covers_auth_insert" on storage.objects;
+create policy "blog_covers_auth_insert" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'blog-covers' and (select auth.uid()) is not null and coalesce(public.dw_role(), 'staff') in ('admin', 'staff'));
+
+drop policy if exists "blog_covers_auth_update" on storage.objects;
+create policy "blog_covers_auth_update" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'blog-covers' and (select auth.uid()) is not null and coalesce(public.dw_role(), 'staff') in ('admin', 'staff'))
+  with check (bucket_id = 'blog-covers' and (select auth.uid()) is not null and coalesce(public.dw_role(), 'staff') in ('admin', 'staff'));
+
+drop policy if exists "blog_covers_auth_delete" on storage.objects;
+create policy "blog_covers_auth_delete" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'blog-covers' and (select auth.uid()) is not null and coalesce(public.dw_role(), 'staff') in ('admin', 'staff'));

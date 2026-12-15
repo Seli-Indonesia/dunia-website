@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\BlogRepository;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
@@ -12,12 +13,13 @@ Route::view('/portofolio', 'portofolio')->name('portofolio');
 Route::view('/cara-order', 'cara-order')->name('cara-order');
 Route::redirect('/testimoni', '/#testimoni', 301);
 Route::view('/blog', 'blog')->name('blog');
+Route::view('/admin', 'admin')->name('admin');
 Route::view('/kontak', 'kontak')->name('kontak');
 Route::view('/syarat-ketentuan', 'syarat-ketentuan')->name('syarat-ketentuan');
 Route::view('/kebijakan-privasi', 'kebijakan-privasi')->name('kebijakan-privasi');
 
 Route::get('/blog/{slug}', function (string $slug) {
-    $post = collect(config('dunia.blog'))->first(fn ($b) => Str::slug($b['title']) === $slug);
+    $post = BlogRepository::findBySlug($slug);
     abort_unless($post, 404);
     return view('blog-show', compact('post'));
 })->name('blog.show');
@@ -38,8 +40,8 @@ Route::get('/sitemap.xml', function () {
         'loc' => route($p['route']), 'mod' => $p['mod'], 'freq' => $p['freq'], 'prio' => $p['prio'],
     ]);
 
-    $posts = collect(config('dunia.blog'))->map(fn ($b) => [
-        'loc'  => route('blog.show', Str::slug($b['title'])),
+    $posts = collect(BlogRepository::allPublished())->map(fn ($b) => [
+        'loc'  => route('blog.show', $b['slug'] ?? Str::slug($b['title'])),
         'mod'  => $b['date'] ?? $today,
         'freq' => 'monthly',
         'prio' => '0.7',
@@ -57,15 +59,19 @@ Route::get('/robots.txt', fn () => response(
     implode("\n", [
         'User-agent: *',
         'Allow: /',
+        'Disallow: /admin',
         '',
         'User-agent: OAI-SearchBot',
         'Allow: /',
+        'Disallow: /admin',
         '',
         'User-agent: PerplexityBot',
         'Allow: /',
+        'Disallow: /admin',
         '',
         'User-agent: Claude-SearchBot',
         'Allow: /',
+        'Disallow: /admin',
         '',
         'Sitemap: '.url('/sitemap.xml'),
         '',
@@ -91,7 +97,7 @@ Route::get('/llms.txt', function () {
         '- [Portofolio Klien]('.url('/portofolio').'): Etalase '.count(config('dunia.portfolio')).' proyek website aktif berbagai kategori usaha dan kelas paket.',
         '- [Cara Order (7 Langkah)]('.url('/cara-order').'): Alur pemesanan transparan mulai dari konsultasi kebutuhan hingga serah terima dan garansi.',
         '- [Tentang Kami]('.url('/tentang-kami').'): Profil Dunia Website, standar kualitas kode, transparansi kepemilikan domain, dan jam dukungan.',
-        '- [Blog & Panduan Website]('.url('/blog').'): '.count(config('dunia.blog')).' artikel edukasi seputar Website UMKM, SEO, GEO, dan Toko Online.',
+        '- [Blog & Panduan Website]('.url('/blog').'): '.count(BlogRepository::allPublished()).' artikel edukasi seputar Website UMKM, SEO, GEO, dan Toko Online.',
         '- [Kontak & Lokasi]('.url('/kontak').'): Formulir konsultasi, alamat kantor Yogyakarta, dan kanal WhatsApp resmi.',
         '',
         '## Paket Layanan & Integrasi Pembayaran',

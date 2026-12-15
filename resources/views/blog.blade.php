@@ -1,13 +1,13 @@
+@php($bCats = config('dunia.blog_categories'))
+@php($posts = \App\Support\BlogRepository::allPublished())
 @extends('layouts.app', [
   'title' => 'Blog & Panduan Website UMKM, SEO, GEO & Toko Online - Dunia Website',
-  'desc'  => '15 artikel edukasi praktis seputar Website UMKM, SEO & GEO, Toko Online, Strategi Bisnis, dan Panduan Teknis domain, hosting serta panel admin.',
+  'desc'  => count($posts).' artikel edukasi praktis seputar Website UMKM, SEO & GEO, Toko Online, Strategi Bisnis, dan Panduan Teknis domain, hosting serta panel admin.',
   'breadcrumbs' => [
     ['name' => 'Beranda', 'url' => url('/')],
     ['name' => 'Blog', 'url' => url('/blog')],
   ],
 ])
-@php($bCats = config('dunia.blog_categories'))
-@php($posts = config('dunia.blog'))
 @section('content')
 <div class="phero">
   <div class="wrap">
@@ -32,13 +32,16 @@
 
     <div class="posts" data-bposts>
       @foreach($posts as $i => $b)
+      @php($cov = \App\Support\BlogRepository::resolveCoverMedia($b['img'] ?? ''))
       <article class="post" data-bcat="{{ $b['cat'] }}">
-        <a class="post-link" href="{{ route('blog.show', \Illuminate\Support\Str::slug($b['title'])) }}">
+        <a class="post-link" href="{{ route('blog.show', $b['slug'] ?? \Illuminate\Support\Str::slug($b['title'])) }}">
           <div class="post-cov">
             <img
-              src="{{ asset($b['img']) }}"
-              srcset="{{ asset(preg_replace('/\.webp$/', '-680w.webp', $b['img'])) }} 680w, {{ asset($b['img']) }} 1200w"
+              src="{{ $cov['src'] }}"
+              @if(!empty($cov['srcset']))
+              srcset="{{ $cov['srcset'] }}"
               sizes="(max-width: 680px) 92vw, (max-width: 1080px) 46vw, 376px"
+              @endif
               alt="{{ $b['alt'] }}"
               width="1200"
               height="750"

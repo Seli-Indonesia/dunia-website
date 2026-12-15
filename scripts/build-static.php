@@ -65,6 +65,7 @@ $routes = [
     '/portofolio' => 'portofolio.html',
     '/cara-order' => 'cara-order.html',
     '/blog' => 'blog.html',
+    '/admin' => 'admin.html',
     '/kontak' => 'kontak.html',
     '/syarat-ketentuan' => 'syarat-ketentuan.html',
     '/kebijakan-privasi' => 'kebijakan-privasi.html',
@@ -73,8 +74,8 @@ $routes = [
     '/llms.txt' => 'llms.txt',
     '/pricing.md' => 'pricing.md',
 ];
-foreach (config('dunia.blog') as $post) {
-    $slug = Str::slug($post['title']);
+foreach (\App\Support\BlogRepository::allPublished(true) as $post) {
+    $slug = $post['slug'] ?? Str::slug($post['title']);
     $routes['/blog/' . $slug] = 'blog/' . $slug . '.html';
 }
 
