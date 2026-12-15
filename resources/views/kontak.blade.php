@@ -1,6 +1,6 @@
 @extends('layouts.app', [
   'title' => 'Kontak Dunia Website Jogja - Konsultasi Pembuatan Website UMKM',
-  'desc'  => 'Hubungi Dunia Website Yogyakarta lewat WhatsApp (+62 878-1065-6600), Instagram, email, atau kunjungi kantor kami di Mantrijeron untuk konsultasi gratis.',
+  'desc'  => 'Hubungi Dunia Website Yogyakarta lewat WhatsApp (+62 899-5095-339), Instagram, email, atau kunjungi kantor kami di Mantrijeron untuk konsultasi gratis.',
   'breadcrumbs' => [
     ['name' => 'Beranda', 'url' => url('/')],
     ['name' => 'Kontak', 'url' => url('/kontak')],
@@ -27,7 +27,7 @@
         <ul class="clist">
           <li><a href="https://wa.me/{{ config('dunia.wa') }}?text={{ rawurlencode('Halo Dunia Website, saya ingin konsultasi.') }}" target="_blank" rel="noopener">
             <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></i>
-            <span><small>WhatsApp</small><b>+62 878-1065-6600</b></span></a></li>
+            <span><small>WhatsApp</small><b>+62 899-5095-339</b></span></a></li>
           <li><a href="https://www.instagram.com/{{ $ct['ig'] }}" target="_blank" rel="noopener">
             <i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></i>
             <span><small>Instagram</small><b>{{ '@'.$ct['ig'] }}</b></span></a></li>

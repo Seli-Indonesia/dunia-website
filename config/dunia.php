@@ -3,7 +3,7 @@
 // Semua data paket, layanan, portofolio, alur Cara Order 7 langkah, 15 blog, FAQ & kontak Dunia Website.
 return [
     'brand' => 'Dunia Website',
-    'wa'    => '6287810656600', // +62 878-1065-6600
+    'wa'    => '628995095339', // +62 899-5095-339
 
     'packages' => [
         [
