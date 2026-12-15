@@ -129,8 +129,8 @@ textarea{resize:vertical;line-height:1.55}
 .adm-badge-cat{background:#EAF1FF;color:var(--adm-navy)}
 .adm-badge-pub{background:#ECFDF5;color:#065F46}
 .adm-badge-draft{background:#FEF3C7;color:#92400E}
-.adm-row-act{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
-.adm-act-btn{min-height:44px;padding:6px 12px;border-radius:9px;font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--adm-border);background:#fff;color:var(--adm-navy);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.adm-row-act{display:flex;justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+.adm-act-btn{min-height:44px;padding:6px 12px;border-radius:9px;font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--adm-border);background:#fff;color:var(--adm-navy);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}
 .adm-act-btn:hover{background:#EEF4FF;border-color:var(--adm-blue);color:var(--adm-blue)}
 .adm-act-del{border-color:#F43F5E;color:#9F1239}
 .adm-act-del:hover{background:#FFF1F2;border-color:#BE123C;color:#881337}
@@ -139,7 +139,7 @@ textarea{resize:vertical;line-height:1.55}
 .adm-form-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .adm-form-title-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .adm-form-title-wrap h1{font-size:clamp(22px,2.5vw,28px);color:var(--adm-navy)}
-.adm-editor-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.adm-editor-grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:20px;align-items:start}
 .adm-editor-main{display:grid;gap:18px}
 .adm-editor-side{display:grid;gap:18px}
 .adm-sticky-card{position:sticky;top:76px}
@@ -147,6 +147,7 @@ textarea{resize:vertical;line-height:1.55}
 .adm-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .adm-card-head h2{margin-bottom:2px}
 .adm-two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-editor-side .adm-two-col+.adm-two-col{grid-template-columns:1fr}
 .adm-side-actions{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--adm-line)}
 
 /* Dynamic Takeaways & FAQs */
@@ -201,7 +202,7 @@ textarea{resize:vertical;line-height:1.55}
   .adm-table,.adm-table tbody,.adm-table tr,.adm-table td{display:block;width:100%}
   .adm-table tr{padding:12px;border-bottom:1px solid var(--adm-line);display:grid;gap:8px}
   .adm-table td{padding:0;border-bottom:0}
-  .adm-row-act{justify-content:flex-start}
+  .adm-row-act{justify-content:flex-start;flex-wrap:wrap}
 }
 @media(max-width:640px){
   .adm-wrap,.adm-top-in{padding-left:16px;padding-right:16px}
