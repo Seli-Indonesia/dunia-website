@@ -479,6 +479,7 @@ return [
 
     // Proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
     'portfolio' => [
+        ['title' => 'APEX MOTOR', 'cat' => 'premium', 'bcat' => 'otomotif', 'desc' => 'Online shop otomotif premium untuk velg racing, knalpot full system, coilover, oli sintetik, dan aksesori interior mobil original.', 'url' => 'https://apexmotor-by78p3icq-myhobi.vercel.app/', 'img' => 'images/portofolio/apexmotor.webp'],
         ['title' => 'AutoCare Pro', 'cat' => 'landing', 'bcat' => 'otomotif', 'desc' => 'Landing page promo servis berkala mobil & motor dengan paket harga transparan, garansi resmi, dan booking via WhatsApp.', 'url' => 'https://autocarepro-oknvn4x8j-myhobi.vercel.app/', 'img' => 'images/portofolio/autocare-pro.webp'],
         ['title' => 'AutoCare Garage', 'cat' => 'landing', 'bcat' => 'otomotif', 'desc' => 'Landing page promo servis berkala mobil dengan inspeksi 30 titik, oli premium, dan booking cepat via WhatsApp.', 'url' => 'https://autocare-garage-g7e79bikw-myhobi.vercel.app/', 'img' => 'images/portofolio/autocare-garage.webp'],
         ['title' => 'Klinik Tenang', 'cat' => 'landing', 'bcat' => 'kesehatan', 'desc' => 'Landing page klinik kesehatan jiwa untuk konsultasi psikolog dan psikiater dengan layanan terapi individu, pasangan, dan anak.', 'url' => 'https://klinik-tenang.vercel.app', 'img' => 'images/portofolio/klinik-tenang.webp'],
