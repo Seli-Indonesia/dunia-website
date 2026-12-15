@@ -479,6 +479,7 @@ return [
 
     // Proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
     'portfolio' => [
+        ['title' => 'Saku Burger', 'cat' => 'pro', 'bcat' => 'kuliner', 'desc' => 'Smash burger house Jakarta dengan katalog produk lengkap, keranjang, checkout payment gateway, panel admin, live chat, dan notifikasi realtime.', 'url' => 'https://saku-burger.vercel.app', 'img' => 'images/portofolio/saku-burger.webp'],
         ['title' => 'Ronin Ramen', 'cat' => 'pro', 'bcat' => 'kuliner', 'desc' => 'Ramen house Jakarta dengan katalog produk lengkap, keranjang, checkout payment gateway, panel admin, live chat, dan notifikasi realtime.', 'url' => 'https://ronin-ramen.vercel.app', 'img' => 'images/portofolio/ronin-ramen.webp'],
         ['title' => 'Omah Bakpia', 'cat' => 'pro', 'bcat' => 'kuliner', 'desc' => 'Toko online bakpia panggang & kue tradisional Kotagede lengkap katalog varian, keranjang, ongkir otomatis, payment gateway, notifikasi status, live chat, dan panel admin.', 'url' => 'https://omah-bakpia.vercel.app', 'img' => 'images/portofolio/omah-bakpia.webp'],
         ['title' => 'RasaJogja', 'cat' => 'premium', 'bcat' => 'kuliner', 'desc' => 'Online shop oleh-oleh otentik Yogyakarta — gudeg kering, bakpia pathok, yangko, dan wedang uwuh dari dapur perajin pilihan, dikirim H+1 ke seluruh Indonesia.', 'url' => 'https://rasajogja-pied.vercel.app', 'img' => 'images/portofolio/rasajogja.webp'],
