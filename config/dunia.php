@@ -479,6 +479,7 @@ return [
 
     // Proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
     'portfolio' => [
+        ['title' => 'Seloka Teh', 'cat' => 'pro', 'bcat' => 'kuliner', 'desc' => 'Rumah teh artisan & botani Nusantara lengkap katalog varian, ongkir otomatis, payment gateway, live chat sommelier, notifikasi realtime, dan panel admin.', 'url' => 'https://seloka-teh.vercel.app', 'img' => 'images/portofolio/seloka-teh.webp'],
         ['title' => 'Nadi Karsa', 'cat' => 'landing', 'bcat' => 'company-profile', 'desc' => 'Landing page company profile firma konsultan strategi Jakarta: kapabilitas, pendekatan kerja, klien, dan CTA diskusi.', 'url' => 'https://nadi-karsa.vercel.app', 'img' => 'images/portofolio/nadi-karsa.webp'],
         ['title' => 'Arunika Group', 'cat' => 'landing', 'bcat' => 'company-profile', 'desc' => 'Landing page company profile holding company Indonesia: tiga unit bisnis, kontribusi pendapatan, jejak waktu, tata kelola, dan kontak korporat.', 'url' => 'https://arunika-group.vercel.app', 'img' => 'images/portofolio/arunika-group.webp'],
         ['title' => 'Mata Jernih', 'cat' => 'starter', 'bcat' => 'kesehatan', 'desc' => 'Profil klinik pemeriksaan mata dan optik medis di Kotabaru, Yogyakarta lengkap dengan daftar layanan, profil dokter, Google Maps, dan janji temu WhatsApp.', 'url' => 'https://mata-jernih.vercel.app', 'img' => 'images/portofolio/mata-jernih.webp'],
