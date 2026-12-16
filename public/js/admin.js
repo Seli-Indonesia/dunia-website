@@ -368,7 +368,7 @@
     listEmpty.hidden = true;
     tableWrap.hidden = false;
 
-    filtered.forEach(function (post) {
+    filtered.forEach(function (post, idx) {
       var tr = document.createElement('tr');
 
       var tdArt = document.createElement('td');
@@ -380,7 +380,9 @@
         var im = document.createElement('img');
         im.src = resolveCoverSrc(post.cover_url);
         im.alt = post.cover_alt || post.title;
-        im.loading = 'lazy';
+        im.width = 76;
+        im.height = 48;
+        im.loading = idx < 6 ? 'eager' : 'lazy';
         thWrap.appendChild(im);
       }
       var info = document.createElement('div');
