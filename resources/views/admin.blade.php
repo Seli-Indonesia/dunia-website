@@ -85,13 +85,13 @@
         <button type="button" id="adm-banner-close" class="adm-alert-close" aria-label="Tutup pemberitahuan">&times;</button>
       </div>
 
-      <div id="adm-hook-hint" class="adm-hook-strip" hidden>
-        <p><strong>Info Deploy Hook:</strong> Untuk auto-publish ke live, tempel env <code>VERCEL_DEPLOY_HOOK_URL</code> di Vercel Dashboard (Settings &gt; Git &gt; Deploy Hooks) atau isi lewat tombol Pengaturan Deploy.</p>
-        <button type="button" id="adm-hook-strip-btn" class="adm-btn adm-btn-line adm-btn-sm">Atur Sekarang</button>
-      </div>
-
       <!-- List Dashboard View -->
       <section id="adm-view-list" aria-labelledby="adm-dash-title">
+        <div id="adm-hook-hint" class="adm-hook-strip" hidden>
+          <p><strong>Info Deploy Hook:</strong> Untuk auto-publish ke live, tempel env <code>VERCEL_DEPLOY_HOOK_URL</code> di Vercel Dashboard (Settings &gt; Git &gt; Deploy Hooks) atau isi lewat tombol Pengaturan Deploy.</p>
+          <button type="button" id="adm-hook-strip-btn" class="adm-btn adm-btn-line adm-btn-sm">Atur Sekarang</button>
+        </div>
+
         <div class="adm-dash-head">
           <div>
             <span class="adm-eyebrow">Dashboard Konten</span>
@@ -131,6 +131,7 @@
             <div class="adm-search-box">
               <label for="adm-search" class="sr-only">Cari judul artikel</label>
               <input id="adm-search" type="search" placeholder="Cari judul atau slug..." autocomplete="off">
+              <button type="button" id="adm-search-clear" class="adm-search-clear" aria-label="Hapus pencarian" hidden>&times;</button>
             </div>
             <div class="adm-status-box">
               <label for="adm-status-filter" class="sr-only">Filter status artikel</label>
@@ -159,8 +160,19 @@
           <button type="button" id="adm-btn-reset-filter" class="adm-btn adm-btn-line">Tampilkan Semua Artikel</button>
         </div>
 
+        <div id="adm-list-meta" class="adm-list-meta" hidden>
+          <span id="adm-list-count">Menampilkan 0 dari 0 artikel</span>
+        </div>
+
         <div id="adm-table-wrap" class="adm-table-wrap" hidden>
           <table class="adm-table">
+            <colgroup>
+              <col class="adm-col-art">
+              <col class="adm-col-cat">
+              <col class="adm-col-st">
+              <col class="adm-col-date">
+              <col class="adm-col-act">
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col">Artikel</th>
@@ -181,6 +193,7 @@
           <div class="adm-form-title-wrap">
             <button type="button" id="adm-btn-back" class="adm-btn adm-btn-line adm-btn-sm">&larr; Kembali ke Daftar</button>
             <h1 id="adm-form-title">Tulis Artikel Baru</h1>
+            <span id="adm-form-status-badge" class="adm-badge adm-badge-draft">Status: Draft Baru</span>
           </div>
           <div class="adm-form-head-act">
             <a id="adm-form-preview-link" class="adm-btn adm-btn-line adm-btn-sm" href="{{ route('blog') }}" target="_blank" rel="noopener" hidden>Lihat Live</a>
@@ -207,7 +220,10 @@
                   <span class="adm-slug-prefix">/blog/</span>
                   <input id="f-slug" name="slug" type="text" required maxlength="180" placeholder="panduan-website-katalog">
                 </div>
-                <small class="adm-hint">Hanya huruf kecil, angka, dan tanda hubung (-). Hindari ubah slug artikel yang sudah terindeks Google.</small>
+                <div class="adm-slug-meta">
+                  <small class="adm-hint">Hanya huruf kecil, angka, dan tanda hubung (-). Hindari ubah slug artikel yang sudah terindeks Google.</small>
+                  <span id="f-slug-seo" class="adm-slug-seo" aria-live="polite">0/75 karakter (ideal SEO)</span>
+                </div>
               </div>
 
               <div class="adm-field">
@@ -254,7 +270,7 @@
                 <button type="button" data-cmd="link" title="Sisipkan Tautan">Tautan</button>
               </div>
 
-              <div id="adm-rte" class="adm-rte" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi artikel dalam editor visual"></div>
+              <div id="adm-rte" class="adm-rte is-empty" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi artikel dalam editor visual" data-placeholder="Tulis isi artikel Anda di sini..."></div>
               <textarea id="f-html" class="adm-html-src" rows="16" aria-label="Isi artikel dalam format HTML" hidden></textarea>
               <small class="adm-hint">Tip: Tanda hubung panjang (em dash) otomatis dinormalisasi menjadi koma/tanda hubung biasa saat disimpan agar lolos QA SEO.</small>
             </div>
@@ -273,7 +289,7 @@
 
           <!-- Sidebar Meta & Cover Column -->
           <aside class="adm-editor-side">
-            <div class="adm-card adm-sticky-card">
+            <div class="adm-card">
               <h2>Pengaturan Publikasi</h2>
               <div class="adm-field">
                 <label for="f-category">Kategori Artikel <span class="req">*</span></label>
@@ -284,29 +300,19 @@
                 </select>
               </div>
 
-              <div class="adm-two-col">
-                <div class="adm-field">
-                  <label for="f-status">Status</label>
-                  <select id="f-status" name="status">
-                    <option value="published">Published</option>
-                    <option value="draft">Draft</option>
-                  </select>
-                </div>
-                <div class="adm-field">
-                  <label for="f-date">Tanggal Terbit</label>
-                  <input id="f-date" name="published_at" type="date" required>
-                </div>
+              <div class="adm-field">
+                <label for="f-date">Tanggal Terbit</label>
+                <input id="f-date" name="published_at" type="date" required>
               </div>
 
-              <div class="adm-two-col">
-                <div class="adm-field">
-                  <label for="f-readtime">Estimasi Baca</label>
-                  <input id="f-readtime" name="reading_time" type="text" placeholder="6 menit baca">
-                </div>
-                <div class="adm-field">
-                  <label for="f-author">Penulis</label>
-                  <input id="f-author" name="author" type="text" placeholder="Tim Dunia Website">
-                </div>
+              <div class="adm-field">
+                <label for="f-readtime">Estimasi Baca</label>
+                <input id="f-readtime" name="reading_time" type="text" placeholder="6 menit baca">
+              </div>
+
+              <div class="adm-field">
+                <label for="f-author">Penulis</label>
+                <input id="f-author" name="author" type="text" placeholder="Tim Dunia Website">
               </div>
 
               <div class="adm-side-actions">
@@ -354,7 +360,10 @@
 <!-- Modal: Konfirmasi Hapus -->
 <div id="adm-modal-del" class="adm-modal" role="dialog" aria-modal="true" aria-labelledby="adm-del-title" hidden>
   <div class="adm-modal-box">
-    <h2 id="adm-del-title">Hapus Artikel?</h2>
+    <div class="adm-modal-head">
+      <h2 id="adm-del-title">Hapus Artikel?</h2>
+      <button type="button" class="adm-modal-x" data-close-modal="adm-modal-del" aria-label="Tutup modal">&times;</button>
+    </div>
     <p>Artikel <strong id="adm-del-name"></strong> akan dihapus permanen dari database Supabase. Tindakan ini tidak bisa dibatalkan.</p>
     <div class="adm-modal-act">
       <button type="button" id="adm-del-cancel" class="adm-btn adm-btn-line">Batal</button>
@@ -363,14 +372,32 @@
   </div>
 </div>
 
+<!-- Modal: Peringatan Perubahan Belum Disimpan -->
+<div id="adm-modal-unsaved" class="adm-modal" role="dialog" aria-modal="true" aria-labelledby="adm-unsaved-title" hidden>
+  <div class="adm-modal-box">
+    <div class="adm-modal-head">
+      <h2 id="adm-unsaved-title">Perubahan Belum Disimpan</h2>
+      <button type="button" class="adm-modal-x" data-close-modal="adm-modal-unsaved" aria-label="Tutup modal">&times;</button>
+    </div>
+    <p>Perubahan belum disimpan. Yakin keluar dan membuang perubahan?</p>
+    <div class="adm-modal-act">
+      <button type="button" id="adm-unsaved-stay" class="adm-btn adm-btn-line">Lanjut Mengedit</button>
+      <button type="button" id="adm-unsaved-discard" class="adm-btn adm-btn-danger">Buang Perubahan</button>
+    </div>
+  </div>
+</div>
+
 <!-- Modal: Sisipkan Tautan Editor -->
 <div id="adm-modal-link" class="adm-modal" role="dialog" aria-modal="true" aria-labelledby="adm-link-title" hidden>
   <div class="adm-modal-box">
-    <h2 id="adm-link-title">Sisipkan Tautan</h2>
+    <div class="adm-modal-head">
+      <h2 id="adm-link-title">Sisipkan Tautan</h2>
+      <button type="button" class="adm-modal-x" data-close-modal="adm-modal-link" aria-label="Tutup modal">&times;</button>
+    </div>
     <form id="adm-link-form" class="adm-form">
       <div class="adm-field">
         <label for="adm-link-url">Alamat URL Tautan</label>
-        <input id="adm-link-url" type="url" required placeholder="https://xar.biz.id/layanan-paket atau /portofolio">
+        <input id="adm-link-url" type="text" inputmode="url" required placeholder="https://xar.biz.id/layanan-paket atau /portofolio">
       </div>
       <div class="adm-field">
         <label for="adm-link-label">Teks Tautan (jika belum memblok teks)</label>
@@ -387,7 +414,10 @@
 <!-- Modal: Pengaturan Vercel Deploy Hook -->
 <div id="adm-modal-hook" class="adm-modal" role="dialog" aria-modal="true" aria-labelledby="adm-hook-title" hidden>
   <div class="adm-modal-box">
-    <h2 id="adm-hook-title">Pengaturan Auto-Deploy Live</h2>
+    <div class="adm-modal-head">
+      <h2 id="adm-hook-title">Pengaturan Auto-Deploy Live</h2>
+      <button type="button" class="adm-modal-x" data-close-modal="adm-modal-hook" aria-label="Tutup modal">&times;</button>
+    </div>
     <p class="adm-muted" id="adm-hook-server-state">Memeriksa status environment server...</p>
     <p class="adm-hook-guide">Cara aktifkan permanen: buka Vercel Dashboard &gt; <strong>Settings &gt; Git &gt; Deploy Hooks</strong>, buat hook cabang <code>main</code>, lalu tempel nilainya sebagai env <code>VERCEL_DEPLOY_HOOK_URL</code> di Project Settings.</p>
     <form id="adm-hook-form" class="adm-form">
