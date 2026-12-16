@@ -479,6 +479,8 @@ return [
 
     // Proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
     'portfolio' => [
+        ['title' => 'Nadi Karsa', 'cat' => 'landing', 'bcat' => 'company-profile', 'desc' => 'Landing page company profile firma konsultan strategi Jakarta: kapabilitas, pendekatan kerja, klien, dan CTA diskusi.', 'url' => 'https://nadi-karsa.vercel.app', 'img' => 'images/portofolio/nadi-karsa.webp'],
+        ['title' => 'Arunika Group', 'cat' => 'landing', 'bcat' => 'company-profile', 'desc' => 'Landing page company profile holding company Indonesia: tiga unit bisnis, kontribusi pendapatan, jejak waktu, tata kelola, dan kontak korporat.', 'url' => 'https://arunika-group.vercel.app', 'img' => 'images/portofolio/arunika-group.webp'],
         ['title' => 'Mata Jernih', 'cat' => 'starter', 'bcat' => 'kesehatan', 'desc' => 'Profil klinik pemeriksaan mata dan optik medis di Kotabaru, Yogyakarta lengkap dengan daftar layanan, profil dokter, Google Maps, dan janji temu WhatsApp.', 'url' => 'https://mata-jernih.vercel.app', 'img' => 'images/portofolio/mata-jernih.webp'],
         ['title' => 'Gerak Pulih', 'cat' => 'starter', 'bcat' => 'kesehatan', 'desc' => 'Website klinik fisioterapi dan rehabilitasi cedera di Dago, Bandung dengan program terapi, tim fisioterapis, peta lokasi, dan booking WhatsApp.', 'url' => 'https://gerak-pulih-iota.vercel.app', 'img' => 'images/portofolio/gerak-pulih.webp'],
         ['title' => 'Lab Prana', 'cat' => 'starter', 'bcat' => 'kesehatan', 'desc' => 'Profil laboratorium klinik dan medical check-up di Gubeng, Surabaya dengan filter panel pemeriksaan, galeri lab, peta lokasi, dan daftar via WhatsApp.', 'url' => 'https://lab-prana.vercel.app', 'img' => 'images/portofolio/lab-prana.webp'],
