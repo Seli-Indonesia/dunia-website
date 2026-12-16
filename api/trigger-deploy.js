@@ -61,6 +61,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       configured: Boolean(envHook || ghToken),
+      mode: envHook ? 'vercel_deploy_hook' : (ghToken ? 'github_actions' : null),
     });
   }
 
@@ -113,6 +114,7 @@ export default async function handler(req, res) {
           headers: {
             Authorization: `Bearer ${ghToken}`,
             Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json',
             'User-Agent': 'dunia-website-admin',
           },
           body: JSON.stringify({ ref: 'main' }),

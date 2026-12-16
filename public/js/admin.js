@@ -126,6 +126,7 @@
     savedRange: null,
     delTarget: null,
     serverHookConfigured: false,
+    serverDeployMode: null,
     hasLocalHook: false,
     lastTriggerEl: null,
     isDirty: false,
@@ -306,8 +307,10 @@
       if (!r.ok) throw new Error('no endpoint');
       var j = await r.json();
       state.serverHookConfigured = Boolean(j && j.configured);
+      state.serverDeployMode = (j && j.mode) || null;
     } catch (e) {
       state.serverHookConfigured = false;
+      state.serverDeployMode = null;
     }
     var localHook = '';
     try { localHook = localStorage.getItem(HOOK_KEY) || ''; } catch (e) {}
@@ -926,7 +929,7 @@
       });
       var data = await res.json().catch(function () { return {}; });
       if (res.ok && data.ok) {
-        setBanner('ok', 'Deploy live dipicu (' + (data.via || 'Vercel Deploy Hook') + '). Halaman /blog akan terbarui sekitar 30 detik.');
+        setBanner('ok', 'Deploy live dipicu (' + (data.via || 'Vercel Deploy Hook') + '). Halaman /blog akan terbarui sekitar 30-60 detik.');
       } else if (data.code === 'DEPLOY_HOOK_NOT_CONFIGURED' && silentIfUnconfigured) {
         setBanner('ok', 'Artikel tersimpan Published di Supabase. Pasang VERCEL_DEPLOY_HOOK_URL di Vercel agar tombol Publish otomatis me-rebuild situs live.');
       } else {
@@ -1419,8 +1422,10 @@
     try { localHook = localStorage.getItem(HOOK_KEY) || ''; } catch (e) {}
     hookLocalInput.value = localHook;
     hookServerState.textContent = state.serverHookConfigured
-      ? 'Status server: VERCEL_DEPLOY_HOOK_URL sudah aktif di environment Vercel.'
-      : 'Status server: VERCEL_DEPLOY_HOOK_URL belum terpasang di environment Vercel.';
+      ? (state.serverDeployMode === 'github_actions'
+        ? 'Status server: Auto-publish aktif lewat GitHub Actions Build & Deploy (GITHUB_DEPLOY_TOKEN).'
+        : 'Status server: VERCEL_DEPLOY_HOOK_URL sudah aktif di environment Vercel.')
+      : 'Status server: Auto-deploy server belum terpasang di environment Vercel.';
     openModal(hookModal, hookLocalInput, trigger);
   }
   btnHookOpen.addEventListener('click', function () { openHookModal(btnHookOpen); });
