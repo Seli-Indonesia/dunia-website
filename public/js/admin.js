@@ -532,7 +532,7 @@
   }
 
   function unwrapHeadingLists(root) {
-    root.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(function (hd) {
+    root.querySelectorAll('h1,h2,h3,h4,h5,h6,p').forEach(function (hd) {
       var nested = hd.querySelector('ul,ol');
       if (!nested || !hd.parentNode) return;
       hd.querySelectorAll('ul,ol').forEach(function (listEl) {
