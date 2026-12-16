@@ -52,6 +52,9 @@ async function verifyAdminJwt(authHeader) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
   const envHook = (process.env.VERCEL_DEPLOY_HOOK_URL || '').trim();

@@ -86,6 +86,8 @@ textarea{resize:vertical;line-height:1.55}
 .adm-alert-ok{background:#ECFDF5;border-color:#6EE7B7;color:#065F46}
 .adm-alert-info{background:#EFF6FF;border-color:#93C5FD;color:#1E3A8A}
 .adm-alert-close{background:none;border:0;font-size:20px;line-height:1;color:inherit;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center}
+.adm-draft-bar{flex-wrap:wrap}
+.adm-draft-act{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
 .adm-hook-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap;padding:12px 16px;border-radius:12px;background:#FFFBEB;border:1px solid #F59E0B;color:#78350F;font-size:13.5px;margin-bottom:16px}
 .adm-hook-strip p{flex:1;min-width:0;line-height:1.5}
 .adm-hook-strip .adm-btn{flex-shrink:0;white-space:nowrap}

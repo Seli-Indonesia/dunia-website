@@ -200,6 +200,14 @@
           </div>
         </div>
 
+        <div id="adm-draft-recover" class="adm-alert adm-alert-info adm-draft-bar" role="status" hidden>
+          <span id="adm-draft-recover-msg">Ditemukan draf sementara yang belum disimpan di perangkat ini.</span>
+          <div class="adm-draft-act">
+            <button type="button" id="adm-draft-restore" class="adm-btn adm-btn-primary adm-btn-sm">Pulihkan Draf</button>
+            <button type="button" id="adm-draft-dismiss" class="adm-btn adm-btn-line adm-btn-sm">Abaikan</button>
+          </div>
+        </div>
+
         <div id="adm-form-error" class="adm-alert adm-alert-err" role="alert" hidden></div>
 
         <form id="adm-post-form" class="adm-editor-grid" novalidate>

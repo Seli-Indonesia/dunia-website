@@ -3,7 +3,11 @@
   'use strict';
 
   var STORE_KEY = 'dw_admin_sb_session';
+  var DRAFT_KEY = 'dw_admin_draft_autosave';
   var HOOK_KEY = 'dw_admin_deploy_hook_url';
+  var ROLLING_REFRESH_MS = 45 * 60 * 1000;
+  var SESSION_CHECK_MS = 5 * 60 * 1000;
+  var REFRESH_MARGIN_SEC = 600;
   var uMeta = document.querySelector('meta[name="dw-sb-url"]');
   var kMeta = document.querySelector('meta[name="dw-sb-key"]');
   var SB_URL = uMeta ? (uMeta.getAttribute('content') || '').replace(/\/+$/, '') : '';
@@ -57,6 +61,10 @@
   var formTitleHeading = document.getElementById('adm-form-title');
   var formStatusBadge = document.getElementById('adm-form-status-badge');
   var formPreviewLink = document.getElementById('adm-form-preview-link');
+  var draftRecoverBar = document.getElementById('adm-draft-recover');
+  var draftRecoverMsg = document.getElementById('adm-draft-recover-msg');
+  var draftRestoreBtn = document.getElementById('adm-draft-restore');
+  var draftDismissBtn = document.getElementById('adm-draft-dismiss');
   var formErr = document.getElementById('adm-form-error');
   var btnBack = document.getElementById('adm-btn-back');
   var fTitle = document.getElementById('f-title');
@@ -131,6 +139,11 @@
     lastTriggerEl: null,
     isDirty: false,
     initialSnapshot: '',
+    refreshPromise: null,
+    rollingTimerId: null,
+    checkTimerId: null,
+    draftTimerId: null,
+    pendingDraft: null,
   };
 
   function slugify(str) {
@@ -156,9 +169,10 @@
 
   function resolveCoverSrc(url) {
     var s = String(url || '').trim();
-    if (!s) return '';
+    if (!s || /^\s*(javascript|data|vbscript):/i.test(s)) return '';
     if (/^https?:\/\//i.test(s) || s.charAt(0) === '/') return s;
-    return '/' + s;
+    if (/^[a-z0-9][a-z0-9\-_./]+$/i.test(s)) return '/' + s;
+    return '';
   }
 
   function setBanner(kind, msg) {
@@ -171,67 +185,146 @@
     banner.hidden = false;
   }
 
+  function sanitizeStoredSession(rawObj) {
+    if (!rawObj || !rawObj.access_token) return null;
+    var u = rawObj.user && typeof rawObj.user === 'object'
+      ? { id: rawObj.user.id || '', email: rawObj.user.email || '' }
+      : null;
+    return {
+      access_token: String(rawObj.access_token),
+      refresh_token: rawObj.refresh_token ? String(rawObj.refresh_token) : '',
+      expires_at: Number(rawObj.expires_at) || 0,
+      user: u,
+    };
+  }
+
   function loadSession() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
       if (!raw) return null;
-      var parsed = JSON.parse(raw);
-      return parsed && parsed.access_token ? parsed : null;
+      return sanitizeStoredSession(JSON.parse(raw));
     } catch (e) {
       return null;
     }
   }
 
   function saveSession(sess) {
-    state.session = sess;
+    var clean = sanitizeStoredSession(sess);
+    state.session = clean;
     try {
-      if (sess) localStorage.setItem(STORE_KEY, JSON.stringify(sess));
+      if (clean) localStorage.setItem(STORE_KEY, JSON.stringify(clean));
       else localStorage.removeItem(STORE_KEY);
     } catch (e) {}
   }
 
-  async function ensureFreshSession() {
-    if (!state.session) return null;
-    var nowSec = Math.floor(Date.now() / 1000);
-    if (state.session.expires_at && state.session.expires_at > nowSec + 45) {
-      return state.session;
+  function stopSessionKeepalive() {
+    if (state.rollingTimerId) {
+      clearInterval(state.rollingTimerId);
+      state.rollingTimerId = null;
     }
-    if (!state.session.refresh_token) return state.session;
-    try {
-      var res = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
-        method: 'POST',
-        headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refresh_token: state.session.refresh_token }),
-      });
-      if (!res.ok) {
-        saveSession(null);
-        return null;
-      }
-      var data = await res.json();
-      var nextSess = {
-        access_token: data.access_token,
-        refresh_token: data.refresh_token,
-        expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
-        user: data.user,
-      };
-      saveSession(nextSess);
-      return nextSess;
-    } catch (e) {
-      return state.session;
+    if (state.checkTimerId) {
+      clearInterval(state.checkTimerId);
+      state.checkTimerId = null;
     }
   }
 
+  function startSessionKeepalive() {
+    stopSessionKeepalive();
+    state.rollingTimerId = setInterval(function () {
+      if (state.session) ensureValidSession(true);
+    }, ROLLING_REFRESH_MS);
+    state.checkTimerId = setInterval(function () {
+      if (state.session) ensureValidSession(false);
+    }, SESSION_CHECK_MS);
+  }
+
+  async function ensureValidSession(forceRefresh) {
+    var stored = loadSession();
+    if (stored) {
+      state.session = stored;
+    }
+    if (!state.session) return null;
+
+    var nowSec = Math.floor(Date.now() / 1000);
+    var remaining = (state.session.expires_at || 0) - nowSec;
+    if (!forceRefresh && state.session.expires_at && remaining > REFRESH_MARGIN_SEC) {
+      return state.session;
+    }
+    if (!state.session.refresh_token) {
+      if (forceRefresh || remaining <= 0) {
+        saveSession(null);
+        return null;
+      }
+      return state.session;
+    }
+
+    if (state.refreshPromise) {
+      return state.refreshPromise;
+    }
+
+    state.refreshPromise = (async function () {
+      try {
+        var res = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST',
+          headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh_token: state.session.refresh_token }),
+        });
+        if (!res.ok) {
+          if (res.status === 400 || res.status === 401 || res.status === 403) {
+            saveSession(null);
+            return null;
+          }
+          return remaining > 30 ? state.session : null;
+        }
+        var data = await res.json();
+        var nextSess = sanitizeStoredSession({
+          access_token: data.access_token,
+          refresh_token: data.refresh_token,
+          expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+          user: data.user || state.session.user,
+        });
+        saveSession(nextSess);
+        return nextSess;
+      } catch (e) {
+        return remaining > 0 ? state.session : null;
+      } finally {
+        state.refreshPromise = null;
+      }
+    })();
+
+    return state.refreshPromise;
+  }
+
+  async function fetchWithAutoRefresh(makeRequest) {
+    var sess = await ensureValidSession(false);
+    if (!sess) {
+      saveSession(null);
+      stopSessionKeepalive();
+      showLogin('Sesi login habis. Silakan masuk kembali.');
+      throw new Error('Sesi login habis. Silakan masuk kembali.');
+    }
+    var res = await makeRequest(sess);
+    if (res.status === 401) {
+      var refreshed = await ensureValidSession(true);
+      if (refreshed && refreshed.access_token) {
+        res = await makeRequest(refreshed);
+      }
+    }
+    return res;
+  }
+
   async function sbFetch(path, opts) {
-    var sess = await ensureFreshSession();
-    if (!sess) throw new Error('Sesi login habis. Silakan masuk kembali.');
     var options = opts || {};
-    var headers = Object.assign({
-      'apikey': SB_KEY,
-      'Authorization': 'Bearer ' + sess.access_token,
-    }, options.headers || {});
-    var res = await fetch(SB_URL + path, Object.assign({}, options, { headers: headers }));
+    var res = await fetchWithAutoRefresh(function (sess) {
+      var headers = Object.assign({
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + sess.access_token,
+      }, options.headers || {});
+      return fetch(SB_URL + path, Object.assign({}, options, { headers: headers }));
+    });
     if (res.status === 401) {
       saveSession(null);
+      stopSessionKeepalive();
       showLogin('Sesi login kedaluwarsa, silakan masuk ulang.');
       throw new Error('Sesi login tidak valid.');
     }
@@ -566,12 +659,16 @@
   function sanitizeEditorHtml(rawHtml) {
     var tmp = document.createElement('div');
     tmp.innerHTML = stripEmDash(rawHtml || '');
-    tmp.querySelectorAll('script,style,iframe,object,embed').forEach(function (el) { el.remove(); });
+    tmp.querySelectorAll('script,style,iframe,object,embed,svg,math,form,input,textarea,button,meta,link,base,noscript,template').forEach(function (el) { el.remove(); });
     tmp.querySelectorAll('*').forEach(function (el) {
       [].slice.call(el.attributes).forEach(function (attr) {
         var n = attr.name.toLowerCase();
-        if (n.indexOf('on') === 0 || n === 'style') el.removeAttribute(attr.name);
-        if ((n === 'href' || n === 'src') && /^\s*(javascript|data|vbscript):/i.test(attr.value)) el.removeAttribute(attr.name);
+        var v = String(attr.value || '').trim();
+        if (n.indexOf('on') === 0 || n === 'style' || n === 'srcdoc' || n === 'formaction') {
+          el.removeAttribute(attr.name);
+        } else if (n === 'href' || n === 'src' || n === 'xlink:href' || n === 'action') {
+          if (/^\s*(javascript|data|vbscript):/i.test(v)) el.removeAttribute(attr.name);
+        }
       });
     });
     unwrapHeadingLists(tmp);
@@ -683,12 +780,118 @@
     ]);
   }
 
+  function collectEditorDraftState() {
+    var htmlVal = sanitizeEditorHtml(state.editorMode === 'visual' ? rteEl.innerHTML : fHtml.value);
+    var tks = [];
+    takeawaysWrap.querySelectorAll('.adm-takeaway-input').forEach(function (i) { tks.push(i.value || ''); });
+    var fqs = [];
+    faqsWrap.querySelectorAll('.adm-dyn-item').forEach(function (r) {
+      var q = (r.querySelector('.adm-faq-q') || {}).value || '';
+      var a = (r.querySelector('.adm-faq-a') || {}).value || '';
+      fqs.push({ q: q, a: a });
+    });
+    return {
+      editingId: state.editingId || null,
+      updatedAt: Date.now(),
+      title: fTitle.value || '',
+      slug: fSlug.value || '',
+      category: fCategory.value || 'Website UMKM',
+      published_at: fDate.value || '',
+      reading_time: fReadTime.value || '',
+      author: fAuthor.value || '',
+      excerpt: fExcerpt.value || '',
+      cover_url: fCoverUrl.value || '',
+      cover_alt: fCoverAlt.value || '',
+      photo_credit: fPhotoCredit.value || '',
+      key_takeaways: tks,
+      faqs: fqs,
+      content_html: htmlVal,
+    };
+  }
+
+  function saveLocalDraftAutosave() {
+    if (viewForm.hidden || !state.isDirty) return;
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(collectEditorDraftState()));
+    } catch (e) {}
+  }
+
+  function loadLocalDraftAutosave() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      return obj && typeof obj === 'object' ? obj : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function clearLocalDraftAutosave() {
+    if (state.draftTimerId) {
+      clearTimeout(state.draftTimerId);
+      state.draftTimerId = null;
+    }
+    state.pendingDraft = null;
+    if (draftRecoverBar) draftRecoverBar.hidden = true;
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch (e) {}
+  }
+
+  function scheduleDraftAutosave() {
+    if (state.draftTimerId) {
+      clearTimeout(state.draftTimerId);
+      state.draftTimerId = null;
+    }
+    if (viewForm.hidden || !state.isDirty) return;
+    state.draftTimerId = setTimeout(function () {
+      state.draftTimerId = null;
+      saveLocalDraftAutosave();
+    }, 450);
+  }
+
+  function applyDraftToForm(draft) {
+    if (!draft) return;
+    fTitle.value = draft.title || '';
+    fSlug.value = draft.slug || '';
+    state.slugLocked = Boolean(draft.slug);
+    if (draft.category) fCategory.value = draft.category;
+    if (draft.published_at) fDate.value = draft.published_at;
+    if (draft.reading_time) {
+      fReadTime.value = draft.reading_time;
+      state.readTimeManual = true;
+    }
+    if (draft.author) fAuthor.value = draft.author;
+    fExcerpt.value = draft.excerpt || '';
+    fCoverUrl.value = draft.cover_url || '';
+    fCoverAlt.value = draft.cover_alt || '';
+    fPhotoCredit.value = draft.photo_credit || '';
+    setCoverPreview(draft.cover_url || '');
+
+    var cleanHtml = sanitizeEditorHtml(draft.content_html || '');
+    rteEl.innerHTML = cleanHtml;
+    fHtml.value = formatHtmlPretty(cleanHtml);
+
+    takeawaysWrap.innerHTML = '';
+    var tks = Array.isArray(draft.key_takeaways) && draft.key_takeaways.length ? draft.key_takeaways : ['', '', ''];
+    tks.forEach(function (t) { addTakeawayRow(t); });
+
+    faqsWrap.innerHTML = '';
+    var fqs = Array.isArray(draft.faqs) && draft.faqs.length ? draft.faqs : [{ q: '', a: '' }];
+    fqs.forEach(function (fq) { addFaqRow(fq); });
+
+    updateSlugSeoIndicator();
+    updateWordStats();
+  }
+
   function syncDirtyState() {
     if (viewForm.hidden) {
       state.isDirty = false;
       return;
     }
     state.isDirty = getFormSnapshot() !== state.initialSnapshot;
+    if (state.isDirty) scheduleDraftAutosave();
   }
 
   function updateSlugSeoIndicator() {
@@ -820,6 +1023,22 @@
     updateWordStats();
     state.initialSnapshot = getFormSnapshot();
     state.isDirty = false;
+
+    state.pendingDraft = null;
+    if (draftRecoverBar) draftRecoverBar.hidden = true;
+    var savedDraft = loadLocalDraftAutosave();
+    var targetId = post ? post.id : null;
+    if (savedDraft && (savedDraft.editingId || null) === targetId) {
+      var hasContent = Boolean((savedDraft.title || '').trim() || (savedDraft.excerpt || '').trim() || (savedDraft.content_html || '').replace(/<[^>]+>/g, '').trim());
+      if (hasContent && draftRecoverBar) {
+        state.pendingDraft = savedDraft;
+        var dt = savedDraft.updatedAt ? new Date(savedDraft.updatedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+        if (draftRecoverMsg) {
+          draftRecoverMsg.textContent = 'Draf sementara ditemukan' + (dt ? ' (' + dt + ' WIB)' : '') + '. Pulihkan tulisan yang belum tersimpan?';
+        }
+        draftRecoverBar.hidden = false;
+      }
+    }
     fTitle.focus();
   }
 
@@ -875,19 +1094,19 @@
       var compressed = await compressImageToWebP(file);
       var kb = Math.round(compressed.blob.size / 1024);
       uploadStatus.textContent = 'Mengunggah (' + compressed.width + 'x' + compressed.height + ' px, ' + kb + ' KB) ke Supabase Storage...';
-      var sess = await ensureFreshSession();
-      if (!sess) throw new Error('Sesi login habis.');
       var baseName = slugify(fSlug.value || fTitle.value || file.name.replace(/\.[^.]+$/, '')) || 'cover';
       var objectName = baseName + '-' + Date.now() + '.webp';
-      var upRes = await fetch(SB_URL + '/storage/v1/object/blog-covers/' + encodeURIComponent(objectName), {
-        method: 'POST',
-        headers: {
-          'apikey': SB_KEY,
-          'Authorization': 'Bearer ' + sess.access_token,
-          'Content-Type': 'image/webp',
-          'x-upsert': 'true',
-        },
-        body: compressed.blob,
+      var upRes = await fetchWithAutoRefresh(function (sess) {
+        return fetch(SB_URL + '/storage/v1/object/blog-covers/' + encodeURIComponent(objectName), {
+          method: 'POST',
+          headers: {
+            'apikey': SB_KEY,
+            'Authorization': 'Bearer ' + sess.access_token,
+            'Content-Type': 'image/webp',
+            'x-upsert': 'true',
+          },
+          body: compressed.blob,
+        });
       });
       if (!upRes.ok) {
         var ut = await upRes.text();
@@ -910,8 +1129,6 @@
 
   /* Trigger Live Static Deploy */
   async function triggerLiveDeploy(silentIfUnconfigured) {
-    var sess = await ensureFreshSession();
-    if (!sess) return;
     var localHook = '';
     try { localHook = localStorage.getItem(HOOK_KEY) || ''; } catch (e) {}
 
@@ -919,13 +1136,15 @@
     var origLbl = btnDeploy.textContent;
     btnDeploy.textContent = 'Memicu Deploy...';
     try {
-      var res = await fetch('/api/trigger-deploy', {
-        method: 'POST',
-        headers: {
-          'Authorization': 'Bearer ' + sess.access_token,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ hookUrl: localHook || undefined }),
+      var res = await fetchWithAutoRefresh(function (sess) {
+        return fetch('/api/trigger-deploy', {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + sess.access_token,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ hookUrl: localHook || undefined }),
+        });
       });
       var data = await res.json().catch(function () { return {}; });
       if (res.ok && data.ok) {
@@ -1020,6 +1239,7 @@
       }
 
       state.isDirty = false;
+      clearLocalDraftAutosave();
       await loadPosts();
       showDashboard();
       if (targetStatus === 'published') {
@@ -1187,6 +1407,7 @@
         user: data.user,
       });
       loginPass.value = '';
+      startSessionKeepalive();
       showDashboard();
       await Promise.all([checkDeployConfig(), loadPosts()]);
     } catch (err) {
@@ -1199,14 +1420,24 @@
   });
 
   btnLogout.addEventListener('click', async function () {
-    if (state.session && SB_URL && SB_KEY) {
+    stopSessionKeepalive();
+    clearLocalDraftAutosave();
+    var sess = state.session || loadSession();
+    if (sess && SB_URL && SB_KEY) {
       try {
-        await fetch(SB_URL + '/auth/v1/logout', {
-          method: 'POST',
-          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + state.session.access_token },
-        });
+        var validSess = await ensureValidSession(false);
+        var tok = (validSess && validSess.access_token) || sess.access_token;
+        if (tok) {
+          await fetch(SB_URL + '/auth/v1/logout', {
+            method: 'POST',
+            headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + tok },
+          });
+        }
       } catch (e) {}
     }
+    state.editingId = null;
+    state.editingPost = null;
+    state.isDirty = false;
     saveSession(null);
     setBanner('', '');
     showLogin('');
@@ -1365,9 +1596,24 @@
   unsavedStay.addEventListener('click', function () { closeModal(unsavedModal); });
   unsavedDiscard.addEventListener('click', function () {
     state.isDirty = false;
+    clearLocalDraftAutosave();
     closeModal(unsavedModal, true);
     showDashboard();
   });
+
+  if (draftRestoreBtn) {
+    draftRestoreBtn.addEventListener('click', function () {
+      var d = state.pendingDraft;
+      if (draftRecoverBar) draftRecoverBar.hidden = true;
+      state.pendingDraft = null;
+      applyDraftToForm(d);
+    });
+  }
+  if (draftDismissBtn) {
+    draftDismissBtn.addEventListener('click', function () {
+      clearLocalDraftAutosave();
+    });
+  }
 
   dropzone.addEventListener('click', function () { fCoverFile.click(); });
   dropzone.addEventListener('keydown', function (e) {
@@ -1465,9 +1711,20 @@
   });
   window.addEventListener('beforeunload', function (e) {
     if (!viewForm.hidden && state.isDirty) {
+      saveLocalDraftAutosave();
       e.preventDefault();
       e.returnValue = '';
     }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+      if (state.session) ensureValidSession(false);
+    } else if (!viewForm.hidden && state.isDirty) {
+      saveLocalDraftAutosave();
+    }
+  });
+  window.addEventListener('online', function () {
+    if (state.session) ensureValidSession(false);
   });
 
   /* Boot */
@@ -1479,16 +1736,18 @@
       return;
     }
     state.session = existing;
-    var fresh = await ensureFreshSession();
+    var fresh = await ensureValidSession(false);
     if (!fresh) {
       showLogin('');
       return;
     }
     try {
       await sbFetch('/rest/v1/dw_blog_posts?select=id&limit=1');
+      startSessionKeepalive();
       showDashboard();
       await Promise.all([checkDeployConfig(), loadPosts()]);
     } catch (e) {
+      stopSessionKeepalive();
       showLogin('');
     }
   })();
