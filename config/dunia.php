@@ -479,6 +479,7 @@ return [
 
     // Proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
     'portfolio' => [
+        ['title' => 'Nusantara Tech', 'cat' => 'landing', 'bcat' => 'company-profile', 'desc' => 'Landing page company profile studio teknologi Indonesia dengan hero bold, layanan software custom/otomasi/SaaS, proses kerja, dan CTA kontak.', 'url' => 'https://nusantara-tech-pink.vercel.app', 'img' => 'images/portofolio/nusantara-tech.webp'],
         ['title' => 'Apotek Amerta', 'cat' => 'pro', 'bcat' => 'kesehatan', 'desc' => 'Apotek digital Kemang dengan katalog obat & vitamin, keranjang, checkout payment gateway, panel admin, live chat apoteker, dan notifikasi realtime.', 'url' => 'https://apotek-amerta.vercel.app', 'img' => 'images/portofolio/apotek-amerta.webp'],
         ['title' => 'Saku Burger', 'cat' => 'pro', 'bcat' => 'kuliner', 'desc' => 'Smash burger house Jakarta dengan katalog produk lengkap, keranjang, checkout payment gateway, panel admin, live chat, dan notifikasi realtime.', 'url' => 'https://saku-burger.vercel.app', 'img' => 'images/portofolio/saku-burger.webp'],
         ['title' => 'Ronin Ramen', 'cat' => 'pro', 'bcat' => 'kuliner', 'desc' => 'Ramen house Jakarta dengan katalog produk lengkap, keranjang, checkout payment gateway, panel admin, live chat, dan notifikasi realtime.', 'url' => 'https://ronin-ramen.vercel.app', 'img' => 'images/portofolio/ronin-ramen.webp'],
