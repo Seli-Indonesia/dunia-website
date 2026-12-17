@@ -479,6 +479,11 @@ return [
 
     // Proyek klien aktif beserta kelas paket & kategori bisnis masing-masing.
     'portfolio' => [
+        ['title' => 'Kembara Nusa', 'cat' => 'premium', 'bcat' => 'wisata', 'desc' => 'Platform open trip & private journey 8 destinasi Indonesia dengan katalog paket trip, keranjang booking, dan panel admin.', 'url' => 'https://kembara-nusa.vercel.app', 'img' => 'images/portofolio/kembara-nusa.webp'],
+        ['title' => 'Lintas Benua', 'cat' => 'premium', 'bcat' => 'wisata', 'desc' => 'Biros perjalanan privat & signature journeys Jakarta dengan katalog destinasi eksklusif, daftar booking, dan panel admin.', 'url' => 'https://lintas-benua.vercel.app', 'img' => 'images/portofolio/lintas-benua.webp'],
+        ['title' => 'JalanKaki', 'cat' => 'premium', 'bcat' => 'wisata', 'desc' => 'Platform city walking tour & heritage 5 kota (Jakarta, Yogyakarta, Bandung) dengan katalog rute, pemesanan tiket, dan panel admin.', 'url' => 'https://jalan-kaki.vercel.app', 'img' => 'images/portofolio/jalan-kaki.webp'],
+        ['title' => 'Rimba Jaya', 'cat' => 'premium', 'bcat' => 'wisata', 'desc' => 'Operator ekowisata & pendakian gunung Bandung dengan katalog trip trekking, jadwal keberangkatan, keranjang booking, dan panel admin.', 'url' => 'https://rimba-jaya.vercel.app', 'img' => 'images/portofolio/rimba-jaya.webp'],
+        ['title' => 'Bahari Dive', 'cat' => 'premium', 'bcat' => 'wisata', 'desc' => 'Diving base camp & liveaboard Sanur, Bali dengan katalog trip selam, jadwal kapal Komodo, keranjang booking, dan panel admin.', 'url' => 'https://bahari-dive.vercel.app', 'img' => 'images/portofolio/bahari-dive.webp'],
         ['title' => 'Roti Kembang', 'cat' => 'premium', 'bcat' => 'kuliner', 'desc' => 'Toko online bakery artisan di Kemang, Jakarta dengan roti sourdough fermentasi 22 jam, croissant butter, katalog harian, keranjang belanja, dan panel admin.', 'url' => 'https://roti-kembang.vercel.app', 'img' => 'images/portofolio/roti-kembang.webp'],
         ['title' => 'Sagara Coffee', 'cat' => 'premium', 'bcat' => 'kuliner', 'desc' => 'Online shop roastery kopi Indonesia di Bandung (Gayo, Kintamani, Toraja, Bajawa) lengkap roast log batch kecil, katalog biji kopi, keranjang belanja, dan admin.', 'url' => 'https://sagara-coffee.vercel.app', 'img' => 'images/portofolio/sagara-coffee.webp'],
         ['title' => 'Dapur Harian', 'cat' => 'premium', 'bcat' => 'kuliner', 'desc' => 'Toko online katering makan siang harian di Surabaya dengan jadwal menu pekan ini, paket langganan, area antar, keranjang belanja, dan panel admin.', 'url' => 'https://dapur-harian.vercel.app', 'img' => 'images/portofolio/dapur-harian.webp'],
@@ -652,6 +657,7 @@ return [
     // Kontak & alamat kantor resmi (Yogyakarta)
     'contact' => [
         'ig'      => 'duniawebsite.official',
+        'tiktok'  => 'dunia.website',
         'email'   => 'duniawebsite02@gmail.com',
         'street'  => 'Jln. Ngadinegaran MJ III No. 144, Mantrijeron',
         'city'    => 'Kota Yogyakarta',

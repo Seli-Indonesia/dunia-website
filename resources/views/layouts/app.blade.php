@@ -33,7 +33,7 @@
     'description' => $desc,
     'areaServed' => ['Yogyakarta', 'Indonesia'],
     'priceRange' => 'Rp 100.000 - Rp 5.000.000',
-    'sameAs' => ['https://www.instagram.com/'.$ct['ig']],
+    'sameAs' => ['https://www.instagram.com/'.$ct['ig'], 'https://www.tiktok.com/@'.$ct['tiktok']],
     'address' => [
       '@type' => 'PostalAddress',
       'streetAddress' => $ct['street'],
@@ -179,6 +179,9 @@
           </a>
           <a class="fsoc" href="https://www.instagram.com/{{ $ct['ig'] }}" target="_blank" rel="noopener" data-tooltip="{{ '@'.$ct['ig'] }}" aria-label="Instagram resmi {{ '@'.$ct['ig'] }}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg>
+          </a>
+          <a class="fsoc" href="https://www.tiktok.com/{{ '@'.$ct['tiktok'] }}" target="_blank" rel="noopener" data-tooltip="{{ '@'.$ct['tiktok'] }}" aria-label="TikTok resmi {{ '@'.$ct['tiktok'] }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 4a5 5 0 005 5"/></svg>
           </a>
           <a class="fsoc" href="mailto:{{ $ct['email'] }}" data-tooltip="{{ $ct['email'] }}" aria-label="Kirim email ke {{ $ct['email'] }}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
